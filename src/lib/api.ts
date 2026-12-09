@@ -10,6 +10,7 @@ interface RequestOptions {
 }
 
 interface CatalogParams {
+  [key: string]: string | number | boolean | null | undefined
   filial_id?: number
   q?: string
   limit?: number
