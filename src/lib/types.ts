@@ -32,5 +32,5 @@ export interface CatalogPage<T> {
   next_offset?: number
   demo?: boolean
 }
-export interface AccessoryItem { id: number | string; name: string; brand?: string; category?: string; accessory_type?: string; color?: string; material?: string; price: number; stock: number; filial_id?: number; filial?: string; branch?: string; branch_id?: number; address?: string; filial_address?: string }
-export interface PartItem { id: number; name: string; price: number; stock: number; filial_id: number; filial: string; address?: string }
+export interface AccessoryItem { id: number | string; name: string; brand?: string; category?: string; accessory_type?: string; color?: string; material?: string; price: number; stock: number; filial_id?: number; filial?: string; branch?: string; branch_id?: number; address?: string; filial_address?: string; images?: string[] }
+export interface PartItem { id: number; name: string; price: number; stock: number; filial_id: number; filial: string; address?: string; images?: string[] }

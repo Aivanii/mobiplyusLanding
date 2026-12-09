@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { api, demoAccessories } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
+import StockPhotoGallery from '../components/StockPhotoGallery'
 import { filterPublicFilials, getAccessoryCategory, isHiddenPublicFilial } from '../lib/publicData'
 
 const PAGE_SIZE = 24
@@ -19,9 +20,12 @@ function StockCard({ item, index }: StockCardProps) {
   const Icon = icons[getAccessoryCategory(item)] || ShoppingBag
   return (
     <motion.article className="stock-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35, delay: Math.min(index * .025, .2) }}>
-      <div className={'stock-product-art stock-product-art--' + (index % 4)}>
-        <div className="stock-product-icon"><Icon size={34} strokeWidth={1.35} /></div>
-      </div>
+      <StockPhotoGallery
+        className={'stock-product-art stock-product-art--' + (index % 4)}
+        images={item.images}
+        name={item.name}
+        fallback={<div className="stock-product-icon"><Icon size={34} strokeWidth={1.35} /></div>}
+      />
       <div className="stock-card-body">
         {(item.brand || item.color) && <div className="stock-card-brand">{item.brand && <span>{item.brand}</span>}{item.brand && item.color && <span className="stock-card-separator">•</span>}{item.color && <span>{item.color}</span>}</div>}
         <h3>{item.name}</h3>
