@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Theme, ThemeMode } from './lib/types'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { Header, Footer } from './components/SiteShell'
 import HomePage from './pages/HomePage'
 import StatusPage from './pages/StatusPage'
@@ -64,7 +64,8 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <MotionConfig reducedMotion="user">
+      <div className="app-shell">
       <div className="ambient ambient--one" /><div className="ambient ambient--two" />
       <Header theme={theme} themeMode={themeMode} onCycleTheme={cycleTheme} />
       <RouteMotion>
@@ -82,6 +83,7 @@ export default function App() {
         </Routes>
       </RouteMotion>
       <Footer />
-    </div>
+      </div>
+    </MotionConfig>
   )
 }

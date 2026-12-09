@@ -5,6 +5,59 @@ import { ArrowUpRight, BatteryCharging, CalendarDays, ClipboardCheck, Package, S
 
 interface ServiceAction { title: string; description: string; to: string; icon: LucideIcon }
 
+interface PopularModel {
+  id: string
+  brand: string
+  model: string
+  description: string
+  image: string
+}
+
+const popularModels: PopularModel[] = [
+  {
+    id: 'apple-iphone-18-pro-max',
+    brand: 'Apple',
+    model: 'iPhone 18 Pro Max',
+    description: 'Большой экран · Pro-камера',
+    image: 'https://api.priceinkenya.com/media/153139/conversions/iphone-18-pro---pro-max-a-original.webp',
+  },
+  {
+    id: 'apple-iphone-duo',
+    brand: 'Apple',
+    model: 'iPhone Duo',
+    description: 'Первый складной iPhone',
+    image: 'https://www.pbtech.co.nz/imgprod/M/P/MPHAPP881001.jpg?h=687457154',
+  },
+  {
+    id: 'samsung-galaxy-z-fold8',
+    brand: 'Samsung',
+    model: 'Z Fold8',
+    description: 'Большой складной экран',
+    image: 'https://shop.samsung.com/ie/images/products/30619/39368/2000x2000/H8Mid512.webp',
+  },
+  {
+    id: 'samsung-galaxy-s26-ultra',
+    brand: 'Samsung',
+    model: 'S26 Ultra',
+    description: 'Флагманская камера и дисплей',
+    image: 'https://smartkoshk.com/cdn/shop/files/uk-galaxy-s26-ultra-s948-577114-sm-s948bzkgeub-550747263.png?v=1772052040&width=1920',
+  },
+  {
+    id: 'xiaomi-17-ultra',
+    brand: 'Xiaomi',
+    model: '17 Ultra',
+    description: 'Оптика Leica · флагманская серия',
+    image: 'https://cdn5.elipso.hr/elipsowebmedia/images/full/A_169060.jpg',
+  },
+  {
+    id: 'google-pixel-11-pro',
+    brand: 'Google Pixel',
+    model: '11 Pro',
+    description: 'Камера и Google Gemini',
+    image: 'https://www.videotron.com/sites/default/files/styles/cropped_small/public/image/google-pixel-11-pro-obsidian-front-and-back.png?itok=EGhv6fmc',
+  },
+]
+
 const actions: ServiceAction[] = [
   { title: 'Запись онлайн', description: 'Выберите филиал и удобное время для ремонта.', to: '/booking', icon: CalendarDays },
   { title: 'Проверить заказ', description: 'Посмотрите текущий статус ремонта.', to: '/status', icon: ClipboardCheck },
@@ -71,54 +124,38 @@ export default function HomePage() {
           <Link to="/prices" className="home-popular-all">Все цены <ArrowUpRight size={17} /></Link>
         </div>
         <div className="home-popular-grid">
-          <Link to={`/prices?type=1&brand=${encodeURIComponent('Apple')}&model=${encodeURIComponent('iPhone 18 Pro Max')}`} className="home-popular-card" key="Apple-iPhone 18 Pro Max">
-            <span className="home-popular-image">
-              <img src="https://api.priceinkenya.com/media/153139/conversions/iphone-18-pro---pro-max-a-original.webp" alt="Apple iPhone 18 Pro Max" loading="lazy" decoding="async" />
-              <span className="home-popular-brand">Apple</span>
-            </span>
-            <span className="home-popular-copy"><strong>iPhone 18 Pro Max</strong><span>Большой экран · Pro-камера</span></span>
-            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
-          </Link>
-          <Link to={`/prices?type=1&brand=${encodeURIComponent('Apple')}&model=${encodeURIComponent('iPhone Duo')}`} className="home-popular-card" key="Apple-iPhone Duo">
-            <span className="home-popular-image">
-              <img src="https://www.pbtech.co.nz/imgprod/M/P/MPHAPP881001.jpg?h=687457154" alt="Apple iPhone Duo" loading="lazy" decoding="async" />
-              <span className="home-popular-brand">Apple</span>
-            </span>
-            <span className="home-popular-copy"><strong>iPhone Duo</strong><span>Первый складной iPhone</span></span>
-            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
-          </Link>
-          <Link to={`/prices?type=1&brand=${encodeURIComponent('Samsung')}&model=${encodeURIComponent('Z Fold8')}`} className="home-popular-card" key="Samsung-Z Fold8">
-            <span className="home-popular-image">
-              <img src="https://shop.samsung.com/ie/images/products/30619/39368/2000x2000/H8Mid512.webp" alt="Samsung Galaxy Z Fold8" loading="lazy" decoding="async" />
-              <span className="home-popular-brand">Samsung</span>
-            </span>
-            <span className="home-popular-copy"><strong>Galaxy Z Fold8</strong><span>Большой складной экран</span></span>
-            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
-          </Link>
-          <Link to={`/prices?type=1&brand=${encodeURIComponent('Samsung')}&model=${encodeURIComponent('S26 Ultra')}`} className="home-popular-card" key="Samsung-S26 Ultra">
-            <span className="home-popular-image">
-              <img src="https://smartkoshk.com/cdn/shop/files/uk-galaxy-s26-ultra-s948-577114-sm-s948bzkgeub-550747263.png?v=1772052040&width=1920" alt="Samsung Galaxy S26 Ultra" loading="lazy" decoding="async" />
-              <span className="home-popular-brand">Samsung</span>
-            </span>
-            <span className="home-popular-copy"><strong>Galaxy S26 Ultra</strong><span>Флагманская камера и дисплей</span></span>
-            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
-          </Link>
-          <Link to={`/prices?type=1&brand=${encodeURIComponent('Xiaomi')}&model=${encodeURIComponent('17 Ultra')}`} className="home-popular-card" key="Xiaomi-17 Ultra">
-            <span className="home-popular-image">
-              <img src="https://cdn5.elipso.hr/elipsowebmedia/images/full/A_169060.jpg" alt="Xiaomi 17 Ultra" loading="lazy" decoding="async" />
-              <span className="home-popular-brand">Xiaomi</span>
-            </span>
-            <span className="home-popular-copy"><strong>Xiaomi 17 Ultra</strong><span>Оптика Leica · флагманская серия</span></span>
-            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
-          </Link>
-          <Link to={`/prices?type=1&brand=${encodeURIComponent('Google Pixel')}&model=${encodeURIComponent('11 Pro')}`} className="home-popular-card" key="Google Pixel-11 Pro">
-            <span className="home-popular-image">
-              <img src="https://www.videotron.com/sites/default/files/styles/cropped_small/public/image/google-pixel-11-pro-obsidian-front-and-back.png?itok=EGhv6fmc" alt="Google Pixel 11 Pro" loading="lazy" decoding="async" />
-              <span className="home-popular-brand">Google Pixel</span>
-            </span>
-            <span className="home-popular-copy"><strong>Google Pixel 11 Pro</strong><span>Камера и Google Gemini</span></span>
-            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
-          </Link>
+          {popularModels.map((item, index) => (
+            <motion.div
+              className="home-popular-item"
+              key={item.id}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.34, delay: index * 0.045, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Link
+                to={`/prices?type=1&brand=${encodeURIComponent(item.brand)}&model=${encodeURIComponent(item.model)}`}
+                className="home-popular-card"
+              >
+                <span className="home-popular-image">
+                  <img
+                    src={item.image}
+                    alt={item.brand + ' ' + item.model}
+                    loading="lazy"
+                    decoding="async"
+                    onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
+                    onError={(event) => event.currentTarget.classList.add('is-loaded')}
+                  />
+                  <span className="home-popular-brand">{item.brand}</span>
+                </span>
+                <span className="home-popular-copy">
+                  <strong>{item.brand === 'Samsung' ? 'Galaxy ' + item.model : item.brand === 'Apple' ? item.model : item.brand + ' ' + item.model}</strong>
+                  <span>{item.description}</span>
+                </span>
+                <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
+              </Link>
+            </motion.div>
+          ))}
         </div>
         <p className="home-popular-source">Фотографии устройств взяты с официальных страниц производителей.</p>
       </section>
