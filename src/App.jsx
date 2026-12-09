@@ -46,12 +46,12 @@ export default function App() {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#11130f' : '#f1efe8')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#11140f' : '#f1efe8')
   }, [theme])
 
   const cycleTheme = () => {
     const next = themeMode === 'system'
-      ? (systemTheme === 'dark' ? 'light' : 'dark')
+      ? 'light'
       : themeMode === 'light'
         ? 'dark'
         : 'system'
