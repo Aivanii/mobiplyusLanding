@@ -10,6 +10,12 @@ React + Vite + Tailwind CSS client site for the MobiPlus repair service.
 - `/accessories` — live accessory availability by branch, with search, category filters, retail price and available quantity. Uses `GET /publicApi/accessories`.
 - `/booking` — online repair booking. Loads equipment types and branches, then submits to `POST /publicApi/createBooking`.
 
+## Visual system
+
+The interface uses Unbounded for display headings, Commissioner for product and reading text, and Space Mono for small technical labels. Desktop navigation is a floating vertical rail; on narrow screens it becomes a compact top bar with a collapsible menu.
+
+Theme mode starts in **system** mode and follows the browser/device `prefers-color-scheme` setting. The theme control cycles through system, light, and dark modes. A manual selection is saved in `localStorage` under `mobiplus-theme-mode`.
+
 ## Run locally
 
 ```bash
