@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight, CalendarDays, ClipboardList, Menu, Moon, Package, ScanSearch, Sun, Wrench, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, CalendarDays, Menu, Moon, Package, ScanSearch, Sun, Wrench, X } from 'lucide-react'
 
 const links = [
   { to: '/prices', label: 'Прайс', icon: Wrench, number: '01' },
