@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import { motion } from 'framer-motion'
 import { Check, ChevronDown, CircleAlert, LoaderCircle, Search, SlidersHorizontal } from 'lucide-react'
@@ -14,16 +15,28 @@ const sampleTypes: EquipmentType[] = [
 ]
 
 export default function PricesPage() {
+  const [searchParams] = useSearchParams()
+  const requestedType = searchParams.get('type') || ''
+  const requestedBrand = searchParams.get('brand') || ''
+  const requestedModel = searchParams.get('model') || ''
+  const presetBrandApplied = useRef(false)
+  const presetModelApplied = useRef(false)
+  const resultsRef = useRef<HTMLDivElement | null>(null)
   const [types, setTypes] = useState<EquipmentType[]>([])
   const [brands, setBrands] = useState<PriceBrand[]>([])
   const [models, setModels] = useState<PriceModel[]>([])
-  const [selectedType, setSelectedType] = useState('')
+  const [selectedType, setSelectedType] = useState(() => requestedType)
   const [selectedBrand, setSelectedBrand] = useState('')
   const [selectedModel, setSelectedModel] = useState('')
   const [details, setDetails] = useState<PriceDetails | null>(null)
   const [loading, setLoading] = useState({ types: true, brands: false, models: false, details: false })
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
+  const [modelSearch, setModelSearch] = useState(() => requestedModel)
+  const [modelQuery, setModelQuery] = useState('')
+  const [modelOffset, setModelOffset] = useState(0)
+  const [hasMoreModels, setHasMoreModels] = useState(false)
+  const [loadingMoreModels, setLoadingMoreModels] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -32,7 +45,10 @@ export default function PricesPage() {
       const items = normalizeEquipmentTypes(result.items || [])
       const nextTypes = items.length ? items : sampleTypes
       setTypes(nextTypes)
-      if (nextTypes.length) setSelectedType(String(nextTypes[0].id))
+      if (nextTypes.length) {
+        const requested = nextTypes.find((item) => String(item.id) === requestedType)
+        setSelectedType(String(requested?.id ?? nextTypes[0].id))
+      }
     }).catch((err) => {
       if (!alive) return
       setTypes(sampleTypes)
@@ -40,7 +56,7 @@ export default function PricesPage() {
       setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))
     }).finally(() => alive && setLoading((v) => ({ ...v, types: false })))
     return () => { alive = false }
-  }, [])
+  }, [requestedType])
 
   useEffect(() => {
     if (!selectedType) return
@@ -48,21 +64,51 @@ export default function PricesPage() {
     setBrands([]); setModels([]); setSelectedBrand(''); setSelectedModel(''); setDetails(null)
     setLoading((v) => ({ ...v, brands: true }))
     api.getPriceBrands(selectedType).then((result) => {
-      if (alive) setBrands(result.items || [])
+      if (!alive) return
+      const items = result.items || []
+      setBrands(items)
+      if (!presetBrandApplied.current && requestedBrand && selectedType === requestedType) {
+        const requested = items.find((item) => item.name.toLowerCase() === requestedBrand.toLowerCase()) || items.find((item) => item.name.toLowerCase().includes(requestedBrand.toLowerCase()))
+        if (requested) setSelectedBrand(String(requested.id))
+        presetBrandApplied.current = true
+      }
     }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))).finally(() => alive && setLoading((v) => ({ ...v, brands: false })))
     return () => { alive = false }
-  }, [selectedType])
+  }, [selectedType, requestedBrand, requestedType])
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setModelQuery(modelSearch.trim()), 300)
+    return () => window.clearTimeout(timer)
+  }, [modelSearch])
 
   useEffect(() => {
     if (!selectedType || !selectedBrand) return
     let alive = true
-    setModels([]); setSelectedModel(''); setDetails(null)
-    setLoading((v) => ({ ...v, models: true }))
-    api.getPriceModels(selectedType, selectedBrand).then((result) => {
-      if (alive) setModels(result.items || [])
-    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))).finally(() => alive && setLoading((v) => ({ ...v, models: false })))
+    setModels([])
+    setSelectedModel('')
+    setDetails(null)
+    setHasMoreModels(false)
+    setModelOffset(0)
+    setLoading((value) => ({ ...value, models: true }))
+    api.getPriceModels(selectedType, selectedBrand, { q: modelQuery || undefined, limit: 30, offset: 0 })
+      .then((result) => {
+        if (!alive) return
+        const items = result.items || []
+        setModels(items)
+        setHasMoreModels(Boolean(result.has_more))
+        setModelOffset(result.next_offset ?? items.length)
+        if (!presetModelApplied.current && requestedModel) {
+          const requested = items.find((item) => item.name.toLowerCase() === requestedModel.toLowerCase()) || items.find((item) => item.name.toLowerCase().includes(requestedModel.toLowerCase()))
+          if (requested) {
+            setSelectedModel(String(requested.id))
+            presetModelApplied.current = true
+          }
+        }
+      })
+      .catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.')))
+      .finally(() => alive && setLoading((value) => ({ ...value, models: false })))
     return () => { alive = false }
-  }, [selectedType, selectedBrand])
+  }, [selectedType, selectedBrand, modelQuery, requestedModel]
 
   useEffect(() => {
     if (!selectedModel) return
@@ -74,6 +120,38 @@ export default function PricesPage() {
     }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))).finally(() => alive && setLoading((v) => ({ ...v, details: false })))
     return () => { alive = false }
   }, [selectedModel])
+
+  useEffect(() => {
+    if (!selectedModel || !details || !window.matchMedia('(max-width: 900px)').matches) return
+    const timer = window.setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 120)
+    return () => window.clearTimeout(timer)
+  }, [selectedModel, details])
+
+  const loadMoreModels = async () => {
+    if (loadingMoreModels || !hasMoreModels || !selectedType || !selectedBrand) return
+    setLoadingMoreModels(true)
+    setError('')
+    try {
+      const result = await api.getPriceModels(selectedType, selectedBrand, {
+        q: modelQuery || undefined,
+        limit: 30,
+        offset: modelOffset,
+      })
+      const nextItems = result.items || []
+      setModels((current) => {
+        const knownIds = new Set(current.map((item) => String(item.id)))
+        return current.concat(nextItems.filter((item) => !knownIds.has(String(item.id))))
+      })
+      setModelOffset(result.next_offset ?? (modelOffset + nextItems.length))
+      setHasMoreModels(Boolean(result.has_more))
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, 'Не удалось загрузить следующую страницу моделей.'))
+    } finally {
+      setLoadingMoreModels(false)
+    }
+  }
 
   const visiblePrices = useMemo<PriceRow[]>(() => {
     const prices = details?.prices || []
@@ -95,10 +173,24 @@ export default function PricesPage() {
           <div className="field"><span className="field-label">Бренд</span>
             {loading.brands ? <LoadingLine label="Загружаем бренды" /> : brands.length ? <div className="brand-picker">{brands.map((brand, index) => <button key={brand.id} type="button" className={`brand-choice ${String(brand.id) === selectedBrand ? 'is-selected' : ''}`} onClick={() => chooseBrand(brand)}><BrandMark name={brand.name} index={index} /><span>{brand.name}</span>{String(brand.id) === selectedBrand && <Check size={14} />}</button>)}</div> : <div className="picker-placeholder">{selectedType ? 'Для этого типа пока нет брендов в прайсе.' : 'Сначала выберите тип устройства.'}</div>}
           </div>
-          <label className="field"><span className="field-label">Модель</span><div className="select-wrap"><select value={selectedModel} onChange={(e) => { setSelectedModel(e.target.value); setError('') }} disabled={!selectedBrand || loading.models}><option value="">{loading.models ? 'Загрузка моделей...' : 'Выберите модель'}</option>{models.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</select><ChevronDown size={16} /></div></label>
+          <div className="field">
+            <span className="field-label">Модель</span>
+            <div className="price-model-search">
+              <Search size={16} />
+              <input value={modelSearch} onChange={(event) => setModelSearch(event.target.value)} placeholder="Найти модель" disabled={!selectedBrand} />
+            </div>
+            <div className="select-wrap">
+              <select value={selectedModel} onChange={(event) => { setSelectedModel(event.target.value); setError('') }} disabled={!selectedBrand || loading.models}>
+                <option value="">{loading.models ? 'Загрузка моделей...' : 'Выберите модель'}</option>
+                {models.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}
+              </select>
+              <ChevronDown size={16} />
+            </div>
+            {hasMoreModels && <button type="button" className="model-more-button" onClick={loadMoreModels} disabled={loadingMoreModels}>{loadingMoreModels ? 'Загружаем…' : 'Показать ещё модели'}</button>}
+          </div>
         </div>
 
-        <div className="price-results">
+        <div className="price-results" ref={resultsRef}>
           <div className="results-top"><div><h3>{details ? `${details.brand} ${details.model}` : 'Стоимость работ'}</h3></div></div>
           {error && <FormError>{error}</FormError>}
           {loading.details ? <div className="price-loading"><LoaderCircle className="spin" size={24} /><span>Собираем актуальные цены...</span></div> : details ? (

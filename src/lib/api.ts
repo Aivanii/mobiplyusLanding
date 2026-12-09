@@ -1,4 +1,4 @@
-import type { AccessoryItem, BookingPayload, BookingResult, EquipmentType, Filial, OrderStatus, PriceBrand, PriceDetails, PriceModel } from './types'
+import type { AccessoryItem, BookingPayload, BookingResult, CatalogPage, EquipmentType, Filial, OrderStatus, PartItem, PriceBrand, PriceDetails, PriceModel } from './types'
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'https://service.mobiplyus.ru/publicApi').replace(/\/$/, '')
 const ACCESSORIES_PATH = import.meta.env.VITE_ACCESSORIES_API_PATH || '/accessories'
@@ -7,6 +7,13 @@ interface RequestOptions {
   method?: 'GET' | 'POST'
   params?: Record<string, string | number | boolean | null | undefined>
   body?: unknown
+}
+
+interface CatalogParams {
+  filial_id?: number
+  q?: string
+  limit?: number
+  offset?: number
 }
 
 export class ApiError extends Error {
@@ -60,14 +67,15 @@ export const api = {
   getEquipmentTypes: () => request<{ success: boolean; items: EquipmentType[] }>('/equipmentTypes'),
   getFilials: () => request<{ success: boolean; items: Filial[] }>('/filials'),
   getPriceBrands: (equipmentType: string | number) => request<{ success: boolean; items: PriceBrand[] }>('/priceBrands', { params: { equipment_type: equipmentType } }),
-  getPriceModels: (equipmentType: string | number, brandId: string | number) => request<{ success: boolean; items: PriceModel[] }>('/priceModels', { params: { equipment_type: equipmentType, brand_id: brandId } }),
+  getPriceModels: (equipmentType: string | number, brandId: string | number, params: { q?: string; limit?: number; offset?: number } = {}) => request<CatalogPage<PriceModel>>('/priceModels', { params: { equipment_type: equipmentType, brand_id: brandId, ...params } }),
   getPriceDetails: (modelId: string | number) => request<{ success: boolean; item: PriceDetails }>('/priceDetails', { params: { model_id: modelId } }),
   checkOrderStatus: (orderNumber: string, phone: string) => request<{ success: boolean; order: OrderStatus }>('/orderStatus', {
     method: 'POST',
     body: { order_number: orderNumber.trim(), phone: phone.trim() },
   }),
   createBooking: (payload: BookingPayload) => request<{ success: boolean; booking: BookingResult }>('/createBooking', { method: 'POST', body: payload }),
-  getAccessories: (params: { filial_id?: number; q?: string } = {}) => request<{ success: boolean; items: AccessoryItem[]; count: number; demo?: boolean }>(ACCESSORIES_PATH, { params }),
+  getAccessories: (params: CatalogParams = {}) => request<CatalogPage<AccessoryItem> & { demo?: boolean }>(ACCESSORIES_PATH, { params }),
+  getParts: (params: CatalogParams = {}) => request<CatalogPage<PartItem>>('/parts', { params }),
 }
 
 export const demoAccessories: AccessoryItem[] = [

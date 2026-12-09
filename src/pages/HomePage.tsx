@@ -65,6 +65,25 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="home-popular-section page-container">
+        <div className="home-section-heading">
+          <h2>Популярные модели</h2>
+          <p>Быстрый переход к стоимости ремонта выбранных устройств.</p>
+        </div>
+        <div className="home-popular-grid">
+          <Link to="/prices?type=1&brand=Apple&model=iPhone%2018%20Pro%20Max" className="home-popular-card">
+            <span className="home-popular-icon"><Smartphone size={25} /></span>
+            <span className="home-popular-copy"><small>Apple</small><strong>iPhone 18 Pro Max</strong><span>Посмотреть стоимость ремонта</span></span>
+            <ArrowUpRight size={20} />
+          </Link>
+          <Link to="/prices?type=1&brand=Samsung&model=Z%20Fold8" className="home-popular-card">
+            <span className="home-popular-icon"><Smartphone size={25} /></span>
+            <span className="home-popular-copy"><small>Samsung</small><strong>Galaxy Z Fold8</strong><span>Посмотреть стоимость ремонта</span></span>
+            <ArrowUpRight size={20} />
+          </Link>
+        </div>
+      </section>
+
       <section className="home-bottom-cta page-container">
         <div><h2>Нужна помощь с устройством?</h2><p>Оставьте заявку — мы свяжемся с вами.</p></div>
         <Link to="/booking" className="home-primary-button">Записаться в сервис <ArrowUpRight size={18} /></Link>

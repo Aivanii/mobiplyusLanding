@@ -9,6 +9,7 @@ import { getErrorMessage, money } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
 import { filterPublicFilials, getAccessoryCategory, isHiddenPublicFilial } from '../lib/publicData'
 
+const PAGE_SIZE = 24
 const icons: Record<string, LucideIcon> = { 'Кабели': Cable, 'Зарядные устройства': BatteryCharging, 'Защита': Shield, 'Наушники': Headphones, 'Чехлы': ShoppingBag }
 const demoMode = import.meta.env.VITE_DEMO_DATA === 'true'
 
@@ -17,15 +18,21 @@ interface StockCardProps { item: AccessoryItem; index: number }
 function StockCard({ item, index }: StockCardProps) {
   const Icon = icons[getAccessoryCategory(item)] || ShoppingBag
   return (
-    <motion.article className="stock-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45, delay: index * .045 }}>
-      <div className={`stock-product-art stock-product-art--${index % 4}`}>
+    <motion.article className="stock-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35, delay: Math.min(index * .025, .2) }}>
+      <div className={'stock-product-art stock-product-art--' + (index % 4)}>
         <div className="stock-product-icon"><Icon size={34} strokeWidth={1.35} /></div>
       </div>
       <div className="stock-card-body">
         {(item.brand || item.color) && <div className="stock-card-brand">{item.brand && <span>{item.brand}</span>}{item.brand && item.color && <span className="stock-card-separator">•</span>}{item.color && <span>{item.color}</span>}</div>}
         <h3>{item.name}</h3>
-        <div className="stock-card-price-row"><b>{money(item.price)}</b><span className={Number(item.stock) > 0 ? 'stock-available' : 'stock-empty'}><i />{Number(item.stock) > 0 ? `В наличии: ${item.stock}` : 'Нет в наличии'}</span></div>
-        <div className="stock-card-branch"><MapPin size={16} /><span><b>{item.filial || item.branch || 'Филиал не указан'}</b><small>{item.address || item.filial_address || 'Уточняйте адрес у сотрудников'}</small></span></div>
+        <div className="stock-card-price-row">
+          <b>{money(item.price)}</b>
+          <span className={Number(item.stock) > 0 ? 'stock-available' : 'stock-empty'}><i />{Number(item.stock) > 0 ? 'В наличии: ' + item.stock : 'Нет в наличии'}</span>
+        </div>
+        <div className="stock-card-branch">
+          <MapPin size={16} />
+          <span><b>{item.filial || item.branch || 'Филиал не указан'}</b><small>{item.address || item.filial_address || 'Уточняйте адрес у сотрудников'}</small></span>
+        </div>
       </div>
     </motion.article>
   )
@@ -37,41 +44,69 @@ export default function AccessoriesPage() {
   const [branch, setBranch] = useState('all')
   const [category, setCategory] = useState('Все')
   const [search, setSearch] = useState('')
+  const [activeSearch, setActiveSearch] = useState('')
   const [loading, setLoading] = useState(true)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [offset, setOffset] = useState(0)
+  const [hasMore, setHasMore] = useState(false)
   const [demo, setDemo] = useState(false)
   const [apiError, setApiError] = useState('')
 
   useEffect(() => {
     let alive = true
-    Promise.all([api.getAccessories(), api.getFilials().catch(() => ({ items: [] }))]).then(([stock, branchResult]) => {
+    api.getFilials()
+      .then((result) => alive && setBranches(result.items || []))
+      .catch(() => {})
+    return () => { alive = false }
+  }, [])
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setActiveSearch(search.trim()), 300)
+    return () => window.clearTimeout(timer)
+  }, [search])
+
+  useEffect(() => {
+    let alive = true
+    setLoading(true)
+    setApiError('')
+    setItems([])
+    setOffset(0)
+    setHasMore(false)
+
+    api.getAccessories({
+      limit: PAGE_SIZE,
+      offset: 0,
+      filial_id: branch === 'all' ? undefined : Number(branch),
+      q: activeSearch || undefined,
+    }).then((result) => {
       if (!alive) return
-      const rows = stock.items || []
-      setBranches(branchResult.items || [])
+      const rows = result.items || []
+      setDemo(Boolean(result.demo))
       if (rows.length) {
         setItems(rows)
-        setDemo(Boolean(stock.demo))
-      } else if (demoMode) {
+      } else if (demoMode && branch === 'all' && !activeSearch) {
         setItems(demoAccessories)
         setDemo(true)
       } else {
         setItems([])
-        setDemo(Boolean(stock.demo))
       }
+      setOffset(result.next_offset ?? rows.length)
+      setHasMore(Boolean(result.has_more))
     }).catch((error) => {
       if (!alive) return
       setApiError(getErrorMessage(error, 'Не удалось загрузить наличие аксессуаров.'))
-      if (demoMode) {
+      if (demoMode && branch === 'all' && !activeSearch) {
         setItems(demoAccessories)
         setDemo(true)
       }
-      api.getFilials().then((result) => alive && setBranches(result.items || [])).catch(() => {})
     }).finally(() => alive && setLoading(false))
+
     return () => { alive = false }
-  }, [])
+  }, [branch, activeSearch])
 
   const availableBranches = useMemo(() => filterPublicFilials(branches), [branches])
   const hiddenBranchIds = useMemo(() => new Set(branches.filter((item) => isHiddenPublicFilial(item.name)).map((item) => String(item.id))), [branches])
-  const catalogItems = useMemo<AccessoryItem[]>(() => items.filter((item) => !/запчаст|запасная часть/i.test(`${item.name || ''} ${item.category || ''} ${item.accessory_type || ''}`)), [items])
+  const catalogItems = useMemo<AccessoryItem[]>(() => items.filter((item) => !/запчаст|запасная часть/i.test((item.name || '') + ' ' + (item.category || '') + ' ' + (item.accessory_type || ''))), [items])
   const categories = useMemo<string[]>(() => ['Все', ...new Set(catalogItems.map((item) => getAccessoryCategory(item)))], [catalogItems])
   const visibleItems = useMemo<AccessoryItem[]>(() => catalogItems.filter((item) => {
     const itemBranch = String(item.filial_id ?? item.branch_id ?? '')
@@ -86,6 +121,31 @@ export default function AccessoriesPage() {
     return matchesBranch && matchesCategory && matchesSearch
   }), [catalogItems, branches, availableBranches, hiddenBranchIds, branch, category, search])
 
+  const loadMore = async () => {
+    if (loadingMore || !hasMore || demo) return
+    setLoadingMore(true)
+    setApiError('')
+    try {
+      const result = await api.getAccessories({
+        limit: PAGE_SIZE,
+        offset,
+        filial_id: branch === 'all' ? undefined : Number(branch),
+        q: activeSearch || undefined,
+      })
+      const nextItems = result.items || []
+      setItems((current) => {
+        const known = new Set(current.map((item) => String(item.filial_id ?? '') + ':' + String(item.id)))
+        return current.concat(nextItems.filter((item) => !known.has(String(item.filial_id ?? '') + ':' + String(item.id))))
+      })
+      setOffset(result.next_offset ?? (offset + nextItems.length))
+      setHasMore(Boolean(result.has_more))
+    } catch (error) {
+      setApiError(getErrorMessage(error, 'Не удалось загрузить следующую страницу каталога.'))
+    } finally {
+      setLoadingMore(false)
+    }
+  }
+
   return (
     <div className="inner-page page-container">
       <PageIntro title="Аксессуары" description="Посмотрите цены и наличие аксессуаров в доступных филиалах." />
@@ -93,8 +153,8 @@ export default function AccessoriesPage() {
       <section className="stock-toolbar">
         <div className="stock-toolbar-title"><h2>Каталог аксессуаров</h2><Link to="/parts" className="stock-parts-link">Нужны запчасти?</Link></div>
         <div className="stock-controls">
-          <label className="stock-search"><Search size={16} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Название или бренд" /></label>
-          <label className="stock-branch-select"><MapPin size={15} /><select value={branch} onChange={(e) => setBranch(e.target.value)}><option value="all">Все филиалы</option>{availableBranches.map((item) => <option key={item.id} value={String(item.id)}>{item.name}</option>)}{availableBranches.length === 0 && <option value="all">Филиалы пока недоступны</option>}</select><ChevronDown size={14} /></label>
+          <label className="stock-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Название или бренд" /></label>
+          <label className="stock-branch-select"><MapPin size={15} /><select value={branch} onChange={(event) => setBranch(event.target.value)}><option value="all">Все филиалы</option>{availableBranches.map((item) => <option key={item.id} value={String(item.id)}>{item.name}</option>)}</select><ChevronDown size={14} /></label>
         </div>
       </section>
 
@@ -106,8 +166,28 @@ export default function AccessoriesPage() {
       {demo && <div className="stock-demo-warning"><CircleAlert size={16} /><span><b>Демонстрационные данные.</b> Они показывают внешний вид каталога и не отражают реальные цены и остатки.</span></div>}
       {apiError && !demo && <FormError>{apiError}</FormError>}
 
-      {loading ? <div className="stock-loading"><div /><span>Загружаем наличие в филиалах</span></div> : visibleItems.length ? <div className="stock-grid">{visibleItems.map((item, index) => <StockCard key={item.id ?? `${item.name}-${index}`} item={item} index={index} />)}</div> : (
-        <div className="stock-empty-state"><div className="stock-empty-art"><div /><div /><div /></div><h3>{items.length ? 'Ничего не нашлось.' : apiError ? 'Не удалось загрузить наличие.' : 'Пока нет доступных аксессуаров.'}</h3><p>{items.length ? 'Попробуйте другой запрос или выберите другой филиал.' : apiError ? 'Проверьте соединение с сервером и доступность складского каталога.' : 'Сейчас в филиалах нет доступных для продажи аксессуаров.'}</p><Link to="/booking" className="button button-primary">Записаться в сервис <ArrowUpRight size={16} /></Link></div>
+      {loading ? (
+        <div className="stock-loading"><div /><span>Загружаем наличие в филиалах</span></div>
+      ) : visibleItems.length ? (
+        <>
+          <div className="stock-grid">
+            {visibleItems.map((item, index) => <StockCard key={String(item.filial_id ?? item.branch_id ?? 'branch') + ':' + String(item.id)} item={item} index={index} />)}
+          </div>
+        </>
+      ) : (
+        <div className="stock-empty-state">
+          <h3>{items.length ? 'Ничего не нашлось.' : apiError ? 'Не удалось загрузить наличие.' : 'Пока нет доступных аксессуаров.'}</h3>
+          <p>{items.length ? 'Попробуйте другой запрос, категорию или филиал.' : apiError ? 'Проверьте соединение с сервером и доступность складского каталога.' : 'Сейчас в филиалах нет доступных для продажи аксессуаров.'}</p>
+          <Link to="/booking" className="button button-primary">Записаться в сервис <ArrowUpRight size={16} /></Link>
+        </div>
+      )}
+
+      {hasMore && !demo && !loading && (
+        <div className="catalog-more">
+          <button type="button" className="catalog-more-button" onClick={loadMore} disabled={loadingMore}>
+            {loadingMore ? 'Загружаем…' : 'Показать ещё аксессуары'}
+          </button>
+        </div>
       )}
 
       <p className="stock-bottom-note">Наличие может меняться в течение дня. Перед поездкой рекомендуем уточнить товар в выбранном филиале.</p>
