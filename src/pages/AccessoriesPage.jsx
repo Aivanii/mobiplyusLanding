@@ -58,7 +58,7 @@ export default function AccessoriesPage() {
     }).catch((error) => {
       if (!alive) return
       setApiError(error.message)
-      if (demoMode || error.status === 404 || error.status === 0) {
+      if (demoMode) {
         setItems(demoAccessories)
         setDemo(true)
       }
@@ -100,7 +100,7 @@ export default function AccessoriesPage() {
       {apiError && !demo && <FormError>{apiError}</FormError>}
 
       {loading ? <div className="stock-loading"><div /><span>Загружаем наличие в филиалах</span></div> : visibleItems.length ? <div className="stock-grid">{visibleItems.map((item, index) => <StockCard key={item.id ?? `${item.name}-${index}`} item={item} index={index} demo={demo} />)}</div> : (
-        <div className="stock-empty"><div className="stock-empty-art"><div /><div /><div /></div><h3>{items.length ? 'Ничего не нашлось.' : 'Складской каталог пока не подключён.'}</h3><p>{items.length ? 'Попробуйте другой запрос или выберите другой филиал.' : 'Для показа актуальных остатков нужен отдельный метод API: он должен возвращать товары, цены, количество и филиал.'}</p><Link to="/booking" className="button button-primary">Записаться в сервис <ArrowUpRight size={16} /></Link></div>
+        <div className="stock-empty"><div className="stock-empty-art"><div /><div /><div /></div><h3>{items.length ? 'Ничего не нашлось.' : apiError ? 'Не удалось загрузить наличие.' : 'Пока нет доступных аксессуаров.'}</h3><p>{items.length ? 'Попробуйте другой запрос или выберите другой филиал.' : apiError ? 'Проверьте соединение с сервером и доступность складского каталога.' : 'Сейчас в филиалах нет доступных для продажи аксессуаров.'}</p><Link to="/booking" className="button button-primary">Записаться в сервис <ArrowUpRight size={16} /></Link></div>
       )}
 
       <div className="stock-bottom-note"><div><Sparkles size={16} /><span>Наличие меняется в течение дня</span></div><span>Перед поездкой рекомендуем уточнить товар у филиала.</span></div>
