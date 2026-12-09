@@ -22,9 +22,9 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link to="/" className="brand-lockup" onClick={closeMenu} aria-label="MobiPlus — главная">
+        <Link to="/" className="brand-lockup" onClick={closeMenu} aria-label="mobi+ — главная">
           <span className="brand-symbol"><span /><span /></span>
-          <span className="brand-word">mobi<span>plus</span><sup>®</sup></span>
+          <span className="brand-word">mobi<span>+</span></span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Основное меню">
@@ -74,7 +74,7 @@ export function Footer() {
         <div className="footer-brand">
           <Link to="/" className="brand-lockup brand-lockup--footer">
             <span className="brand-symbol"><span /><span /></span>
-            <span className="brand-word">mobi<span>plus</span><sup>®</sup></span>
+            <span className="brand-word">mobi<span>+</span></span>
           </Link>
           <p className="footer-note">Ремонтируем технику и помогаем<br />ей снова работать каждый день.</p>
         </div>
@@ -95,24 +95,22 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} MOBIPLUS</span>
+        <span>© {new Date().getFullYear()} mobi+</span>
         <span>Новосибирск</span>
       </div>
     </footer>
   )
 }
 
-interface PageIntroProps { index: string; eyebrow: string; title: ReactNode; description?: string; aside?: ReactNode }
+interface PageIntroProps { index?: string; eyebrow?: string; title: ReactNode; description?: string }
 
-export function PageIntro({ eyebrow, title, description, aside }: PageIntroProps) {
+export function PageIntro({ title, description }: PageIntroProps) {
   return (
     <div className="page-intro">
       <div className="page-intro__main">
-        <div className="eyebrow">{eyebrow}</div>
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
-      {aside && <div className="page-intro__aside">{aside}</div>}
     </div>
   )
 }

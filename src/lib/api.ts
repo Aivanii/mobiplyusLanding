@@ -71,9 +71,9 @@ export const api = {
 }
 
 export const demoAccessories: AccessoryItem[] = [
-  { id: 'demo-1', name: 'Кабель USB‑C — USB‑C', brand: 'MobiPlus', category: 'Кабели', price: 690, stock: 7, filial: 'Центральный', address: 'ул. Ленина, 12', color: 'Лаванда' },
+  { id: 'demo-1', name: 'Кабель USB‑C — USB‑C', brand: 'mobi+', category: 'Кабели', price: 690, stock: 7, filial: 'Центральный', address: 'ул. Ленина, 12', color: 'Лаванда' },
   { id: 'demo-2', name: 'Защитное стекло iPhone 15', brand: 'Hoco', category: 'Защита', price: 490, stock: 12, filial: 'Титова 1', address: 'ул. Титова, 1', color: 'Прозрачный' },
   { id: 'demo-3', name: 'Блок питания 20W USB‑C', brand: 'Apple', category: 'Зарядные устройства', price: 2490, stock: 3, filial: 'Мичурина', address: 'ул. Мичурина, 8', color: 'Белый' },
-  { id: 'demo-4', name: 'Чехол Soft Touch', brand: 'MobiPlus', category: 'Чехлы', price: 990, stock: 5, filial: 'Центральный', address: 'ул. Ленина, 12', color: 'Графит' },
+  { id: 'demo-4', name: 'Чехол Soft Touch', brand: 'mobi+', category: 'Чехлы', price: 990, stock: 5, filial: 'Центральный', address: 'ул. Ленина, 12', color: 'Графит' },
   { id: 'demo-5', name: 'Наушники Bluetooth', brand: 'Xiaomi', category: 'Наушники', price: 3190, stock: 2, filial: 'Титова 1', address: 'ул. Титова, 1', color: 'Чёрный' },
 ]

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, FileText, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react'
 import { PageIntro } from '../components/SiteShell'
 import { LEGAL_OPERATOR, PERSONAL_DATA_CONSENT_VERSION } from '../lib/legal'
 
@@ -29,7 +29,7 @@ function PrivacyContent() {
   return (
     <>
       <Section title="1. Кто обрабатывает данные">
-        <p>Оператор персональных данных — организация или индивидуальный предприниматель, указанные в реквизитах ниже. Именно оператор определяет цели и состав обработки данных посетителей сайта MobiPlus.</p>
+        <p>Оператор персональных данных — организация или индивидуальный предприниматель, указанные в реквизитах ниже. Именно оператор определяет цели и состав обработки данных посетителей сайта mobi+.</p>
         <OperatorDetails />
       </Section>
       <Section title="2. Какие данные и для чего используются">
@@ -69,7 +69,7 @@ function ConsentContent() {
   return (
     <>
       <Section title="1. Оператор и подтверждение согласия">
-        <p>Я, пользователь формы онлайн-записи MobiPlus, свободно, своей волей и в своём интересе даю отдельное согласие оператору, указанному ниже, на обработку моих персональных данных на условиях этого документа.</p>
+        <p>Я, пользователь формы онлайн-записи mobi+, свободно, своей волей и в своём интересе даю отдельное согласие оператору, указанному ниже, на обработку моих персональных данных на условиях этого документа.</p>
         <OperatorDetails />
       </Section>
       <Section title="2. Перечень данных">
@@ -95,7 +95,7 @@ function TermsContent() {
   return (
     <>
       <Section title="1. Для чего предназначен сайт">
-        <p>Сайт MobiPlus предоставляет информацию о сервисном центре, позволяет посмотреть цены, проверить статус существующего заказа, узнать о наличии аксессуаров и отправить предварительную заявку на посещение сервиса.</p>
+        <p>Сайт mobi+ предоставляет информацию о сервисном центре, позволяет посмотреть цены, проверить статус существующего заказа, узнать о наличии аксессуаров и отправить предварительную заявку на посещение сервиса.</p>
       </Section>
       <Section title="2. Онлайн-запись">
         <p>Отправка формы означает направление заявки и не является подтверждением окончательной стоимости, срока или заключением договора на ремонт. Сотрудник сервиса может связаться с пользователем для уточнения деталей. Объём работ, стоимость и сроки согласуются до начала ремонта после диагностики.</p>
@@ -123,7 +123,7 @@ export default function LegalPage({ kind }: LegalPageProps) {
   const meta = pageMeta[kind]
   return (
     <div className="inner-page page-container legal-page">
-      <PageIntro index={meta.index} eyebrow={meta.eyebrow} title={meta.title} description={meta.description} aside={<div className="legal-aside"><ShieldCheck size={22} /><span>Редакция от 9 декабря 2026 года</span></div>} />
+      <PageIntro index={meta.index} eyebrow={meta.eyebrow} title={meta.title} description={meta.description} />
       <article className="legal-document">
         <div className="legal-document-heading">
           <div><FileText size={22} /><span>{kind === 'privacy' ? 'Политика обработки персональных данных' : kind === 'consent' ? 'Согласие на обработку персональных данных' : 'Правила использования сайта'}</span></div>
