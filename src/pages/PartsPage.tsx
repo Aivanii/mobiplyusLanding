@@ -7,6 +7,7 @@ import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
 import { filterPublicFilials } from '../lib/publicData'
 import { FormError, PageIntro } from '../components/SiteShell'
+import StockPhotoGallery from '../components/StockPhotoGallery'
 
 const PAGE_SIZE = 24
 
@@ -159,9 +160,12 @@ export default function PartsPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: .3, delay: Math.min(index * .025, .2) }}
                 >
-                  <div className={'stock-product-art stock-product-art--' + (index % 4)}>
-                    <div className="stock-product-icon"><Wrench size={34} strokeWidth={1.35} /></div>
-                  </div>
+                  <StockPhotoGallery
+                    className={'stock-product-art stock-product-art--' + (index % 4)}
+                    images={item.images}
+                    name={item.name}
+                    fallback={<div className="stock-product-icon"><Wrench size={34} strokeWidth={1.35} /></div>}
+                  />
                   <div className="stock-card-body">
                     <div className="stock-card-brand"><span>Запчасть</span></div>
                     <h3>{item.name}</h3>
