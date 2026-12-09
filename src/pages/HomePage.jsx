@@ -1,106 +1,127 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, Clock3, MapPin, ScanLine, ShieldCheck, Smartphone, Wrench, Zap } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Clock3, MapPin, Package, ScanSearch, ShieldCheck, Wrench } from 'lucide-react'
 
-const reveal = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] } },
-}
-
-const tools = [
-  { id: '01', icon: ScanLine, title: 'Где мой заказ?', text: 'Узнайте, что происходит с устройством прямо сейчас.', to: '/status', action: 'Проверить статус', tone: 'violet' },
-  { id: '02', icon: Wrench, title: 'Сколько стоит ремонт?', text: 'Подберите устройство и посмотрите цены на работы.', to: '/prices', action: 'Открыть прайс', tone: 'orange' },
-  { id: '03', icon: Zap, title: 'Нужен аксессуар', text: 'Найдите нужную вещь и проверьте наличие в филиалах.', to: '/accessories', action: 'Смотреть наличие', tone: 'mint' },
+const routes = [
+  {
+    number: '01',
+    tag: 'СЛЕДИТЬ',
+    title: <>Где моя<br />техника?</>,
+    description: 'Путь устройства — от приёмки до выдачи.',
+    link: 'Проверить заказ',
+    to: '/status',
+    icon: ScanSearch,
+    className: 'service-route--status',
+  },
+  {
+    number: '02',
+    tag: 'УЗНАТЬ',
+    title: <>Стоимость<br />ремонта</>,
+    description: 'Работы и цены для вашей модели.',
+    link: 'Открыть прайс',
+    to: '/prices',
+    icon: Wrench,
+    className: 'service-route--price',
+  },
+  {
+    number: '03',
+    tag: 'НАЙТИ',
+    title: <>Аксессуары<br />рядом</>,
+    description: 'Что есть в наличии в наших точках.',
+    link: 'Посмотреть',
+    to: '/accessories',
+    icon: Package,
+    className: 'service-route--accessories',
+  },
 ]
 
 export default function HomePage() {
   return (
     <>
-      <section className="hero-section page-container">
-        <div className="hero-index"><span>01 / СЕРВИС, КОТОРЫЙ РЯДОМ</span><i /></div>
-        <div className="hero-grid">
-          <motion.div className="hero-copy" initial="hidden" animate="show" variants={reveal}>
-            <div className="eyebrow eyebrow--hero"><span>МЕНЬШЕ ОЖИДАНИЯ. БОЛЬШЕ ДЕЛА.</span><i /></div>
-            <h1>Техника снова <em>в деле.</em></h1>
-            <p className="hero-description">Ремонтируем, подбираем, возвращаем к жизни. Всё, что нужно вашей технике — в одном месте.</p>
-            <div className="hero-buttons">
-              <Link to="/booking" className="button button-primary">Записаться на ремонт <ArrowUpRight size={17} /></Link>
-              <Link to="/status" className="button button-quiet">Проверить заказ <ArrowRight size={16} /></Link>
+      <section className="editorial-hero page-container">
+        <div className="editorial-topline">
+          <div className="editorial-edition"><span>MP</span> / СЕРВИСНАЯ СРЕДА</div>
+          <div className="editorial-location"><MapPin size={13} /> НОВОСИБИРСК <i /> РАБОТАЕМ КАЖДЫЙ ДЕНЬ</div>
+          <div className="editorial-index">№ 001—026</div>
+        </div>
+
+        <div className="editorial-hero-grid">
+          <motion.div className="editorial-heading" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .7, ease: [0.22, 1, 0.36, 1] }}>
+            <div className="editorial-overline"><span className="editorial-overline-mark" /> НЕ ПРОСТО РЕМОНТ. ЗАБОТА О ТЕХНИКЕ.</div>
+            <h1>Снова<br />в <em>строю.</em></h1>
+            <div className="editorial-heading-bottom">
+              <p>Возвращаем устройствам жизнь. Честно диагностируем, аккуратно ремонтируем и остаёмся на связи на каждом этапе.</p>
+              <Link to="/booking" className="editorial-cta">Записаться на ремонт <ArrowUpRight size={19} /></Link>
             </div>
-            <div className="hero-footnote"><span className="live-dot" />Принимаем технику каждый день <span className="footnote-separator">/</span> Работаем по Новосибирску</div>
+            <div className="editorial-side-index"><span>01</span><i /> MOBIPLUS / CUSTOMER CARE</div>
           </motion.div>
 
-          <motion.div className="hero-art" initial={{ opacity: 0, scale: .94, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: .9, delay: .12, ease: [0.22, 1, 0.36, 1] }}>
-            <div className="hero-orbit hero-orbit--one" /><div className="hero-orbit hero-orbit--two" />
-            <div className="hero-art-caption"><span>MP / LAB</span><span>REPAIR STUDIO — 2026</span></div>
-            <div className="device-stage">
-              <div className="device-shadow" />
-              <div className="device-device">
-                <div className="device-side-button device-side-button--one" /><div className="device-side-button device-side-button--two" />
-                <div className="device-screen">
-                  <div className="screen-top"><span>9:41</span><span className="screen-camera" /><span>•••</span></div>
-                  <div className="screen-greeting">Добрый день<span>!</span></div>
-                  <div className="screen-line screen-line--long" /><div className="screen-line screen-line--short" />
-                  <div className="screen-widget"><div className="widget-spark"><i /><i /><i /><i /><i /><i /><i /></div><div><span>DEVICE HEALTH</span><b>98<small>%</small></b></div></div>
-                  <div className="screen-bottom"><span /><span /><span /><span /></div>
-                </div>
+          <motion.div className="editorial-visual" initial={{ opacity: 0, scale: .96, rotate: 1.5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: .9, delay: .12, ease: [0.22, 1, 0.36, 1] }}>
+            <div className="visual-disc"><span className="visual-disc-label visual-disc-label--top">REPAIR / RESTORE / REPEAT</span><span className="visual-disc-label visual-disc-label--bottom">MADE TO WORK AGAIN</span></div>
+            <div className="visual-crosshair visual-crosshair--one" /><div className="visual-crosshair visual-crosshair--two" />
+            <div className="visual-phone">
+              <div className="visual-phone-side" />
+              <div className="visual-phone-screen">
+                <div className="visual-phone-top"><span>09:41</span><i /><span>•••</span></div>
+                <div className="visual-phone-orb"><span>MP</span><i /></div>
+                <div className="visual-phone-title">Всё снова<br /><b>работает.</b></div>
+                <div className="visual-phone-lines"><i /><i /><i /></div>
+                <div className="visual-phone-status"><span>DEVICE CHECK</span><b>98<small>%</small></b><i /></div>
+                <div className="visual-phone-footer"><span>ПРОВЕРЕНО</span><ShieldCheck size={14} /></div>
               </div>
-              <div className="floating-label floating-label--top"><span className="floating-label-icon"><ShieldCheck size={17} /></span><span><b>Проверено</b><small>Каждая деталь на месте</small></span><i>↗</i></div>
-              <div className="floating-label floating-label--bottom"><span className="floating-label-icon floating-label-icon--dark"><Wrench size={16} /></span><span><b>Точная диагностика</b><small>Без лишних обещаний</small></span><i>✳</i></div>
             </div>
-            <div className="hero-vertical-note">GOOD CARE / REAL PEOPLE / MOBIPLUS</div>
-            <div className="hero-art-stamp"><span>М</span><small>ТВОЙ СЕРВИС-<br />ПАРТНЁР</small></div>
+            <div className="visual-ticket">
+              <div className="visual-ticket-top"><span>СЕРВИС / 001</span><span className="visual-live"><i /> ONLINE</span></div>
+              <div className="visual-ticket-label">Всё под контролем</div>
+              <div className="visual-ticket-bottom"><span>СТАТУС ВАШЕГО ЗАКАЗА</span><Link to="/status" aria-label="Проверить статус заказа"><ArrowUpRight size={18} /></Link></div>
+            </div>
+            <div className="visual-sticker"><span>CARE</span><b>✳</b><small>НЕ ТЕРЯЕМ<br />ВАШУ СВЯЗЬ</small></div>
+            <div className="visual-coordinate">54°59′N<br />82°54′E</div>
           </motion.div>
         </div>
-        <div className="hero-scroll-cue"><span>ЛИСТАЙТЕ НИЖЕ</span><ArrowDown size={14} /></div>
+        <div className="editorial-bottomline"><span>ПОДХОДИМ К ТЕХНИКЕ С УМОМ</span><span>SCROLL TO EXPLORE <ArrowDownRight size={14} /></span></div>
       </section>
 
-      <section className="signal-strip page-container">
-        <div className="signal-label">ХОРОШИЙ СЕРВИС<br />ВИДНО В ДЕТАЛЯХ</div>
-        <div className="signal-item"><strong>01<span>.</span></strong><span>Понятная стоимость<br />до начала работ</span></div>
-        <div className="signal-item"><strong>02<span>.</span></strong><span>Контроль статуса<br />без звонков</span></div>
-        <div className="signal-item"><strong>03<span>.</span></strong><span>Филиалы рядом<br />с привычными маршрутами</span></div>
-        <div className="signal-mark">MP<span>✳</span></div>
-      </section>
-
-      <section className="tools-section page-container">
-        <div className="section-heading-row">
-          <div><div className="eyebrow"><span>СЕРВИС В ПАРУ КАСАНИЙ</span><i /></div><h2>С чего начнём<span>?</span></h2></div>
-          <p>Нужный инструмент — без долгих поисков по сайту. Выберите, что хотите сделать.</p>
+      <section className="service-routes page-container">
+        <div className="routes-heading">
+          <div className="routes-heading-mark">02 <i /> НАВИГАЦИЯ ПО СЕРВИСУ</div>
+          <h2>Выберите<br /><em>свой маршрут.</em></h2>
+          <p>Три простых способа решить вопрос с техникой — без лишних шагов.</p>
         </div>
-        <div className="tool-grid">
-          {tools.map((tool, index) => {
-            const Icon = tool.icon
-            return (
-              <motion.div key={tool.id} className={`tool-card tool-card--${tool.tone}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: index * .08 }}>
-                <div className="tool-card-top"><span className="tool-number">{tool.id} / 03</span><div className="tool-icon"><Icon size={20} strokeWidth={1.8} /></div></div>
-                <h3>{tool.title}</h3><p>{tool.text}</p>
-                <Link to={tool.to} className="tool-action">{tool.action}<span><ArrowUpRight size={17} /></span></Link>
-                <div className="tool-card-decoration">{tool.id}</div>
-              </motion.div>
-            )
-          })}
+        <div className="service-route-grid">
+          {routes.map(({ number, tag, title, description, link, to, icon: Icon, className }, index) => (
+            <motion.div key={number} className={`service-route ${className}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .58, delay: index * .09 }}>
+              <Link to={to} className="service-route-link">
+                <div className="service-route-top"><span>{number} / {tag}</span><Icon size={20} strokeWidth={1.55} /></div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <div className="service-route-bottom"><span>{link}</span><i><ArrowUpRight size={18} /></i></div>
+                <span className="service-route-ghost">{number}</span>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      <section className="booking-feature page-container">
-        <div className="booking-feature-panel">
-          <div className="feature-topline"><span>04 / ОНЛАЙН-ЗАПИСЬ</span><span>НЕ НУЖНО ЗВОНИТЬ</span></div>
-          <div className="feature-main">
-            <div><div className="eyebrow eyebrow--inverse"><span>ВАША ТЕХНИКА В НАДЁЖНЫХ РУКАХ</span><i /></div><h2>Пока вы заняты<br /><em>своим делом.</em></h2><p>Выберите удобный филиал и время. Мы подготовимся к вашему визиту заранее.</p><Link to="/booking" className="button button-light">Выбрать время <ArrowUpRight size={17} /></Link></div>
-            <div className="feature-visual">
-              <div className="feature-date-card"><span>СЛЕДУЮЩИЙ ШАГ</span><b>Выберите<br />удобное время</b><div className="calendar-line"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span></div><div className="calendar-dates"><i>08</i><i>09</i><i className="is-selected">10</i><i>11</i><i>12</i></div><div className="calendar-foot"><Clock3 size={13} /> Подтверждение сразу после отправки</div></div>
-              <div className="feature-orbit" /><div className="feature-spark">✳</div>
-            </div>
+      <section className="studio-note page-container">
+        <div className="studio-note-index"><span>03</span><i /> НАШ ПОДХОД</div>
+        <div className="studio-note-main">
+          <h2>Сервис — это<br />точность, а не <em>обещания.</em></h2>
+          <div className="studio-note-list">
+            <div><span>01</span><b>Сначала разобраться</b><small>Диагностика до начала работ.</small></div>
+            <div><span>02</span><b>Объяснить по-человечески</b><small>Стоимость и решение без сюрпризов.</small></div>
+            <div><span>03</span><b>Довести до результата</b><small>Проверка устройства перед выдачей.</small></div>
           </div>
-          <div className="feature-bottomline"><span>СОХРАНИТЕ ВРЕМЯ ДЛЯ ВАЖНОГО</span><span>MAKE IT WORK AGAIN <ArrowUpRight size={13} /></span></div>
         </div>
       </section>
 
-      <section className="home-bottom page-container">
-        <div className="bottom-note"><MapPin size={16} /><span>НОВОСИБИРСК</span><i /></div>
-        <div className="bottom-cta"><h2>Есть вопрос?<br /><em>Начните с нас.</em></h2><Link to="/booking" className="round-cta" aria-label="Записаться на ремонт"><ArrowUpRight size={28} /></Link></div>
-        <div className="bottom-micro"><span>WE FIX. YOU MOVE.</span><span>MOBIPLUS / CUSTOMER SPACE</span></div>
+      <section className="booking-baton page-container">
+        <div className="booking-baton-index"><span>04 / ВАШ СЛЕДУЮЩИЙ ШАГ</span><span>NO CALLS NEEDED</span></div>
+        <div className="booking-baton-content">
+          <div><div className="booking-baton-eyebrow"><Clock3 size={14} /> ВЫБЕРИТЕ УДОБНОЕ ВРЕМЯ</div><h2>Пусть техника<br /><em>подождёт нас.</em></h2><p>Оставьте заявку онлайн — мы подготовимся к вашему визиту.</p><Link to="/booking" className="booking-baton-link">Записаться в сервис <ArrowUpRight size={18} /></Link></div>
+          <div className="booking-baton-art"><div className="booking-baton-ring booking-baton-ring--one" /><div className="booking-baton-ring booking-baton-ring--two" /><div className="booking-baton-core"><Wrench size={34} strokeWidth={1.15} /></div><span className="booking-baton-art-note">BOOK / REPAIR / RETURN</span></div>
+        </div>
+        <div className="booking-baton-bottom"><span>MOBIPLUS / REPAIR STUDIO</span><span>54°59′N — 82°54′E</span></div>
       </section>
     </>
   )
