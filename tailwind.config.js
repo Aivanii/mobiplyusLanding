@@ -5,11 +5,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
-        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Commissioner', 'sans-serif'],
+        display: ['Unbounded', 'sans-serif'],
+        mono: ['Space Mono', 'monospace'],
       },
       boxShadow: {
-        soft: '0 24px 80px rgba(37, 27, 74, .10)',
+        soft: '0 28px 90px rgba(34, 39, 31, .10)',
         violet: '0 18px 45px rgba(117, 82, 214, .22)',
       },
     },
