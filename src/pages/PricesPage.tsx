@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ChangeEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import { motion } from 'framer-motion'
-import { Check, ChevronDown, LoaderCircle, Search, SlidersHorizontal, X } from 'lucide-react'
+import {
+  CarFront, Check, ChevronDown, ChevronUp, Gamepad2, Headphones, Laptop,
+  LoaderCircle, Monitor, Search, SlidersHorizontal, Smartphone, Tablet, Watch, X,
+} from 'lucide-react'
 import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
 import BrandMark from '../components/BrandMark'
@@ -13,6 +15,36 @@ import { normalizeEquipmentTypes } from '../lib/publicData'
 const sampleTypes: EquipmentType[] = [
   { id: 1, name: 'Смартфоны' }, { id: 2, name: 'Планшеты' }, { id: 3, name: 'Ноутбуки' }, { id: 4, name: 'Часы' },
 ]
+
+function scrollToTopSlow(duration = 1550) {
+  const startY = window.scrollY
+  const startedAt = performance.now()
+  let frame = 0
+
+  const tick = (now: number) => {
+    const progress = Math.min(1, (now - startedAt) / duration)
+    const eased = progress < 0.5
+      ? 4 * progress * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 3) / 2
+    window.scrollTo(0, startY * (1 - eased))
+    if (progress < 1) frame = window.requestAnimationFrame(tick)
+  }
+
+  frame = window.requestAnimationFrame(tick)
+  return () => window.cancelAnimationFrame(frame)
+}
+
+function equipmentIcon(name: string) {
+  const value = name.toLowerCase()
+  if (/планшет|ipad|tablet/.test(value)) return Tablet
+  if (/ноутбук|компьютер|macbook/.test(value)) return Laptop
+  if (/часы|watch/.test(value)) return Watch
+  if (/консол|playstation|xbox/.test(value)) return Gamepad2
+  if (/автомоб|авто|car/.test(value)) return CarFront
+  if (/наушник|гарнитур/.test(value)) return Headphones
+  if (/телевиз|монитор|tv/.test(value)) return Monitor
+  return Smartphone
+}
 
 export default function PricesPage() {
   const [searchParams] = useSearchParams()
@@ -31,8 +63,12 @@ export default function PricesPage() {
   const [loading, setLoading] = useState({ types: true, brands: false, models: false, details: false })
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
+  const [typeSearch, setTypeSearch] = useState('')
+  const [brandSearch, setBrandSearch] = useState('')
   const [modelSearch, setModelSearch] = useState(() => requestedModel)
-  const [modelQuery, setModelQuery] = useState('')
+  const [modelQuery, setModelQuery] = useState(() => requestedModel.trim())
+  const [typePickerOpen, setTypePickerOpen] = useState(false)
+  const [modelPickerOpen, setModelPickerOpen] = useState(Boolean(requestedModel))
 
   useEffect(() => {
     let alive = true
@@ -41,7 +77,7 @@ export default function PricesPage() {
       const items = normalizeEquipmentTypes(result.items || [])
       const nextTypes = items.length ? items : sampleTypes
       setTypes(nextTypes)
-      if (nextTypes.length) {
+      if (requestedType) {
         const requested = nextTypes.find((item) => String(item.id) === requestedType)
         setSelectedType(requested ? String(requested.id) : '')
       }
@@ -50,35 +86,55 @@ export default function PricesPage() {
       setTypes(sampleTypes)
       setSelectedType('')
       setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))
-    }).finally(() => alive && setLoading((v) => ({ ...v, types: false })))
+    }).finally(() => alive && setLoading((value) => ({ ...value, types: false })))
     return () => { alive = false }
   }, [requestedType])
 
   useEffect(() => {
-    if (!selectedType) return
+    if (!selectedType) {
+      setBrands([])
+      setSelectedBrand('')
+      setSelectedModel('')
+      setDetails(null)
+      return
+    }
+
     let alive = true
-    setBrands([]); setModels([]); setSelectedBrand(''); setSelectedModel(''); setDetails(null)
-    setLoading((v) => ({ ...v, brands: true }))
+    setBrands([])
+    setModels([])
+    setSelectedBrand('')
+    setSelectedModel('')
+    setDetails(null)
+    setLoading((value) => ({ ...value, brands: true }))
     api.getPriceBrands(selectedType).then((result) => {
       if (!alive) return
       const items = result.items || []
       setBrands(items)
       if (!presetBrandApplied.current && requestedBrand && selectedType === requestedType) {
-        const requested = items.find((item) => item.name.toLowerCase() === requestedBrand.toLowerCase()) || items.find((item) => item.name.toLowerCase().includes(requestedBrand.toLowerCase()))
-        if (requested) setSelectedBrand(String(requested.id))
+        const requested = items.find((item) => item.name.toLowerCase() === requestedBrand.toLowerCase())
+          || items.find((item) => item.name.toLowerCase().includes(requestedBrand.toLowerCase()))
+        if (requested) {
+          setSelectedBrand(String(requested.id))
+          setModelPickerOpen(true)
+        }
         presetBrandApplied.current = true
       }
-    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))).finally(() => alive && setLoading((v) => ({ ...v, brands: false })))
+    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.')))
+      .finally(() => alive && setLoading((value) => ({ ...value, brands: false })))
     return () => { alive = false }
   }, [selectedType, requestedBrand, requestedType])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setModelQuery(modelSearch.trim()), 300)
+    const timer = window.setTimeout(() => setModelQuery(modelSearch.trim()), 320)
     return () => window.clearTimeout(timer)
   }, [modelSearch])
 
   useEffect(() => {
-    if (!selectedType || !selectedBrand) return
+    if (!selectedType || !selectedBrand) {
+      setModels([])
+      return
+    }
+
     let alive = true
     setModels([])
     setSelectedModel('')
@@ -90,9 +146,11 @@ export default function PricesPage() {
         const items = result.items || []
         setModels(items)
         if (!presetModelApplied.current && requestedModel) {
-          const requested = items.find((item) => item.name.toLowerCase() === requestedModel.toLowerCase()) || items.find((item) => item.name.toLowerCase().includes(requestedModel.toLowerCase()))
+          const requested = items.find((item) => item.name.toLowerCase() === requestedModel.toLowerCase())
+            || items.find((item) => item.name.toLowerCase().includes(requestedModel.toLowerCase()))
           if (requested) {
             setSelectedModel(String(requested.id))
+            setModelPickerOpen(false)
             presetModelApplied.current = true
           }
         }
@@ -106,21 +164,34 @@ export default function PricesPage() {
     if (!selectedModel) return
     let alive = true
     setDetails(null)
-    setLoading((v) => ({ ...v, details: true }))
+    setLoading((value) => ({ ...value, details: true }))
     api.getPriceDetails(selectedModel).then((result) => {
       if (alive) setDetails(result.item)
-    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))).finally(() => alive && setLoading((v) => ({ ...v, details: false })))
+    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.')))
+      .finally(() => alive && setLoading((value) => ({ ...value, details: false })))
     return () => { alive = false }
   }, [selectedModel])
 
   useEffect(() => {
     if (!selectedModel || !details) return
-    const timer = window.setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }, 100)
-    return () => window.clearTimeout(timer)
+    const cancel = scrollToTopSlow(1550)
+    return cancel
   }, [selectedModel, details])
 
+  const selectedTypeName = types.find((type) => String(type.id) === selectedType)?.name || ''
+  const selectedBrandName = brands.find((brand) => String(brand.id) === selectedBrand)?.name || ''
+  const selectedModelName = models.find((model) => String(model.id) === selectedModel)?.name || ''
+  const TypeIcon = equipmentIcon(selectedTypeName)
+
+  const filteredTypes = useMemo(() => {
+    const query = typeSearch.trim().toLowerCase()
+    return query ? types.filter((type) => type.name.toLowerCase().includes(query)) : types
+  }, [types, typeSearch])
+
+  const filteredBrands = useMemo(() => {
+    const query = brandSearch.trim().toLowerCase()
+    return query ? brands.filter((brand) => brand.name.toLowerCase().includes(query)) : brands
+  }, [brands, brandSearch])
 
   const visiblePrices = useMemo<PriceRow[]>(() => {
     const prices = details?.prices || []
@@ -128,50 +199,137 @@ export default function PricesPage() {
     return query ? prices.filter((row) => row.service?.toLowerCase().includes(query)) : prices
   }, [details, search])
 
-  const chooseBrand = (brand: PriceBrand) => { setSelectedBrand(String(brand.id)); setModelSearch(''); setModelQuery(''); setSelectedModel(''); setDetails(null); setError('') }
-  const clearBrand = () => { setSelectedBrand(''); setModelSearch(''); setModelQuery(''); setSelectedModel(''); setModels([]); setDetails(null); setError('') }
-  const chooseType = (event: ChangeEvent<HTMLSelectElement>) => { setSelectedType(event.target.value); setError('') }
+  const chooseType = (type: EquipmentType) => {
+    setSelectedType(String(type.id))
+    setSelectedBrand('')
+    setSelectedModel('')
+    setDetails(null)
+    setTypeSearch('')
+    setBrandSearch('')
+    setModelSearch('')
+    setModelQuery('')
+    setTypePickerOpen(false)
+    setModelPickerOpen(false)
+    setError('')
+  }
+
+  const chooseBrand = (brand: PriceBrand) => {
+    setSelectedBrand(String(brand.id))
+    setBrandSearch('')
+    setModelSearch('')
+    setModelQuery('')
+    setSelectedModel('')
+    setDetails(null)
+    setModelPickerOpen(true)
+    setError('')
+  }
+
+  const clearBrand = () => {
+    setSelectedBrand('')
+    setBrandSearch('')
+    setModelSearch('')
+    setModelQuery('')
+    setSelectedModel('')
+    setModels([])
+    setDetails(null)
+    setModelPickerOpen(false)
+    setError('')
+  }
+
+  const chooseModel = (model: PriceModel) => {
+    setSelectedModel(String(model.id))
+    setModelPickerOpen(false)
+    setError('')
+  }
 
   return (
-    <div className="inner-page page-container">
+    <div className="inner-page page-container price-page">
       <PageIntro title="Цены на ремонт" description="Выберите тип устройства, бренд и модель, чтобы посмотреть доступные работы и их стоимость." />
 
       <section className="price-explorer">
         <div className="explorer-sidebar">
           <h2>Выберите устройство</h2>
-          <label className="field"><span className="field-label">Тип устройства</span><div className="select-wrap"><select value={selectedType} onChange={chooseType} disabled={loading.types}><option value="">Выберите тип</option>{types.map((type) => <option value={type.id} key={type.id}>{type.name}</option>)}</select><ChevronDown size={16} /></div></label>
+
+          <div className="field custom-device-field">
+            <span className="field-label">Тип устройства</span>
+            <button type="button" className={`custom-picker-trigger ${typePickerOpen ? 'is-open' : ''}`} onClick={() => { setTypePickerOpen((open) => !open); setModelPickerOpen(false) }} disabled={loading.types}>
+              <span className="custom-picker-leading"><TypeIcon size={20} /></span>
+              <span className="custom-picker-value">{selectedTypeName || (loading.types ? 'Загружаем устройства…' : 'Выберите тип устройства')}</span>
+              {typePickerOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+            </button>
+            {typePickerOpen && (
+              <div className="custom-picker-panel">
+                <label className="custom-picker-search">
+                  <Search size={16} />
+                  <input value={typeSearch} onChange={(event) => setTypeSearch(event.target.value)} placeholder="Найти устройство" autoFocus />
+                </label>
+                <div className="custom-picker-options">
+                  {filteredTypes.map((type) => {
+                    const Icon = equipmentIcon(type.name)
+                    return (
+                      <button key={type.id} type="button" className={`custom-picker-option ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
+                        <span className="custom-picker-option-icon"><Icon size={18} /></span>
+                        <span>{type.name}</span>
+                        {String(type.id) === selectedType && <Check size={16} />}
+                      </button>
+                    )
+                  })}
+                  {!filteredTypes.length && <div className="custom-picker-empty">Ничего не найдено</div>}
+                </div>
+              </div>
+            )}
+          </div>
+
           <div className="field">
             <span className="field-label">Бренд</span>
             {loading.brands ? <LoadingLine label="Загружаем бренды" /> : selectedBrand ? (
               <button type="button" className="selected-brand-pill" onClick={clearBrand} aria-label="Убрать выбранный бренд">
-                <BrandMark name={brands.find((brand) => String(brand.id) === selectedBrand)?.name || ''} index={brands.findIndex((brand) => String(brand.id) === selectedBrand)} />
-                <span>{brands.find((brand) => String(brand.id) === selectedBrand)?.name || 'Выбранный бренд'}</span>
+                <BrandMark name={selectedBrandName} large />
+                <span>{selectedBrandName || 'Выбранный бренд'}</span>
                 <X size={17} />
               </button>
             ) : brands.length ? (
-              <div className="brand-picker">
-                {brands.map((brand, index) => (
-                  <button key={brand.id} type="button" className="brand-choice" onClick={() => chooseBrand(brand)}>
-                    <BrandMark name={brand.name} index={index} />
-                    <span>{brand.name}</span>
-                  </button>
-                ))}
-              </div>
+              <>
+                <label className="brand-picker-search">
+                  <Search size={16} />
+                  <input value={brandSearch} onChange={(event) => setBrandSearch(event.target.value)} placeholder="Найти бренд" />
+                </label>
+                <div className="brand-picker">
+                  {filteredBrands.map((brand, index) => (
+                    <button key={brand.id} type="button" className="brand-choice" onClick={() => chooseBrand(brand)}>
+                      <BrandMark name={brand.name} index={index} />
+                      <span>{brand.name}</span>
+                    </button>
+                  ))}
+                  {!filteredBrands.length && <div className="custom-picker-empty">Бренд не найден</div>}
+                </div>
+              </>
             ) : <div className="picker-placeholder">{selectedType ? 'Для этого типа пока нет брендов в прайсе.' : 'Сначала выберите тип устройства.'}</div>}
           </div>
-          <div className="field">
+
+          <div className="field custom-device-field">
             <span className="field-label">Модель</span>
-            <div className="price-model-search">
-              <Search size={16} />
-              <input value={modelSearch} onChange={(event) => setModelSearch(event.target.value)} placeholder="Найти модель" disabled={!selectedBrand} />
-            </div>
-            <div className="select-wrap">
-              <select value={selectedModel} onChange={(event) => { setSelectedModel(event.target.value); setError('') }} disabled={!selectedBrand || loading.models}>
-                <option value="">{loading.models ? 'Загрузка моделей...' : 'Выберите модель'}</option>
-                {models.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}
-              </select>
-              <ChevronDown size={16} />
-            </div>
+            <button type="button" className={`custom-picker-trigger ${modelPickerOpen ? 'is-open' : ''}`} onClick={() => { setModelPickerOpen((open) => !open); setTypePickerOpen(false) }} disabled={!selectedBrand}>
+              <span className="custom-picker-leading"><Smartphone size={19} /></span>
+              <span className="custom-picker-value">{selectedModelName || (loading.models ? 'Загружаем модели…' : 'Выберите модель')}</span>
+              {modelPickerOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+            </button>
+            {modelPickerOpen && selectedBrand && (
+              <div className="custom-picker-panel model-picker-panel">
+                <label className="custom-picker-search">
+                  <Search size={16} />
+                  <input value={modelSearch} onChange={(event) => setModelSearch(event.target.value)} placeholder="Найти модель" autoFocus />
+                </label>
+                <div className="custom-picker-options model-picker-options">
+                  {loading.models ? <div className="custom-picker-empty"><LoaderCircle className="spin" size={18} /> Загружаем модели…</div> : models.length ? models.map((model) => (
+                    <button key={model.id} type="button" className={`custom-picker-option ${String(model.id) === selectedModel ? 'is-selected' : ''}`} onClick={() => chooseModel(model)}>
+                      <span>{model.name}</span>
+                      {String(model.id) === selectedModel && <Check size={16} />}
+                    </button>
+                  )) : <div className="custom-picker-empty">Модели не найдены</div>}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -180,9 +338,9 @@ export default function PricesPage() {
           {error && <FormError>{error}</FormError>}
           {loading.details ? <div className="price-loading"><LoaderCircle className="spin" size={24} /><span>Собираем актуальные цены...</span></div> : details ? (
             <>
-              <div className="price-search"><Search size={16} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Найти услугу в списке" /><SlidersHorizontal size={15} /></div>
+              <div className="price-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Найти услугу в списке" /><SlidersHorizontal size={15} /></div>
               <div className="price-table-wrap">
-                {visiblePrices.length ? <div className="price-table">{visiblePrices.map((row, index) => <motion.div key={`${row.key}-${index}`} className="price-row" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index * .025, .25) }}><div className="price-row-name">{row.service}</div><div className="price-row-cost">{money(row.price)}</div><div className="price-row-check"><Check size={14} /></div></motion.div>)}</div> : <div className="no-prices">Ничего не найдено. Попробуйте изменить запрос.</div>}
+                {visiblePrices.length ? <div className="price-table">{visiblePrices.map((row, index) => <motion.div key={`${row.key}-${index}`} className="price-row" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3, delay: Math.min(index * .025, .24) }}><div className="price-row-name">{row.service}</div><div className="price-row-cost">{money(row.price)}</div><div className="price-row-check"><Check size={14} /></div></motion.div>)}</div> : <div className="no-prices">Ничего не найдено. Попробуйте изменить запрос.</div>}
               </div>
             </>
           ) : (
@@ -190,7 +348,6 @@ export default function PricesPage() {
           )}
         </div>
       </section>
-
     </div>
   )
 }
