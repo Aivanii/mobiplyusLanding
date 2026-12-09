@@ -11,7 +11,9 @@ const assets = [
   { key: 'google', file: 'google.svg' },
 ]
 
-export default function BrandMark({ name, index = 0, large = false }) {
+interface BrandMarkProps { name: string; index?: number; large?: boolean }
+
+export default function BrandMark({ name, index = 0, large = false }: BrandMarkProps) {
   const tone = tones[index % tones.length]
   const normalized = String(name || '').toLowerCase()
   const asset = assets.find(({ key }) => normalized.includes(key))

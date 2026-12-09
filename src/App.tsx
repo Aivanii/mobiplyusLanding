@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
+import type { Theme, ThemeMode } from './lib/types'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Header, Footer } from './components/SiteShell'
@@ -8,14 +10,14 @@ import PricesPage from './pages/PricesPage'
 import AccessoriesPage from './pages/AccessoriesPage'
 import BookingPage from './pages/BookingPage'
 
-const getSystemTheme = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+const getSystemTheme = (): Theme => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
-function getInitialThemeMode() {
+function getInitialThemeMode(): ThemeMode {
   const saved = localStorage.getItem('mobiplus-theme-mode')
   return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system'
 }
 
-function RouteMotion({ children }) {
+function RouteMotion({ children }: { children: ReactNode }) {
   const location = useLocation()
   return (
     <AnimatePresence mode="wait">
@@ -33,7 +35,7 @@ export default function App() {
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const updateSystemTheme = (event) => setSystemTheme(event.matches ? 'dark' : 'light')
+    const updateSystemTheme = (event: MediaQueryListEvent) => setSystemTheme(event.matches ? 'dark' : 'light')
     if (media.addEventListener) media.addEventListener('change', updateSystemTheme)
     else media.addListener(updateSystemTheme)
     return () => {

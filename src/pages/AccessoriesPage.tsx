@@ -1,16 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { LucideIcon } from 'lucide-react'
+import type { AccessoryItem, Filial } from '../lib/types'
 import { motion } from 'framer-motion'
 import { ArrowDownUp, ArrowUpRight, BatteryCharging, Cable, Check, ChevronDown, CircleAlert, Headphones, MapPin, Search, Shield, ShoppingBag, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api, demoAccessories } from '../lib/api'
-import { money } from '../lib/utils'
+import { getErrorMessage, money } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
 
-const icons = { 'Кабели': Cable, 'Зарядные устройства': BatteryCharging, 'Защита': Shield, 'Наушники': Headphones, 'Чехлы': ShoppingBag }
+const icons: Record<string, LucideIcon> = { 'Кабели': Cable, 'Зарядные устройства': BatteryCharging, 'Защита': Shield, 'Наушники': Headphones, 'Чехлы': ShoppingBag }
 const demoMode = import.meta.env.VITE_DEMO_DATA === 'true'
 
-function StockCard({ item, index, demo }) {
-  const Icon = icons[item.category] || ShoppingBag
+interface StockCardProps { item: AccessoryItem; index: number; demo: boolean }
+
+function StockCard({ item, index, demo }: StockCardProps) {
+  const Icon = icons[item.category || ''] || ShoppingBag
   return (
     <motion.article className="stock-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45, delay: index * .045 }}>
       <div className={`stock-product-art stock-product-art--${index % 4}`}>
@@ -30,8 +34,8 @@ function StockCard({ item, index, demo }) {
 }
 
 export default function AccessoriesPage() {
-  const [items, setItems] = useState([])
-  const [branches, setBranches] = useState([])
+  const [items, setItems] = useState<AccessoryItem[]>([])
+  const [branches, setBranches] = useState<Filial[]>([])
   const [branch, setBranch] = useState('all')
   const [category, setCategory] = useState('Все')
   const [search, setSearch] = useState('')
@@ -43,7 +47,7 @@ export default function AccessoriesPage() {
     let alive = true
     Promise.all([api.getAccessories(), api.getFilials().catch(() => ({ items: [] }))]).then(([stock, branchResult]) => {
       if (!alive) return
-      const rows = stock.items || stock.accessories || []
+      const rows = stock.items || []
       setBranches(branchResult.items || [])
       if (rows.length) {
         setItems(rows)
@@ -57,7 +61,7 @@ export default function AccessoriesPage() {
       }
     }).catch((error) => {
       if (!alive) return
-      setApiError(error.message)
+      setApiError(getErrorMessage(error, 'Не удалось загрузить наличие аксессуаров.'))
       if (demoMode) {
         setItems(demoAccessories)
         setDemo(true)
@@ -67,8 +71,8 @@ export default function AccessoriesPage() {
     return () => { alive = false }
   }, [])
 
-  const categories = useMemo(() => ['Все', ...new Set(items.map((item) => item.category).filter(Boolean))], [items])
-  const visibleItems = useMemo(() => items.filter((item) => {
+  const categories = useMemo<string[]>(() => ['Все', ...new Set(items.map((item) => item.category).filter((name): name is string => Boolean(name)))], [items])
+  const visibleItems = useMemo<AccessoryItem[]>(() => items.filter((item) => {
     const selectedBranch = branches.find((entry) => String(entry.id) === branch)
     const itemBranch = String(item.filial_id ?? item.branch_id ?? '')
     const itemBranchName = String(item.filial ?? item.branch ?? '')

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
+import type { Theme, ThemeMode } from '../lib/types'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, CalendarDays, Menu, Moon, Package, ScanSearch, Sun, Wrench, X } from 'lucide-react'
@@ -9,7 +11,9 @@ const links = [
   { to: '/status', label: 'Мой заказ', icon: ScanSearch, number: '03' },
 ]
 
-export function Header({ theme, themeMode, onCycleTheme }) {
+interface HeaderProps { theme: Theme; themeMode: ThemeMode; onCycleTheme: () => void }
+
+export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   const closeMenu = () => setMenuOpen(false)
@@ -85,7 +89,9 @@ export function Footer() {
   )
 }
 
-export function PageIntro({ index, eyebrow, title, description, aside }) {
+interface PageIntroProps { index: string; eyebrow: string; title: ReactNode; description?: string; aside?: ReactNode }
+
+export function PageIntro({ index, eyebrow, title, description, aside }: PageIntroProps) {
   return (
     <div className="page-intro">
       <div className="page-intro__main">
@@ -98,14 +104,16 @@ export function PageIntro({ index, eyebrow, title, description, aside }) {
   )
 }
 
-export function Field({ label, hint, children, className = '' }) {
+interface FieldProps { label: string; hint?: string; children: ReactNode; className?: string }
+
+export function Field({ label, hint, children, className = '' }: FieldProps) {
   return <label className={`field ${className}`}><span className="field-label">{label}</span>{children}{hint && <span className="field-hint">{hint}</span>}</label>
 }
 
-export function FormError({ children }) {
+export function FormError({ children }: { children: ReactNode }) {
   return children ? <div className="form-error" role="alert">{children}</div> : null
 }
 
-export function LoadingLine({ label = 'Загружаем данные' }) {
+export function LoadingLine({ label = 'Загружаем данные' }: { label?: string }) {
   return <div className="loading-line"><span className="loading-dot" />{label}<span className="loading-track"><i /></span></div>
 }

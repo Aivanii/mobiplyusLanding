@@ -1,8 +1,10 @@
-export const money = (value) => new Intl.NumberFormat('ru-RU', {
-  style: 'currency', currency: 'RUB', maximumFractionDigits: 0,
+export const money = (value: number | string | null | undefined): string => new Intl.NumberFormat('ru-RU', {
+  style: 'currency',
+  currency: 'RUB',
+  maximumFractionDigits: 0,
 }).format(Number(value) || 0)
 
-export const getBrandInitial = (name = '') => {
+export const getBrandInitial = (name = ''): string => {
   const normalized = name.toLowerCase()
   if (normalized.includes('apple')) return ''
   if (normalized.includes('samsung')) return 'S'
@@ -15,9 +17,13 @@ export const getBrandInitial = (name = '') => {
   return name.slice(0, 2).toUpperCase()
 }
 
-export const formatDate = (value) => {
+export const formatDate = (value?: string | null): string => {
   if (!value) return ''
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return String(value)
   return new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(date)
+}
+
+export const getErrorMessage = (error: unknown, fallback: string): string => {
+  return error instanceof Error && error.message ? error.message : fallback
 }

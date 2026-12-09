@@ -1,28 +1,33 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { ChangeEvent, FormEvent } from 'react'
+import type { BookingPayload, BookingResult, EquipmentType, Filial } from '../lib/types'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, ChevronDown, Clock3, MapPin, Phone, Smartphone, UserRound, Wrench } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
+import { getErrorMessage } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
 
-const initialForm = { name: '', surname: '', phone: '', filial_id: '', equipment_type: '', device_model: '', fault: '', coming_date: '', info: '', website: '' }
+type BookingFormState = Omit<BookingPayload, 'filial_id' | 'equipment_type'> & { filial_id: string; equipment_type: string }
 
-const toNovosibirskInput = (date) => {
+const initialForm: BookingFormState = { name: '', surname: '', phone: '', filial_id: '', equipment_type: '', device_model: '', fault: '', coming_date: '', info: '', website: '' }
+
+const toNovosibirskInput = (date: Date): string => {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Novosibirsk', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(date).reduce((result, part) => { result[part.type] = part.value; return result }, {})
+  }).formatToParts(date).reduce<Record<string, string>>((result, part) => { result[part.type] = part.value; return result }, {})
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`
 }
 
 export default function BookingPage() {
-  const [form, setForm] = useState(initialForm)
-  const [filials, setFilials] = useState([])
-  const [types, setTypes] = useState([])
+  const [form, setForm] = useState<BookingFormState>(initialForm)
+  const [filials, setFilials] = useState<Filial[]>([])
+  const [types, setTypes] = useState<EquipmentType[]>([])
   const [loadingData, setLoadingData] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState(null)
+  const [success, setSuccess] = useState<BookingResult | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -35,31 +40,30 @@ export default function BookingPage() {
         filial_id: String(filialResult.items?.[0]?.id || ''),
         equipment_type: String(typeResult.items?.[0]?.id || ''),
       }))
-    }).catch((err) => alive && setError(err.message)).finally(() => alive && setLoadingData(false))
+    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить филиалы и типы устройств.'))).finally(() => alive && setLoadingData(false))
     return () => { alive = false }
   }, [])
 
   const minDate = useMemo(() => toNovosibirskInput(new Date(Date.now() + 60 * 60 * 1000)), [])
-  const update = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }))
+  const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((current) => ({ ...current, [key]: event.target.value }))
 
-  const submit = async (event) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError('')
     setSuccess(null)
     setSubmitting(true)
     try {
-      const payload = {
+      const payload: BookingPayload = {
         ...form,
         filial_id: Number(form.filial_id),
         equipment_type: Number(form.equipment_type),
         coming_date: form.coming_date,
       }
-      delete payload.website
-      const result = await api.createBooking({ ...payload, website: form.website })
+      const result = await api.createBooking(payload)
       setSuccess(result.booking)
       setForm(initialForm)
     } catch (requestError) {
-      setError(requestError.message || 'Не удалось создать запись. Проверьте поля и попробуйте ещё раз.')
+      setError(getErrorMessage(requestError, 'Не удалось создать запись. Проверьте поля и попробуйте ещё раз.'))
     } finally {
       setSubmitting(false)
     }

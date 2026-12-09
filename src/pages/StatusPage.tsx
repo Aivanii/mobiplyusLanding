@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import type { FormEvent } from 'react'
+import type { OrderStatus } from '../lib/types'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleHelp, ClipboardCheck, LockKeyhole, Search, Smartphone, Store, TicketCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
+import { getErrorMessage } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
 
 export default function StatusPage() {
@@ -10,9 +13,9 @@ export default function StatusPage() {
   const [phone, setPhone] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [order, setOrder] = useState(null)
+  const [order, setOrder] = useState<OrderStatus | null>(null)
 
-  const submit = async (event) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError('')
     setOrder(null)
@@ -21,7 +24,7 @@ export default function StatusPage() {
       const result = await api.checkOrderStatus(orderNumber, phone)
       setOrder(result.order)
     } catch (requestError) {
-      setError(requestError.message || 'Не удалось найти заказ. Проверьте данные и попробуйте ещё раз.')
+      setError(getErrorMessage(requestError, 'Не удалось найти заказ. Проверьте данные и попробуйте ещё раз.'))
     } finally {
       setLoading(false)
     }

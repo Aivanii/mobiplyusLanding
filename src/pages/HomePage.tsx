@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom'
+import type { ReactNode } from 'react'
+import type { LucideIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Clock3, MapPin, Package, ScanSearch, ShieldCheck, Wrench } from 'lucide-react'
 
-const routes = [
+interface ServiceRoute { number: string; tag: string; title: ReactNode; description: string; link: string; to: string; icon: LucideIcon; className: string }
+
+const routes: ServiceRoute[] = [
   {
     number: '01',
     tag: 'СЛЕДИТЬ',

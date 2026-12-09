@@ -1,6 +1,6 @@
 # MobiPlus client website
 
-React + Vite + Tailwind CSS client site for the MobiPlus repair service.
+React + TypeScript + Vite + Tailwind CSS client site for the MobiPlus repair service.
 
 ## Included pages
 
@@ -15,6 +15,15 @@ React + Vite + Tailwind CSS client site for the MobiPlus repair service.
 The interface uses Unbounded for display headings, Commissioner for product and reading text, and Space Mono for small technical labels. Desktop navigation is a floating vertical rail; on narrow screens it becomes a compact top bar with a collapsible menu.
 
 Theme mode starts in **system** mode and follows the browser/device `prefers-color-scheme` setting. The theme control cycles through system, light, and dark modes. A manual selection is saved in `localStorage` under `mobiplus-theme-mode`.
+
+## TypeScript
+
+All React pages, shared components, API functions, and utilities are written in TypeScript. Shared CRM response models live in `src/lib/types.ts`. Strict checking runs before every production build:
+
+```bash
+npm run typecheck
+npm run build
+```
 
 ## Run locally
 

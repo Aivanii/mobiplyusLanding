@@ -1,23 +1,25 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { ChangeEvent } from 'react'
+import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, CircleAlert, LoaderCircle, Search, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { api } from '../lib/api'
-import { money } from '../lib/utils'
+import { getErrorMessage, money } from '../lib/utils'
 import BrandMark from '../components/BrandMark'
 import { FormError, LoadingLine, PageIntro } from '../components/SiteShell'
 
-const sampleTypes = [
+const sampleTypes: EquipmentType[] = [
   { id: 1, name: 'Смартфоны' }, { id: 2, name: 'Планшеты' }, { id: 3, name: 'Ноутбуки' }, { id: 4, name: 'Часы' },
 ]
 
 export default function PricesPage() {
-  const [types, setTypes] = useState([])
-  const [brands, setBrands] = useState([])
-  const [models, setModels] = useState([])
+  const [types, setTypes] = useState<EquipmentType[]>([])
+  const [brands, setBrands] = useState<PriceBrand[]>([])
+  const [models, setModels] = useState<PriceModel[]>([])
   const [selectedType, setSelectedType] = useState('')
   const [selectedBrand, setSelectedBrand] = useState('')
   const [selectedModel, setSelectedModel] = useState('')
-  const [details, setDetails] = useState(null)
+  const [details, setDetails] = useState<PriceDetails | null>(null)
   const [loading, setLoading] = useState({ types: true, brands: false, models: false, details: false })
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
@@ -34,7 +36,7 @@ export default function PricesPage() {
       if (!alive) return
       setTypes(sampleTypes)
       setSelectedType(String(sampleTypes[0].id))
-      setError(err.message)
+      setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))
     }).finally(() => alive && setLoading((v) => ({ ...v, types: false })))
     return () => { alive = false }
   }, [])
@@ -46,7 +48,7 @@ export default function PricesPage() {
     setLoading((v) => ({ ...v, brands: true }))
     api.getPriceBrands(selectedType).then((result) => {
       if (alive) setBrands(result.items || [])
-    }).catch((err) => alive && setError(err.message)).finally(() => alive && setLoading((v) => ({ ...v, brands: false })))
+    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))).finally(() => alive && setLoading((v) => ({ ...v, brands: false })))
     return () => { alive = false }
   }, [selectedType])
 
@@ -57,7 +59,7 @@ export default function PricesPage() {
     setLoading((v) => ({ ...v, models: true }))
     api.getPriceModels(selectedType, selectedBrand).then((result) => {
       if (alive) setModels(result.items || [])
-    }).catch((err) => alive && setError(err.message)).finally(() => alive && setLoading((v) => ({ ...v, models: false })))
+    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))).finally(() => alive && setLoading((v) => ({ ...v, models: false })))
     return () => { alive = false }
   }, [selectedType, selectedBrand])
 
@@ -68,18 +70,18 @@ export default function PricesPage() {
     setLoading((v) => ({ ...v, details: true }))
     api.getPriceDetails(selectedModel).then((result) => {
       if (alive) setDetails(result.item)
-    }).catch((err) => alive && setError(err.message)).finally(() => alive && setLoading((v) => ({ ...v, details: false })))
+    }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.'))).finally(() => alive && setLoading((v) => ({ ...v, details: false })))
     return () => { alive = false }
   }, [selectedModel])
 
-  const visiblePrices = useMemo(() => {
+  const visiblePrices = useMemo<PriceRow[]>(() => {
     const prices = details?.prices || []
     const query = search.trim().toLowerCase()
     return query ? prices.filter((row) => row.service?.toLowerCase().includes(query)) : prices
   }, [details, search])
 
-  const chooseBrand = (brand) => { setSelectedBrand(String(brand.id)); setError('') }
-  const chooseType = (event) => { setSelectedType(event.target.value); setError('') }
+  const chooseBrand = (brand: PriceBrand) => { setSelectedBrand(String(brand.id)); setError('') }
+  const chooseType = (event: ChangeEvent<HTMLSelectElement>) => { setSelectedType(event.target.value); setError('') }
 
   return (
     <div className="inner-page page-container">
