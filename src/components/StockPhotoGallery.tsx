@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 interface StockPhotoGalleryProps {
@@ -28,11 +28,11 @@ export default function StockPhotoGallery({ images, name, fallback, className }:
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, validImages.length])
 
-  const handleTouchStart = (event: React.TouchEvent) => {
+  const handleTouchStart = (event: TouchEvent) => {
     touchStartX.current = event.touches[0]?.clientX ?? null
   }
 
-  const handleTouchEnd = (event: React.TouchEvent) => {
+  const handleTouchEnd = (event: TouchEvent) => {
     if (touchStartX.current === null || validImages.length < 2) return
     const distance = event.changedTouches[0].clientX - touchStartX.current
     if (Math.abs(distance) > 40) {
