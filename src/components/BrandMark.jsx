@@ -1,0 +1,23 @@
+import { getBrandInitial } from '../lib/utils'
+
+const tones = ['violet', 'mint', 'amber', 'rose', 'blue']
+const assets = [
+  { key: 'apple', file: 'apple.svg' },
+  { key: 'samsung', file: 'samsung.svg' },
+  { key: 'xiaomi', file: 'xiaomi.svg' },
+  { key: 'huawei', file: 'huawei.svg' },
+  { key: 'honor', file: 'honor.svg' },
+  { key: 'realme', file: 'realme.svg' },
+  { key: 'google', file: 'google.svg' },
+]
+
+export default function BrandMark({ name, index = 0, large = false }) {
+  const tone = tones[index % tones.length]
+  const normalized = String(name || '').toLowerCase()
+  const asset = assets.find(({ key }) => normalized.includes(key))
+  return (
+    <div className={`brand-mark brand-mark--${tone} ${large ? 'brand-mark--large' : ''}`} aria-label={name}>
+      {asset ? <img src={`/brands/${asset.file}`} alt={`${name} logo`} /> : <span>{getBrandInitial(name)}</span>}
+    </div>
+  )
+}
