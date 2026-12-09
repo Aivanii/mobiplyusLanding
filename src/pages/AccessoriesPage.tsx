@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import type { AccessoryItem, Filial } from '../lib/types'
 import { motion } from 'framer-motion'
@@ -51,6 +51,8 @@ export default function AccessoriesPage() {
   const [hasMore, setHasMore] = useState(false)
   const [demo, setDemo] = useState(false)
   const [apiError, setApiError] = useState('')
+  const loadMoreTrigger = useRef<HTMLDivElement | null>(null)
+  const loadingMoreLock = useRef(false)
 
   useEffect(() => {
     let alive = true
@@ -122,7 +124,8 @@ export default function AccessoriesPage() {
   }), [catalogItems, branches, availableBranches, hiddenBranchIds, branch, category, search])
 
   const loadMore = async () => {
-    if (loadingMore || !hasMore || demo) return
+    if (loadingMoreLock.current || loadingMore || !hasMore || demo) return
+    loadingMoreLock.current = true
     setLoadingMore(true)
     setApiError('')
     try {
@@ -142,9 +145,20 @@ export default function AccessoriesPage() {
     } catch (error) {
       setApiError(getErrorMessage(error, 'Не удалось загрузить следующую страницу каталога.'))
     } finally {
+      loadingMoreLock.current = false
       setLoadingMore(false)
     }
   }
+
+  useEffect(() => {
+    const target = loadMoreTrigger.current
+    if (!target || !hasMore || loading || loadingMore || demo || apiError) return
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0]?.isIntersecting) void loadMore()
+    }, { rootMargin: '420px 0px' })
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [hasMore, loading, loadingMore, demo, apiError, offset, branch, activeSearch])
 
   return (
     <div className="inner-page page-container">
@@ -182,13 +196,7 @@ export default function AccessoriesPage() {
         </div>
       )}
 
-      {hasMore && !demo && !loading && (
-        <div className="catalog-more">
-          <button type="button" className="catalog-more-button" onClick={loadMore} disabled={loadingMore}>
-            {loadingMore ? 'Загружаем…' : 'Показать ещё аксессуары'}
-          </button>
-        </div>
-      )}
+      {hasMore && !demo && <div ref={loadMoreTrigger} className="catalog-scroll-trigger" aria-live="polite">{loadingMore && <span>Загружаем ещё аксессуары…</span>}</div>}
 
       <p className="stock-bottom-note">Наличие может меняться в течение дня. Перед поездкой рекомендуем уточнить товар в выбранном филиале.</p>
     </div>

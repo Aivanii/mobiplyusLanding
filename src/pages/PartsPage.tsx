@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, ChevronDown, MapPin, PackageSearch, Phone, Search, Wrench } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, MapPin, PackageSearch, Search, Wrench } from 'lucide-react'
 import { motion } from 'framer-motion'
 import type { Filial, PartItem } from '../lib/types'
 import { api } from '../lib/api'
@@ -21,6 +21,8 @@ export default function PartsPage() {
   const [offset, setOffset] = useState(0)
   const [hasMore, setHasMore] = useState(false)
   const [error, setError] = useState('')
+  const loadMoreTrigger = useRef<HTMLDivElement | null>(null)
+  const loadingMoreLock = useRef(false)
 
   useEffect(() => {
     let alive = true
@@ -65,7 +67,8 @@ export default function PartsPage() {
   }, [branch, activeSearch])
 
   const loadMore = async () => {
-    if (loadingMore || !hasMore) return
+    if (loadingMoreLock.current || loadingMore || !hasMore) return
+    loadingMoreLock.current = true
     setLoadingMore(true)
     setError('')
     try {
@@ -85,9 +88,20 @@ export default function PartsPage() {
     } catch (requestError) {
       setError(getErrorMessage(requestError, 'Не удалось загрузить следующую страницу каталога.'))
     } finally {
+      loadingMoreLock.current = false
       setLoadingMore(false)
     }
   }
+
+  useEffect(() => {
+    const target = loadMoreTrigger.current
+    if (!target || !hasMore || loading || loadingMore || error) return
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0]?.isIntersecting) void loadMore()
+    }, { rootMargin: '420px 0px' })
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [hasMore, loading, loadingMore, error, offset, branch, activeSearch])
 
   const availableBranches = useMemo(() => filterPublicFilials(branches), [branches])
 
@@ -166,13 +180,7 @@ export default function PartsPage() {
                 </motion.article>
               ))}
             </div>
-            {hasMore && (
-              <div className="catalog-more">
-                <button type="button" className="catalog-more-button" onClick={loadMore} disabled={loadingMore}>
-                  {loadingMore ? 'Загружаем…' : 'Показать ещё запчасти'}
-                </button>
-              </div>
-            )}
+            {hasMore && <div ref={loadMoreTrigger} className="catalog-scroll-trigger" aria-live="polite">{loadingMore && <span>Загружаем ещё запчасти…</span>}</div>}
           </>
         ) : (
           <div className="stock-empty-state">
@@ -186,28 +194,6 @@ export default function PartsPage() {
 
       <p className="stock-bottom-note">Остатки меняются в течение дня. Перед поездкой рекомендуем уточнить наличие детали у сотрудников.</p>
 
-      <section className="parts-branches">
-        <h2>Контакты филиалов</h2>
-        {availableBranches.length ? (
-          <div className="parts-branch-grid">
-            {availableBranches.map((item) => (
-              <article className="parts-branch-card" key={item.id}>
-                <div className="parts-branch-name"><MapPin size={19} /><h3>{item.name}</h3></div>
-                {item.address && <p>{item.address}</p>}
-                {item.phone ? (
-                  <a className="parts-branch-phone" href={'tel:' + item.phone}>
-                    <Phone size={17} /> {item.phone}
-                  </a>
-                ) : (
-                  <Link className="parts-branch-phone" to="/booking">Оставить заявку</Link>
-                )}
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="parts-loading">Контакты филиалов пока недоступны.</div>
-        )}
-      </section>
     </div>
   )
 }

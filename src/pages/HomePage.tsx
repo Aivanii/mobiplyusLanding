@@ -67,21 +67,52 @@ export default function HomePage() {
 
       <section className="home-popular-section page-container">
         <div className="home-section-heading">
-          <h2>Популярные модели</h2>
-          <p>Быстрый переход к стоимости ремонта выбранных устройств.</p>
+          <div><h2>Популярные модели</h2><p>Выберите устройство и сразу перейдите к стоимости ремонта.</p></div>
+          <Link to="/prices" className="home-popular-all">Все цены <ArrowUpRight size={17} /></Link>
         </div>
         <div className="home-popular-grid">
-          <Link to="/prices?type=1&brand=Apple&model=iPhone%2018%20Pro%20Max" className="home-popular-card">
-            <span className="home-popular-icon"><Smartphone size={25} /></span>
-            <span className="home-popular-copy"><small>Apple</small><strong>iPhone 18 Pro Max</strong><span>Посмотреть стоимость ремонта</span></span>
-            <ArrowUpRight size={20} />
+          <Link to={`/prices?type=1&brand=${encodeURIComponent('Apple')}&model=${encodeURIComponent('iPhone 18 Pro Max')}`} className="home-popular-card" key="Apple-iPhone 18 Pro Max">
+            <span className="home-popular-image">
+              <img src="https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg" alt="iPhone 18 Pro Max" loading="lazy" decoding="async" />
+              <span className="home-popular-brand">Apple</span>
+            </span>
+            <span className="home-popular-copy"><strong>iPhone 18 Pro Max</strong><span>Большой экран · Pro-камера</span></span>
+            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
           </Link>
-          <Link to="/prices?type=1&brand=Samsung&model=Z%20Fold8" className="home-popular-card">
-            <span className="home-popular-icon"><Smartphone size={25} /></span>
-            <span className="home-popular-copy"><small>Samsung</small><strong>Galaxy Z Fold8</strong><span>Посмотреть стоимость ремонта</span></span>
-            <ArrowUpRight size={20} />
+          <Link to={`/prices?type=1&brand=${encodeURIComponent('Apple')}&model=${encodeURIComponent('iPhone 18 Pro')}`} className="home-popular-card" key="Apple-iPhone 18 Pro">
+            <span className="home-popular-image">
+              <img src="https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-color-lineup-260909_big.jpg.large.jpg" alt="iPhone 18 Pro" loading="lazy" decoding="async" />
+              <span className="home-popular-brand">Apple</span>
+            </span>
+            <span className="home-popular-copy"><strong>iPhone 18 Pro</strong><span>Компактный флагман</span></span>
+            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
+          </Link>
+          <Link to={`/prices?type=1&brand=${encodeURIComponent('Samsung')}&model=${encodeURIComponent('Z Fold8')}`} className="home-popular-card" key="Samsung-Z Fold8">
+            <span className="home-popular-image">
+              <img src="https://images.samsung.com/us/smartphones/galaxy-z-fold8/images/galaxy-z-fold8-features-kv.jpg?imbypass=true" alt="Galaxy Z Fold8" loading="lazy" decoding="async" />
+              <span className="home-popular-brand">Samsung</span>
+            </span>
+            <span className="home-popular-copy"><strong>Galaxy Z Fold8</strong><span>Складной экран · большой формат</span></span>
+            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
+          </Link>
+          <Link to={`/prices?type=1&brand=${encodeURIComponent('Samsung')}&model=${encodeURIComponent('S26 Ultra')}`} className="home-popular-card" key="Samsung-S26 Ultra">
+            <span className="home-popular-image">
+              <img src="https://images.samsung.com/is/image/samsung/assets/us/smartphones/galaxy-s26-ultra/images/galaxy-s26-ultra-features-kv-1.jpg?imbypass=true" alt="Galaxy S26 Ultra" loading="lazy" decoding="async" />
+              <span className="home-popular-brand">Samsung</span>
+            </span>
+            <span className="home-popular-copy"><strong>Galaxy S26 Ultra</strong><span>Флагманская камера и дисплей</span></span>
+            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
+          </Link>
+          <Link to={`/prices?type=1&brand=${encodeURIComponent('Xiaomi')}&model=${encodeURIComponent('17 Ultra')}`} className="home-popular-card" key="Xiaomi-17 Ultra">
+            <span className="home-popular-image">
+              <img src="https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-17-ultra/pc/gcdah302e2d613088f2aff7jf97a0bc8.jpg" alt="Xiaomi 17 Ultra" loading="lazy" decoding="async" />
+              <span className="home-popular-brand">Xiaomi</span>
+            </span>
+            <span className="home-popular-copy"><strong>Xiaomi 17 Ultra</strong><span>Оптика Leica · флагманская серия</span></span>
+            <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
           </Link>
         </div>
+        <p className="home-popular-source">Изображения устройств — с официальных страниц производителей.</p>
       </section>
 
       <section className="home-bottom-cta page-container">
