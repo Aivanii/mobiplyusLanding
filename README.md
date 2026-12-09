@@ -8,7 +8,7 @@ React + TypeScript + Vite + Tailwind CSS client site for the MobiPlus repair ser
 - `/status` — order lookup by order number and the phone linked to the client. Uses `POST /publicApi/orderStatus`.
 - `/prices` — device type → brand → model → repair prices. Uses `GET /publicApi/equipmentTypes`, `/priceBrands`, `/priceModels`, `/priceDetails`.
 - `/accessories` — accessory availability by branch, with search and category filters. Spare parts are excluded. Uses `GET /publicApi/accessories`.
-- `/parts` — separate spare-parts section. The public parts inventory is not exposed by the current API, so this page directs customers to a parts-selection request instead of showing invented stock.
+- `/parts` — separate spare-parts section. The current public API does not expose spare-part inventory, so the page explains that live stock and prices are not connected instead of showing unverified items.
 - `/booking` — online repair booking. Loads equipment types and branches, then submits to `POST /publicApi/createBooking`.
 
 ## Visual system

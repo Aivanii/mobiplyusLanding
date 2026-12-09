@@ -7,19 +7,19 @@ export default function PartsPage() {
     <div className="inner-page page-container">
       <PageIntro
         title={<>Запчасти<br /><em>для ремонта.</em></>}
-        description="Отдельный раздел для подбора и продажи запчастей. Они не смешиваются с каталогом аксессуаров."
+        description="Отдельный раздел запчастей, не смешанный с каталогом аксессуаров."
       />
 
       <section className="parts-page-card">
         <div className="parts-page-icon"><Wrench size={28} /></div>
         <div className="parts-page-content">
-          <h2>Подбор запчасти</h2>
+          <h2>Каталог запчастей</h2>
           <p>
-            Укажите модель устройства и опишите неисправность в заявке.
-            Мы уточним, какая деталь подойдёт, и сообщим её наличие и стоимость.
+            Публичный список запчастей с актуальными ценами и остатками пока не подключён.
+            Поэтому здесь не отображаются неподтверждённые позиции.
           </p>
-          <Link to="/booking" className="button button-primary">
-            Оставить заявку на подбор <ArrowUpRight size={17} />
+          <Link to="/accessories" className="button button-primary">
+            Посмотреть аксессуары <ArrowUpRight size={17} />
           </Link>
         </div>
       </section>
