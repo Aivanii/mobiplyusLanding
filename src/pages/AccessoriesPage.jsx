@@ -96,7 +96,7 @@ export default function AccessoriesPage() {
         <div className="filter-right"><SlidersHorizontal size={14} /> {visibleItems.length} ПОЗИЦИЙ</div>
       </div>
 
-      {demo && <div className="stock-demo-warning"><CircleAlert size={16} /><span><b>Предварительный пример.</b> Метод остатков ещё не подключён к текущему PublicApiController. Карточки ниже показывают вид каталога, а цены и остатки не являются реальными.</span></div>}
+      {demo && <div className="stock-demo-warning"><CircleAlert size={16} /><span><b>Демонстрационные данные.</b> Они показывают внешний вид каталога и не отражают реальные цены и остатки.</span></div>}
       {apiError && !demo && <FormError>{apiError}</FormError>}
 
       {loading ? <div className="stock-loading"><div /><span>Загружаем наличие в филиалах</span></div> : visibleItems.length ? <div className="stock-grid">{visibleItems.map((item, index) => <StockCard key={item.id ?? `${item.name}-${index}`} item={item} index={index} demo={demo} />)}</div> : (
