@@ -81,8 +81,8 @@ export default function PartsPage() {
       })
       const nextItems = result.items || []
       setItems((current) => {
-        const knownIds = new Set(current.map((item) => String(item.id)))
-        return current.concat(nextItems.filter((item) => !knownIds.has(String(item.id))))
+        const knownIds = new Set(current.map((item) => String(item.filial_id) + ':' + String(item.id)))
+        return current.concat(nextItems.filter((item) => !knownIds.has(String(item.filial_id) + ':' + String(item.id))))
       })
       setOffset(result.next_offset ?? (offset + nextItems.length))
       setHasMore(Boolean(result.has_more))
@@ -155,7 +155,7 @@ export default function PartsPage() {
               {items.map((item, index) => (
                 <motion.article
                   className="stock-card"
-                  key={item.id}
+                  key={String(item.filial_id) + ':' + String(item.id)}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: .3, delay: Math.min(index * .025, .2) }}

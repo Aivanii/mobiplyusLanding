@@ -13,6 +13,7 @@ export default function StockPhotoGallery({ images, name, fallback, className }:
   const [activeIndex, setActiveIndex] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
   const touchStartX = useRef<number | null>(null)
+  const touchSwiped = useRef(false)
 
   const showPrevious = () => setActiveIndex((current) => (current - 1 + validImages.length) % validImages.length)
   const showNext = () => setActiveIndex((current) => (current + 1) % validImages.length)
@@ -21,8 +22,8 @@ export default function StockPhotoGallery({ images, name, fallback, className }:
     if (!isOpen) return
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsOpen(false)
-      if (event.key === 'ArrowLeft' && validImages.length > 1) showPrevious()
-      if (event.key === 'ArrowRight' && validImages.length > 1) showNext()
+      if (event.key === 'ArrowLeft' && validImages.length > 1) setActiveIndex((current) => (current - 1 + validImages.length) % validImages.length)
+      if (event.key === 'ArrowRight' && validImages.length > 1) setActiveIndex((current) => (current + 1) % validImages.length)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -30,12 +31,14 @@ export default function StockPhotoGallery({ images, name, fallback, className }:
 
   const handleTouchStart = (event: TouchEvent) => {
     touchStartX.current = event.touches[0]?.clientX ?? null
+    touchSwiped.current = false
   }
 
   const handleTouchEnd = (event: TouchEvent) => {
     if (touchStartX.current === null || validImages.length < 2) return
     const distance = event.changedTouches[0].clientX - touchStartX.current
     if (Math.abs(distance) > 40) {
+      touchSwiped.current = true
       if (distance > 0) showPrevious()
       else showNext()
     }
@@ -52,7 +55,13 @@ export default function StockPhotoGallery({ images, name, fallback, className }:
         <button
           type="button"
           className="stock-photo-main"
-          onClick={() => setIsOpen(true)}
+          onClick={() => {
+            if (touchSwiped.current) {
+              touchSwiped.current = false
+              return
+            }
+            setIsOpen(true)
+          }}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           aria-label={'Открыть фотографии: ' + name}

@@ -75,7 +75,7 @@ export const api = {
   }),
   createBooking: (payload: BookingPayload) => request<{ success: boolean; booking: BookingResult }>('/createBooking', { method: 'POST', body: payload }),
   getAccessories: (params: CatalogParams = {}) => request<CatalogPage<AccessoryItem> & { demo?: boolean }>(ACCESSORIES_PATH, { params }),
-  getParts: (params: CatalogParams = {}) => request<CatalogPage<PartItem>>('/catalogParts', { params }),
+  getParts: (params: CatalogParams = {}) => request<CatalogPage<PartItem>>('/parts', { params }),
 }
 
 export const demoAccessories: AccessoryItem[] = [
