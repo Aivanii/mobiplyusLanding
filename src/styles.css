@@ -1322,18 +1322,32 @@ body { scroll-behavior: smooth; }
   border: 0; background: transparent; cursor: zoom-in;
 }
 .stock-product-art.stock-photo-gallery {
-  height: clamp(210px, 20vw, 250px);
-  min-height: 210px;
+  height: 280px !important;
+  min-height: 280px;
+  flex: 0 0 280px;
+  box-sizing: border-box;
   background: #fff;
 }
 :root.dark .stock-product-art.stock-photo-gallery {
   background: #fff;
 }
+.stock-photo-gallery .stock-photo-main {
+  inset: 0;
+  display: block;
+  padding: 0;
+  box-sizing: border-box;
+}
 .stock-photo-gallery .stock-photo-main img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  position: absolute;
+  inset: 14px 14px 38px;
+  display: block;
+  width: calc(100% - 28px) !important;
+  height: calc(100% - 52px) !important;
+  max-width: calc(100% - 28px) !important;
+  max-height: calc(100% - 52px) !important;
+  object-fit: contain !important;
+  object-position: center;
+  box-sizing: border-box;
 }
 .stock-photo-main img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; flex: 0 1 auto; }
 .stock-photo-arrow {
@@ -1366,8 +1380,8 @@ body { scroll-behavior: smooth; }
 }
 .stock-photo-lightbox-content img {
   display: block;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: calc(100vh - 190px);
   max-width: 100%;
   max-height: calc(100vh - 150px);
   object-fit: contain;
@@ -1389,6 +1403,8 @@ body { scroll-behavior: smooth; }
   .stock-photo-lightbox { padding: 54px 12px 30px; }
   .stock-photo-lightbox-arrow--left { left: 6px; }
   .stock-photo-lightbox-arrow--right { right: 6px; }
-  .stock-photo-lightbox-content img { max-height: calc(100vh - 170px); }
+  .stock-photo-lightbox-content img { height: calc(100vh - 200px); max-height: calc(100vh - 170px); }
+  .stock-product-art.stock-photo-gallery { height: 260px !important; min-height: 260px; flex-basis: 260px; }
+  .stock-photo-gallery .stock-photo-main img { inset: 12px 12px 36px; width: calc(100% - 24px) !important; height: calc(100% - 48px) !important; max-width: calc(100% - 24px) !important; max-height: calc(100% - 48px) !important; }
   .stock-photo-arrow { width: 30px; height: 30px; }
 }
