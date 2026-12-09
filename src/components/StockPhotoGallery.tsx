@@ -46,7 +46,7 @@ export default function StockPhotoGallery({ images, name, fallback, className }:
   }
 
   if (!validImages.length) {
-    return <div className={className}>{fallback}</div>
+    return <div className={className + ' stock-photo-gallery stock-photo-gallery--empty'}>{fallback}</div>
   }
 
   return (

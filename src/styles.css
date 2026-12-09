@@ -1328,6 +1328,13 @@ body { scroll-behavior: smooth; }
   box-sizing: border-box;
   background: #fff;
 }
+.stock-product-art.stock-photo-gallery--empty {
+  height: 300px !important;
+  min-height: 300px;
+  flex: 0 0 300px;
+  display: grid;
+  place-items: center;
+}
 :root.dark .stock-product-art.stock-photo-gallery {
   background: #fff;
 }
