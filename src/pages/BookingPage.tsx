@@ -7,8 +7,9 @@ import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { getErrorMessage } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
+import { PERSONAL_DATA_CONSENT_VERSION } from '../lib/legal'
 
-type BookingFormState = Omit<BookingPayload, 'filial_id' | 'equipment_type'> & { filial_id: string; equipment_type: string }
+type BookingFormState = Omit<BookingPayload, 'filial_id' | 'equipment_type' | 'personal_data_consent' | 'consent_version'> & { filial_id: string; equipment_type: string }
 
 const initialForm: BookingFormState = { name: '', surname: '', phone: '', filial_id: '', equipment_type: '', device_model: '', fault: '', coming_date: '', info: '', website: '' }
 
@@ -28,6 +29,7 @@ export default function BookingPage() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState<BookingResult | null>(null)
+  const [personalDataConsent, setPersonalDataConsent] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -51,6 +53,10 @@ export default function BookingPage() {
     event.preventDefault()
     setError('')
     setSuccess(null)
+    if (!personalDataConsent) {
+      setError('Для отправки заявки необходимо дать отдельное согласие на обработку персональных данных.')
+      return
+    }
     setSubmitting(true)
     try {
       const payload: BookingPayload = {
@@ -58,10 +64,13 @@ export default function BookingPage() {
         filial_id: Number(form.filial_id),
         equipment_type: Number(form.equipment_type),
         coming_date: form.coming_date,
+        personal_data_consent: true,
+        consent_version: PERSONAL_DATA_CONSENT_VERSION,
       }
       const result = await api.createBooking(payload)
       setSuccess(result.booking)
       setForm(initialForm)
+      setPersonalDataConsent(false)
     } catch (requestError) {
       setError(getErrorMessage(requestError, 'Не удалось создать запись. Проверьте поля и попробуйте ещё раз.'))
     } finally {
@@ -112,8 +121,19 @@ export default function BookingPage() {
                 <label className="field"><span className="field-label">ДАТА И ВРЕМЯ *</span><div className="input-wrap"><CalendarDays size={16} /><input type="datetime-local" min={minDate} value={form.coming_date} onChange={update('coming_date')} required /></div><span className="field-hint">Время записи указывается по Новосибирску.</span></label>
 
                 <div className="honeypot" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></label></div>
+                <label className="booking-consent">
+                  <input
+                    type="checkbox"
+                    checked={personalDataConsent}
+                    onChange={(event) => setPersonalDataConsent(event.target.checked)}
+                    required
+                  />
+                  <span>
+                    Даю отдельное согласие на обработку персональных данных. Текст согласия — <Link to="/consent">на отдельной странице</Link>.
+                  </span>
+                </label>
+                <p className="booking-privacy">Перед отправкой заявки ознакомьтесь с <Link to="/privacy">политикой обработки персональных данных</Link>.</p>
                 <button type="submit" disabled={submitting || loadingData || !filials.length || !types.length} className="button button-primary button-wide booking-submit">{submitting ? 'Отправляем заявку...' : 'Отправить заявку'} <ArrowUpRight size={17} /></button>
-                <p className="booking-privacy">Нажимая «Отправить заявку», вы передаёте данные для создания записи на ремонт в системе MobiPlus.</p>
               </form>
             </>
           )}

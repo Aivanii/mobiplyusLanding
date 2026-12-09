@@ -9,6 +9,7 @@ import StatusPage from './pages/StatusPage'
 import PricesPage from './pages/PricesPage'
 import AccessoriesPage from './pages/AccessoriesPage'
 import BookingPage from './pages/BookingPage'
+import LegalPage from './pages/LegalPage'
 
 const getSystemTheme = (): Theme => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
@@ -48,7 +49,7 @@ export default function App() {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#11140f' : '#f1efe8')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#191e1a' : '#f3f0e7')
   }, [theme])
 
   const cycleTheme = () => {
@@ -72,6 +73,9 @@ export default function App() {
           <Route path="/prices" element={<PricesPage />} />
           <Route path="/accessories" element={<AccessoriesPage />} />
           <Route path="/booking" element={<BookingPage />} />
+          <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+          <Route path="/consent" element={<LegalPage kind="consent" />} />
+          <Route path="/terms" element={<LegalPage kind="terms" />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </RouteMotion>

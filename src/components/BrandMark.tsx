@@ -9,6 +9,13 @@ const assets = [
   { key: 'honor', file: 'honor.svg' },
   { key: 'realme', file: 'realme.svg' },
   { key: 'google', file: 'google.svg' },
+  { key: 'oppo', file: 'oppo.svg' },
+  { key: 'vivo', file: 'vivo.svg' },
+  { key: 'oneplus', file: 'oneplus.svg' },
+  { key: 'motorola', file: 'motorola.svg' },
+  { key: 'nokia', file: 'nokia.svg' },
+  { key: 'sony', file: 'sony.svg' },
+  { key: 'asus', file: 'asus.svg' },
 ]
 
 interface BrandMarkProps { name: string; index?: number; large?: boolean }

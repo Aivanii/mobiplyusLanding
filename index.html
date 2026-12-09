@@ -3,22 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f1efe8" />
+    <meta name="theme-color" content="#f3f0e7" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="description" content="MobiPlus — ремонт техники, онлайн-запись, прайс и наличие аксессуаров в филиалах." />
-    <title>MobiPlus — техника снова в деле</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script>
+    <meta name="description" content="MobiPlus — ремонт смартфонов и другой техники в Новосибирске. Онлайн-запись, цены и проверка статуса заказа." />
+    <title>MobiPlus — ремонт техники в Новосибирске</title>
+        <script>
       try {
         const mode = localStorage.getItem('mobiplus-theme-mode') || 'system';
         const dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#11140f' : '#f1efe8');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#191e1a' : '#f3f0e7');
       } catch {}
     </script>
   </head>
