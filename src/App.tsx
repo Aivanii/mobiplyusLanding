@@ -8,6 +8,7 @@ import HomePage from './pages/HomePage'
 import StatusPage from './pages/StatusPage'
 import PricesPage from './pages/PricesPage'
 import AccessoriesPage from './pages/AccessoriesPage'
+import PartsPage from './pages/PartsPage'
 import BookingPage from './pages/BookingPage'
 import LegalPage from './pages/LegalPage'
 
@@ -72,6 +73,7 @@ export default function App() {
           <Route path="/status" element={<StatusPage />} />
           <Route path="/prices" element={<PricesPage />} />
           <Route path="/accessories" element={<AccessoriesPage />} />
+          <Route path="/parts" element={<PartsPage />} />
           <Route path="/booking" element={<BookingPage />} />
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/consent" element={<LegalPage kind="consent" />} />

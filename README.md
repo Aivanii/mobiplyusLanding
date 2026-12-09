@@ -1,4 +1,4 @@
-# MobiPlus client website
+# mobi+ client website
 
 React + TypeScript + Vite + Tailwind CSS client site for the MobiPlus repair service.
 
@@ -7,12 +7,13 @@ React + TypeScript + Vite + Tailwind CSS client site for the MobiPlus repair ser
 - `/` — landing page with custom service identity and calls to action.
 - `/status` — order lookup by order number and the phone linked to the client. Uses `POST /publicApi/orderStatus`.
 - `/prices` — device type → brand → model → repair prices. Uses `GET /publicApi/equipmentTypes`, `/priceBrands`, `/priceModels`, `/priceDetails`.
-- `/accessories` — live accessory availability by branch, with search, category filters, retail price and available quantity. Uses `GET /publicApi/accessories`.
+- `/accessories` — accessory availability by branch, with search and category filters. Spare parts are excluded. Uses `GET /publicApi/accessories`.
+- `/parts` — separate spare-parts section. The public parts inventory is not exposed by the current API, so this page directs customers to a parts-selection request instead of showing invented stock.
 - `/booking` — online repair booking. Loads equipment types and branches, then submits to `POST /publicApi/createBooking`.
 
 ## Visual system
 
-The interface uses Unbounded for display headings, Commissioner for product and reading text, and Space Mono for small technical labels. Desktop navigation is a floating vertical rail; on narrow screens it becomes a compact top bar with a collapsible menu.
+The interface uses a standard system sans-serif stack, a conventional horizontal top navigation, clear buttons and readable form labels. On narrow screens the navigation collapses into a mobile menu. Small decorative technical captions are intentionally omitted.
 
 Theme mode starts in **system** mode and follows the browser/device `prefers-color-scheme` setting. The theme control cycles through system, light, and dark modes. A manual selection is saved in `localStorage` under `mobiplus-theme-mode`.
 

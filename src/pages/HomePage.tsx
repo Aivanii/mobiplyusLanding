@@ -7,7 +7,7 @@ type ActionTone = 'dark' | 'light' | 'accent'
 interface ServiceAction { title: string; description: string; to: string; icon: LucideIcon; tone: ActionTone }
 
 const actions: ServiceAction[] = [
-  { title: 'Записаться на ремонт', description: 'Выберите филиал и удобное время.', to: '/booking', icon: CalendarDays, tone: 'dark' },
+  { title: 'Запись без звонка', description: 'Приём заявок онлайн — выберите филиал и время.', to: '/booking', icon: CalendarDays, tone: 'dark' },
   { title: 'Проверить заказ', description: 'Узнайте, на каком этапе ремонт.', to: '/status', icon: ClipboardCheck, tone: 'light' },
   { title: 'Узнать стоимость', description: 'Посмотрите цены для своей модели.', to: '/prices', icon: Wrench, tone: 'accent' },
   { title: 'Выбрать аксессуары', description: 'Найдите нужное в наших филиалах.', to: '/accessories', icon: Package, tone: 'light' },

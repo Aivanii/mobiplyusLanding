@@ -9,6 +9,7 @@ const links = [
   { to: '/', label: 'Главная' },
   { to: '/prices', label: 'Цены' },
   { to: '/accessories', label: 'Аксессуары' },
+  { to: '/parts', label: 'Запчасти' },
   { to: '/status', label: 'Мой заказ' },
 ]
 
@@ -85,6 +86,7 @@ export function Footer() {
             <Link to="/status">Статус заказа</Link>
             <Link to="/prices">Цены</Link>
             <Link to="/accessories">Аксессуары</Link>
+            <Link to="/parts">Запчасти</Link>
           </div>
           <div className="footer-legal">
             <span className="footer-label">Документы</span>

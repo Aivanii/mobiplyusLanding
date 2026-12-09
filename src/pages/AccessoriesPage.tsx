@@ -82,8 +82,9 @@ export default function AccessoriesPage() {
 
   const availableBranches = useMemo(() => branches.filter((item) => !isHiddenBranch(item.name)), [branches])
   const hiddenBranchIds = useMemo(() => new Set(branches.filter((item) => isHiddenBranch(item.name)).map((item) => String(item.id))), [branches])
-  const categories = useMemo<string[]>(() => ['Все', ...new Set(items.map((item) => item.category).filter((name): name is string => Boolean(name)))], [items])
-  const visibleItems = useMemo<AccessoryItem[]>(() => items.filter((item) => {
+  const catalogItems = useMemo<AccessoryItem[]>(() => items.filter((item) => !/запчаст/i.test(`${item.category || ''} ${item.accessory_type || ''}`)), [items])
+  const categories = useMemo<string[]>(() => ['Все', ...new Set(catalogItems.map((item) => item.category).filter((name): name is string => Boolean(name)))], [catalogItems])
+  const visibleItems = useMemo<AccessoryItem[]>(() => catalogItems.filter((item) => {
     const itemBranch = String(item.filial_id ?? item.branch_id ?? '')
     const mappedBranch = branches.find((entry) => String(entry.id) === itemBranch)
     const itemBranchName = String(item.filial ?? item.branch ?? mappedBranch?.name ?? '')
@@ -94,7 +95,7 @@ export default function AccessoriesPage() {
     const query = search.trim().toLowerCase()
     const matchesSearch = !query || [item.name, item.brand, item.category, itemBranchName].some((value) => String(value || '').toLowerCase().includes(query))
     return matchesBranch && matchesCategory && matchesSearch
-  }), [items, branches, availableBranches, hiddenBranchIds, branch, category, search])
+  }), [catalogItems, branches, availableBranches, hiddenBranchIds, branch, category, search])
 
   return (
     <div className="inner-page page-container">
@@ -108,7 +109,8 @@ export default function AccessoriesPage() {
         </div>
       </section>
 
-      <div className="category-filter" role="group" aria-label="Категория аксессуаров">
+      <div className="category-filter" role="group" aria-label="Категории товаров">
+        <span className="category-filter-label">Категория товара</span>
         {categories.map((name) => <button key={name} type="button" className={category === name ? 'is-active' : ''} onClick={() => setCategory(name)}>{name}</button>)}
       </div>
 
