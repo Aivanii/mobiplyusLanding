@@ -1,18 +1,17 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, CalendarDays, ClipboardList, Menu, Moon, Package, ScanSearch, Sun, Wrench, X } from 'lucide-react'
 
 const links = [
-  { to: '/prices', label: 'Прайс' },
-  { to: '/accessories', label: 'Аксессуары' },
-  { to: '/status', label: 'Статус заказа' },
+  { to: '/prices', label: 'Прайс', icon: Wrench, number: '01' },
+  { to: '/accessories', label: 'Аксессуары', icon: Package, number: '02' },
+  { to: '/status', label: 'Мой заказ', icon: ScanSearch, number: '03' },
 ]
 
-export function Header({ theme, onToggleTheme }) {
+export function Header({ theme, themeMode, onCycleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
-
   const closeMenu = () => setMenuOpen(false)
 
   return (
@@ -23,20 +22,26 @@ export function Header({ theme, onToggleTheme }) {
           <span className="brand-word">mobi<span>plus</span><sup>®</sup></span>
         </Link>
 
+        <span className="rail-caption">НАВИГАЦИЯ</span>
         <nav className="desktop-nav" aria-label="Основная навигация">
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to} className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}>
-              {link.label}
+          {links.map(({ to, label, icon: Icon, number }) => (
+            <NavLink key={to} to={to} className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}>
+              <Icon size={19} strokeWidth={1.7} />
+              <span>{label}</span>
+              <small>{number}</small>
             </NavLink>
           ))}
         </nav>
 
         <div className="header-actions">
-          <button type="button" className="theme-toggle" onClick={onToggleTheme} aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}>
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            <span>{theme === 'dark' ? 'Светлая' : 'Тёмная'}</span>
+          <button type="button" className="theme-toggle" onClick={onCycleTheme} aria-label={`Сменить тему. Сейчас: ${themeMode === 'system' ? 'системная' : themeMode === 'dark' ? 'тёмная' : 'светлая'}`} title={themeMode === 'system' ? 'Тема устройства' : 'Ручной выбор темы'}>
+            {theme === 'dark' ? <Moon size={17} /> : <Sun size={17} />}
+            <span>{themeMode === 'system' ? 'AUTO' : themeMode === 'dark' ? 'DARK' : 'LIGHT'}</span>
           </button>
-          <Link to="/booking" className="header-book">Записаться <ArrowUpRight size={15} /></Link>
+          <Link to="/booking" className="header-book" aria-label="Записаться на ремонт" onClick={closeMenu}>
+            <CalendarDays size={18} />
+            <span>Запись</span>
+          </Link>
           <button className="mobile-menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -45,10 +50,10 @@ export function Header({ theme, onToggleTheme }) {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div className="mobile-menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .18 }}>
-            {links.map((link) => (
-              <NavLink key={link.to} to={link.to} onClick={closeMenu} className={() => `mobile-nav-link ${location.pathname === link.to ? 'is-active' : ''}`}>
-                {link.label}<ArrowDownRight size={17} />
+          <motion.div className="mobile-menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .2 }}>
+            {links.map(({ to, label, icon: Icon }) => (
+              <NavLink key={to} to={to} onClick={closeMenu} className={() => `mobile-nav-link ${location.pathname === to ? 'is-active' : ''}`}>
+                <Icon size={17} />{label}<ArrowDownRight size={17} />
               </NavLink>
             ))}
             <Link to="/booking" className="mobile-book" onClick={closeMenu}>Записаться на ремонт <ArrowUpRight size={16} /></Link>
