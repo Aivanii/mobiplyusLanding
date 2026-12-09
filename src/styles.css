@@ -1625,3 +1625,81 @@ body { scroll-behavior: smooth; }
     transition: none !important;
   }
 }
+
+
+/* Подвал: отдельная светлая палитра и сохранённая тёмная тема. */
+.site-footer {
+  border: 1px solid #e2deeb;
+  background:
+    radial-gradient(ellipse at 92% 0, rgba(151, 124, 207, .12), transparent 36%),
+    linear-gradient(120deg, #f7f5fb, #fff 55%, #f2eef9);
+  color: #242233;
+  box-shadow: 0 16px 42px rgba(31, 24, 49, .07);
+}
+
+.brand-lockup--footer .brand-word {
+  color: #242233;
+}
+
+.brand-lockup--footer .brand-word > span {
+  color: #785bd7;
+}
+
+.footer-note {
+  color: #625e70;
+}
+
+.footer-label {
+  color: #6b55a5;
+}
+
+.footer-links a {
+  color: #393547;
+}
+
+.footer-links a:hover {
+  color: #6548c5;
+}
+
+.footer-bottom {
+  border-top-color: #e2deeb;
+  color: #777386;
+}
+
+:root.dark .site-footer {
+  border-color: rgba(255,255,255,.08);
+  background:
+    radial-gradient(ellipse at 90% 0, rgba(152,121,221,.3), transparent 34%),
+    linear-gradient(120deg, #272039, #211d31 55%, #30253b);
+  color: #fff;
+  box-shadow: 0 22px 60px rgba(31,24,49,.16);
+}
+
+:root.dark .brand-lockup--footer .brand-word {
+  color: #fff;
+}
+
+:root.dark .brand-lockup--footer .brand-word > span {
+  color: #c4b5fd;
+}
+
+:root.dark .footer-note {
+  color: rgba(255,255,255,.78);
+}
+
+:root.dark .footer-label {
+  color: #d6c9f6;
+}
+
+:root.dark .footer-links a {
+  color: rgba(255,255,255,.86);
+}
+
+:root.dark .footer-links a:hover {
+  color: #d8caff;
+}
+
+:root.dark .footer-bottom {
+  border-top-color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.76);
+}

@@ -26,7 +26,7 @@ const popularModels: PopularModel[] = [
     brand: 'Apple',
     model: 'iPhone Duo',
     description: 'Первый складной iPhone',
-    image: 'https://www.pbtech.co.nz/imgprod/M/P/MPHAPP881001.jpg?h=687457154',
+    image: 'https://www.apple.com/newsroom/images/2026/09/apple-unveils-iphone-duo/article/Apple-iPhone-Duo-colors-260909_big.jpg.large.jpg',
   },
   {
     id: 'samsung-galaxy-z-fold8',
