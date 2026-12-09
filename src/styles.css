@@ -1471,3 +1471,35 @@ body { scroll-behavior: smooth; }
     object-fit: cover !important;
   }
 }
+
+
+/* Единая фотозона популярных моделей: исходники показываются целиком. */
+.home-popular-image {
+  height: 232px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #fff !important;
+}
+:root.dark .home-popular-image {
+  background: #fff !important;
+}
+.home-popular-image img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center;
+  transform: none !important;
+}
+.home-popular-card:hover .home-popular-image img {
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  .home-popular-image {
+    height: 250px !important;
+  }
+}
