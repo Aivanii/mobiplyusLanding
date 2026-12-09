@@ -108,7 +108,7 @@ export default function PricesPage() {
       .catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить данные прайса.')))
       .finally(() => alive && setLoading((value) => ({ ...value, models: false })))
     return () => { alive = false }
-  }, [selectedType, selectedBrand, modelQuery, requestedModel]
+  }, [selectedType, selectedBrand, modelQuery, requestedModel])
 
   useEffect(() => {
     if (!selectedModel) return
