@@ -3,24 +3,14 @@ import type { ReactNode } from 'react'
 import type { Theme, ThemeMode } from '../lib/types'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight, CalendarDays, Menu, Moon, Package, ScanSearch, Sun, Wrench, X } from 'lucide-react'
+import { CalendarDays, Menu, Moon, Sun, X } from 'lucide-react'
 
 const links = [
-  { to: '/prices', label: 'Цены на ремонт', icon: Wrench },
-  { to: '/accessories', label: 'Аксессуары', icon: Package },
-  { to: '/status', label: 'Мой заказ', icon: ScanSearch },
+  { to: '/', label: 'Главная' },
+  { to: '/prices', label: 'Цены' },
+  { to: '/accessories', label: 'Аксессуары' },
+  { to: '/status', label: 'Мой заказ' },
 ]
-
-const pageNames: Record<string, string> = {
-  '/': 'Главная',
-  '/prices': 'Цены на ремонт',
-  '/accessories': 'Аксессуары',
-  '/status': 'Мой заказ',
-  '/booking': 'Запись на ремонт',
-  '/privacy': 'Политика данных',
-  '/consent': 'Согласие на обработку данных',
-  '/terms': 'Правила сайта',
-}
 
 interface HeaderProps { theme: Theme; themeMode: ThemeMode; onCycleTheme: () => void }
 
@@ -28,7 +18,6 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   const closeMenu = () => setMenuOpen(false)
-  const currentPage = pageNames[location.pathname] || 'Страница сайта'
 
   return (
     <header className="site-header">
@@ -38,43 +27,40 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
           <span className="brand-word">mobi<span>plus</span><sup>®</sup></span>
         </Link>
 
-        <span className="header-current-page"><i />{currentPage}</span>
         <nav className="desktop-nav" aria-label="Основное меню">
-          {links.map(({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to} className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}>
-              <Icon size={18} strokeWidth={1.8} />
-              <span>{label}</span>
+          {links.map(({ to, label }) => (
+            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}>
+              {label}
             </NavLink>
           ))}
         </nav>
 
         <div className="header-actions">
           <button type="button" className="theme-toggle" onClick={onCycleTheme} aria-label={`Сменить тему. Сейчас: ${themeMode === 'system' ? 'системная' : themeMode === 'dark' ? 'тёмная' : 'светлая'}`} title={themeMode === 'system' ? 'Тема устройства' : 'Ручной выбор темы'}>
-            {theme === 'dark' ? <Moon size={17} /> : <Sun size={17} />}
-            <span>{themeMode === 'system' ? 'Авто' : themeMode === 'dark' ? 'Тёмная' : 'Светлая'}</span>
+            {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
           <Link to="/booking" className={`header-book ${location.pathname === '/booking' ? 'is-active' : ''}`} aria-label="Записаться на ремонт" onClick={closeMenu}>
-            <CalendarDays size={18} />
-            <span>Запись</span>
+            <CalendarDays size={17} />
+            <span>Запись на ремонт</span>
           </Link>
           <button className="mobile-menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}>
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
       </div>
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div className="mobile-menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .2 }}>
-            {links.map(({ to, label, icon: Icon }) => (
-              <NavLink key={to} to={to} onClick={closeMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}>
-                <Icon size={18} />{label}<ArrowDownRight size={17} />
+          <motion.nav className="mobile-menu" aria-label="Основное меню" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .18 }}>
+            {links.map(({ to, label }) => (
+              <NavLink key={to} to={to} end={to === '/'} onClick={closeMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}>
+                {label}
               </NavLink>
             ))}
             <NavLink to="/booking" onClick={closeMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}>
-              <CalendarDays size={18} />Запись на ремонт<ArrowDownRight size={17} />
+              Запись на ремонт
             </NavLink>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>
@@ -94,14 +80,14 @@ export function Footer() {
         </div>
         <div className="footer-links">
           <div>
-            <span className="footer-label">СЕРВИС</span>
+            <span className="footer-label">Сервис</span>
             <Link to="/booking">Запись на ремонт</Link>
             <Link to="/status">Статус заказа</Link>
             <Link to="/prices">Цены</Link>
             <Link to="/accessories">Аксессуары</Link>
           </div>
           <div className="footer-legal">
-            <span className="footer-label">ДОКУМЕНТЫ</span>
+            <span className="footer-label">Документы</span>
             <Link to="/privacy">Политика обработки данных</Link>
             <Link to="/consent">Согласие на обработку данных</Link>
             <Link to="/terms">Правила использования сайта</Link>
@@ -118,11 +104,11 @@ export function Footer() {
 
 interface PageIntroProps { index: string; eyebrow: string; title: ReactNode; description?: string; aside?: ReactNode }
 
-export function PageIntro({ index, eyebrow, title, description, aside }: PageIntroProps) {
+export function PageIntro({ eyebrow, title, description, aside }: PageIntroProps) {
   return (
     <div className="page-intro">
       <div className="page-intro__main">
-        <div className="eyebrow"><span>{index}</span><i />{eyebrow}</div>
+        <div className="eyebrow">{eyebrow}</div>
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
