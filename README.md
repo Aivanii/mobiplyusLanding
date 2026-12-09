@@ -7,7 +7,7 @@ React + Vite + Tailwind CSS client site for the MobiPlus repair service.
 - `/` — landing page with custom service identity and calls to action.
 - `/status` — order lookup by order number and the phone linked to the client. Uses `POST /publicApi/orderStatus`.
 - `/prices` — device type → brand → model → repair prices. Uses `GET /publicApi/equipmentTypes`, `/priceBrands`, `/priceModels`, `/priceDetails`.
-- `/accessories` — accessory catalog with branch filters, search, price and stock quantity. The page UI is implemented, but the current `PublicApiController.php` does not expose a stock endpoint yet. See **Accessories API contract** below.
+- `/accessories` — live accessory availability by branch, with search, category filters, retail price and available quantity. Uses `GET /publicApi/accessories`.
 - `/booking` — online repair booking. Loads equipment types and branches, then submits to `POST /publicApi/createBooking`.
 
 ## Run locally
@@ -50,19 +50,24 @@ Use `.env` to override it for staging or local development. The Yii controller a
 | Price details | `GET /priceDetails` | `model_id` | `{ success, item: { brand, model, prices: [{ service, key, price }] } }` |
 | Order status | `POST /orderStatus` | `{ order_number, phone }` | `{ success, order: { number, status, equipment_type, equipment, filial, created_at } }` |
 | Repair booking | `POST /createBooking` | `{ name, surname, phone, filial_id, equipment_type, device_model, fault, info, coming_date, website }` | `{ success, booking: { id, status, filial, coming_date } }` |
+| Accessories stock | `GET /accessories` | Optional `filial_id`, `q` | `{ success, items: [{ id, name, brand, category, color, material, price, stock, filial_id, filial, address }], count }` |
 
 `coming_date` is sent in `YYYY-MM-DDTHH:mm` format. The existing PHP method parses it in the `Asia/Novosibirsk` timezone. The site labels the booking time as Novosibirsk time.
 
-## Accessories API contract
+## Accessories API
 
-The current copy of `protected/controllers/PublicApiController.php` does **not** contain an accessories/stock action. The frontend calls the configurable path `VITE_ACCESSORIES_API_PATH` (default `/accessories`), which resolves to:
+The public endpoint is:
 
 ```text
-GET https://service.mobiplyus.ru/publicApi/accessories
+GET /publicApi/accessories
 Optional query: filial_id, q
 ```
 
-Expected JSON response:
+It reads the current warehouse balance from `service_accessory_stock`, joins active accessory nomenclature and active filial warehouses, and groups stock by accessory and filial. The returned `stock` is the available quantity: physical quantity minus reserved quantity. Rows with no available stock, inactive accessories, spare-part section items, central warehouses, and filial ID 777 are excluded.
+
+The public response includes only customer-facing fields. Purchase costs, wholesale prices, supplier details, barcodes, employee data, and internal warehouse IDs are not returned. The public `price` is the accessory's `default_sale_price`.
+
+Example response:
 
 ```json
 {
@@ -73,26 +78,21 @@ Expected JSON response:
       "name": "USB-C cable",
       "brand": "MobiPlus",
       "category": "Кабели",
+      "color": "Чёрный",
+      "material": "",
+      "accessory_type": "Type-C",
       "price": 690,
       "stock": 7,
       "filial_id": 2,
       "filial": "Название филиала",
-      "address": "Адрес филиала",
-      "color": "Чёрный"
+      "address": "Адрес филиала"
     }
-  ]
+  ],
+  "count": 1
 }
 ```
 
-The backend should return only active items that are actually available for sale and compute stock per filial from the existing accessory warehouse/inventory logic. Do not derive remaining stock from purchase totals alone if sales, reservations, write-offs, transfers, or order-part usage also affect the balance. The response should not expose purchase cost, supplier data, staff data, or other internal fields.
-
-Until that action is added, the page displays clearly labelled sample cards after an API 404/network failure. These are illustrative only and are not represented as real stock. To turn on preview data intentionally in a local demo, set:
-
-```env
-VITE_DEMO_DATA=true
-```
-
-Leave it `false` in production.
+The page uses real API data by default. Local preview cards are shown only when `VITE_DEMO_DATA=true`; keep it `false` in production. A network error or missing endpoint is shown as an error instead of being silently replaced with sample stock.
 
 ## Deployment notes
 
