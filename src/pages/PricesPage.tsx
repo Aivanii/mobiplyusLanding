@@ -7,6 +7,7 @@ import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
 import BrandMark from '../components/BrandMark'
 import { FormError, LoadingLine, PageIntro } from '../components/SiteShell'
+import { normalizeEquipmentTypes } from '../lib/publicData'
 
 const sampleTypes: EquipmentType[] = [
   { id: 1, name: 'Смартфоны' }, { id: 2, name: 'Планшеты' }, { id: 3, name: 'Ноутбуки' }, { id: 4, name: 'Часы' },
@@ -28,7 +29,7 @@ export default function PricesPage() {
     let alive = true
     api.getEquipmentTypes().then((result) => {
       if (!alive) return
-      const items = result.items || []
+      const items = normalizeEquipmentTypes(result.items || [])
       const nextTypes = items.length ? items : sampleTypes
       setTypes(nextTypes)
       if (nextTypes.length) setSelectedType(String(nextTypes[0].id))
@@ -85,7 +86,7 @@ export default function PricesPage() {
 
   return (
     <div className="inner-page page-container">
-      <PageIntro index="02" eyebrow="НИЧЕГО ЛИШНЕГО В СМЕТЕ" title={<>Понятный<br /><em>прайс.</em></>} description="Выберите устройство и модель — покажем доступные работы и стоимость по прайс-листу сервиса." />
+      <PageIntro title="Цены на ремонт" description="Выберите тип устройства, бренд и модель, чтобы посмотреть доступные работы и их стоимость." />
 
       <section className="price-explorer">
         <div className="explorer-sidebar">
@@ -102,7 +103,7 @@ export default function PricesPage() {
           {error && <FormError>{error}</FormError>}
           {loading.details ? <div className="price-loading"><LoaderCircle className="spin" size={24} /><span>Собираем актуальные цены...</span></div> : details ? (
             <>
-              <div className="price-detail-meta"><div><span>Устройство</span><b>{details.brand} {details.model}</b></div><div><span>Тип устройства</span><b>{types.find((x) => String(x.id) === String(selectedType))?.name || 'Устройство'}</b></div><div><span>Источник</span><b>Прайс сервиса</b></div></div>
+              <div className="price-detail-meta"><div><span>Устройство</span><b>{details.brand} {details.model}</b></div><div><span>Тип устройства</span><b>{types.find((x) => String(x.id) === String(selectedType))?.name || 'Устройство'}</b></div></div>
               <div className="price-search"><Search size={16} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Найти услугу в списке" /><SlidersHorizontal size={15} /></div>
               <div className="price-table-wrap">
                 {visiblePrices.length ? <div className="price-table">{visiblePrices.map((row, index) => <motion.div key={`${row.key}-${index}`} className="price-row" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index * .025, .25) }}><div className="price-row-name">{row.service}</div><div className="price-row-cost">{money(row.price)}</div><div className="price-row-check"><Check size={14} /></div></motion.div>)}</div> : <div className="no-prices">Ничего не найдено. Попробуйте изменить запрос.</div>}

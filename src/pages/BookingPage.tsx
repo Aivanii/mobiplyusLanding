@@ -8,6 +8,7 @@ import { api } from '../lib/api'
 import { getErrorMessage } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
 import { PERSONAL_DATA_CONSENT_VERSION } from '../lib/legal'
+import { filterPublicFilials, normalizeEquipmentTypes } from '../lib/publicData'
 
 type BookingFormState = Omit<BookingPayload, 'filial_id' | 'equipment_type' | 'personal_data_consent' | 'consent_version'> & { filial_id: string; equipment_type: string }
 
@@ -35,12 +36,14 @@ export default function BookingPage() {
     let alive = true
     Promise.all([api.getFilials(), api.getEquipmentTypes()]).then(([filialResult, typeResult]) => {
       if (!alive) return
-      setFilials(filialResult.items || [])
-      setTypes(typeResult.items || [])
+      const visibleFilials = filterPublicFilials(filialResult.items || [])
+      const visibleTypes = normalizeEquipmentTypes(typeResult.items || [])
+      setFilials(visibleFilials)
+      setTypes(visibleTypes)
       setForm((current) => ({
         ...current,
-        filial_id: String(filialResult.items?.[0]?.id || ''),
-        equipment_type: String(typeResult.items?.[0]?.id || ''),
+        filial_id: String(visibleFilials[0]?.id || ''),
+        equipment_type: String(visibleTypes[0]?.id || ''),
       }))
     }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить филиалы и типы устройств.'))).finally(() => alive && setLoadingData(false))
     return () => { alive = false }
@@ -82,17 +85,17 @@ export default function BookingPage() {
 
   return (
     <div className="inner-page page-container booking-page">
-      <PageIntro index="04" eyebrow="ВЫБИРАЙТЕ УДОБНОЕ ВРЕМЯ" title={<>Запишитесь.<br /><em>Мы подготовимся.</em></>} description="Оставьте заявку онлайн — она сразу попадёт в систему сервиса. Мы увидим модель устройства, проблему и выбранное время." />
+      <PageIntro title="Запись на ремонт" description="Оставьте заявку онлайн, выберите филиал и удобное время. Сотрудники сервиса свяжутся с вами для подтверждения." />
 
       <div className="booking-layout">
         <motion.section className="booking-form-panel" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
           {success ? (
             <motion.div className="booking-success" initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }}>
-              <div className="success-icon"><CheckCircle2 size={30} /></div><span className="success-kicker">ЗАЯВКА СОЗДАНА</span><h2>Вы уже<br /><em>в расписании.</em></h2><p>Запись успешно отправлена в CRM.</p>
-              <div className="success-reference"><span>НОМЕР ЗАПИСИ</span><b>#{success.id}</b></div>
-              <div className="success-reference"><span>ФИЛИАЛ</span><b>{success.filial}</b></div>
-              <div className="success-reference"><span>ДАТА И ВРЕМЯ</span><b>{success.coming_date}</b></div>
-              <div className="success-reference"><span>СТАТУС</span><b>{success.status}</b></div>
+              <div className="success-icon"><CheckCircle2 size={30} /></div><h2>Заявка создана</h2><p>Заявка отправлена в сервис. Сотрудник свяжется с вами для подтверждения записи.</p>
+              <div className="success-reference"><span>Номер записи</span><b>#{success.id}</b></div>
+              <div className="success-reference"><span>Филиал</span><b>{success.filial}</b></div>
+              <div className="success-reference"><span>Дата и время</span><b>{success.coming_date}</b></div>
+              <div className="success-reference"><span>Статус</span><b>{success.status}</b></div>
               <button type="button" className="button button-primary button-wide" onClick={() => setSuccess(null)}>Создать ещё одну запись <ArrowUpRight size={16} /></button>
             </motion.div>
           ) : (
@@ -148,7 +151,7 @@ export default function BookingPage() {
               <li>Сотрудники подготовятся к вашему визиту.</li>
             </ul>
           </div>
-          <div className="booking-branch-card"><div className="branch-card-icon"><MapPin size={18} /></div><span>ВЫБРАННЫЙ ФИЛИАЛ</span><b>{selectedFilial?.name || 'Выберите филиал'}</b><p>{selectedFilial?.address || 'Адрес появится после выбора точки.'}</p>{selectedFilial?.phone && <a href={`tel:${selectedFilial.phone}`}><Phone size={14} />{selectedFilial.phone}</a>}</div>
+          <div className="booking-branch-card"><div className="branch-card-icon"><MapPin size={18} /></div><span>Выбранный филиал</span><b>{selectedFilial?.name || 'Выберите филиал'}</b><p>{selectedFilial?.address || 'Адрес появится после выбора точки.'}</p>{selectedFilial?.phone && <a href={`tel:${selectedFilial.phone}`}><Phone size={14} />{selectedFilial.phone}</a>}</div>
           <div className="booking-assurance"><CheckCircle2 size={17} /><span>Заявка создаётся сразу в CRM, без ручного переноса оператором.</span></div>
         </aside>
       </div>

@@ -104,7 +104,7 @@ export function Footer() {
   )
 }
 
-interface PageIntroProps { index?: string; eyebrow?: string; title: ReactNode; description?: string }
+interface PageIntroProps { title: ReactNode; description?: string }
 
 export function PageIntro({ title, description }: PageIntroProps) {
   return (

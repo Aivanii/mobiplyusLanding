@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { OrderStatus } from '../lib/types'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleHelp, ClipboardCheck, LockKeyhole, Search, Smartphone, Store, TicketCheck } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CircleHelp, ClipboardCheck, LockKeyhole, Search, Smartphone, Store, TicketCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { getErrorMessage } from '../lib/utils'
@@ -32,7 +32,7 @@ export default function StatusPage() {
 
   return (
     <div className="inner-page page-container">
-      <PageIntro index="01" eyebrow="ПРОЗРАЧНОСТЬ НА КАЖДОМ ЭТАПЕ" title={<>Всё под<br /><em>контролем.</em></>} description="Узнайте текущий статус ремонта. Нужны только номер заказа и телефон, который вы оставляли при обращении." />
+      <PageIntro title="Проверка заказа" description="Введите номер заказа и телефон, указанный при обращении в сервис. Здесь появится актуальная информация о ремонте." />
 
       <div className="status-layout">
         <motion.section className="status-form-card" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
@@ -50,8 +50,7 @@ export default function StatusPage() {
         <section className="status-result-area">
           {order ? (
             <motion.div className="status-result-card" initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }}>
-              <div className="result-topline"><span>ЗАКАЗ НАЙДЕН</span><span className="result-check"><CheckCircle2 size={16} /> ДАННЫЕ СОВПАЛИ</span></div>
-              <div className="result-number">№ {order.number}</div>
+              <h3 className="result-number">Заказ № {order.number}</h3>
               <div className="result-status-label">Текущий статус</div>
               <div className="result-status">{order.status}</div>
               <div className="result-divider" />
@@ -64,9 +63,8 @@ export default function StatusPage() {
             </motion.div>
           ) : (
             <div className="status-empty-card">
-              <div className="empty-orbit empty-orbit--one" /><div className="empty-orbit empty-orbit--two" />
               <div className="empty-icon"><ClipboardCheck size={28} strokeWidth={1.5} /></div>
-              <h3>Один запрос —<br /><em>и вы в курсе.</em></h3>
+              <h3>Информация о заказе</h3>
               <p>После проверки здесь появится актуальная информация о вашем ремонте.</p>
             </div>
           )}

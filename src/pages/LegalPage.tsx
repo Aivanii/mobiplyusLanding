@@ -113,17 +113,17 @@ function TermsContent() {
   )
 }
 
-const pageMeta: Record<LegalPageKind, { index: string; eyebrow: string; title: ReactNode; description: string }> = {
-  privacy: { index: '05', eyebrow: 'ПЕРСОНАЛЬНЫЕ ДАННЫЕ', title: <>Политика<br /><em>обработки данных.</em></>, description: 'Какие данные нужны сервису, зачем они используются и как можно управлять их обработкой.' },
-  consent: { index: '06', eyebrow: 'ОТДЕЛЬНЫЙ ДОКУМЕНТ', title: <>Согласие на<br /><em>обработку данных.</em></>, description: 'Текст отдельного согласия, которое пользователь подтверждает перед отправкой заявки.' },
-  terms: { index: '07', eyebrow: 'ПРАВИЛА САЙТА', title: <>Условия<br /><em>использования.</em></>, description: 'Как работает онлайн-запись, информация о ценах и наличие аксессуаров на сайте.' },
+const pageMeta: Record<LegalPageKind, { title: string; description: string }> = {
+  privacy: { title: 'Политика обработки данных', description: 'Какие данные нужны сервису, зачем они используются и как можно управлять их обработкой.' },
+  consent: { title: 'Согласие на обработку данных', description: 'Текст отдельного согласия, которое пользователь подтверждает перед отправкой заявки.' },
+  terms: { title: 'Правила использования сайта', description: 'Как работает онлайн-запись, информация о ценах и наличии товаров на сайте.' },
 }
 
 export default function LegalPage({ kind }: LegalPageProps) {
   const meta = pageMeta[kind]
   return (
     <div className="inner-page page-container legal-page">
-      <PageIntro index={meta.index} eyebrow={meta.eyebrow} title={meta.title} description={meta.description} />
+      <PageIntro title={meta.title} description={meta.description} />
       <article className="legal-document">
         <div className="legal-document-heading">
           <div><FileText size={22} /><span>{kind === 'privacy' ? 'Политика обработки персональных данных' : kind === 'consent' ? 'Согласие на обработку персональных данных' : 'Правила использования сайта'}</span></div>
