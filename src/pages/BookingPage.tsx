@@ -184,7 +184,6 @@ export default function BookingPage() {
             </ul>
           </div>
           <div className="booking-branch-card"><div className="branch-card-icon"><MapPin size={18} /></div><span>Выбранный филиал</span><b>{selectedFilial?.name || 'Выберите филиал'}</b><p>{selectedFilial?.address || 'Адрес появится после выбора точки.'}</p>{selectedFilial?.phone && <a href={`tel:${selectedFilial.phone}`}><Phone size={14} />{selectedFilial.phone}</a>}</div>
-          <div className="booking-assurance"><CheckCircle2 size={17} /><span>Заявка создаётся сразу в CRM, без ручного переноса оператором.</span></div>
         </aside>
       </div>
       <div className="page-bottom-back"><Link to="/"><ArrowLeft size={15} /> На главную</Link></div>
