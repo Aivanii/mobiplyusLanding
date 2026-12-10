@@ -10,7 +10,6 @@ React + TypeScript + Vite + Tailwind CSS client site for the Моби+ repair se
 - `/accessories` — accessory availability by branch, with search and category filters. Spare parts are excluded. Uses `GET /publicApi/accessories`.
 - `/parts` — separate spare-parts catalog. Uses `GET /publicApi/catalogParts` to show available stock, sale prices, branch details and product photos from the CRM; supports branch filtering, search and pagination.
 - `/booking` — online repair booking, including prefilled repair model and service from the price list.
-- `/branches` — current filial addresses, phone numbers, hours and route links from the CRM. Loads equipment types and branches, then submits to `POST /publicApi/createBooking`.
 
 ## Visual system
 
