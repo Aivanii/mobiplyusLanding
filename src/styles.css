@@ -563,6 +563,10 @@ img { max-width: 100%; }
 .brand-lockup--footer .brand-word { color: #fff; }
 .brand-lockup--footer .brand-word > span { color: #c4b5fd; }
 .footer-note { margin: 14px 0 0; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.55; }
+.footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: 18px; }
+.footer-contact a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 16px; font-weight: 700; }
+.footer-contact a:hover { color: #d7ceff; text-decoration: underline; }
+.footer-contact span { color: rgba(255,255,255,.72); font-size: 14px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 54px; padding-right: 8px; }
 .footer-links > div { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .footer-label { margin-bottom: 3px; color: rgba(255,255,255,.75); font-size: 15px; font-weight: 700; }
