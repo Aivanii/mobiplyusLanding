@@ -236,7 +236,7 @@ export default function PricesPage() {
   }
 
   return (
-    <div className={`inner-page page-container price-page ${searchParams.get('widthDebug') === '1' ? 'width-debug' : ''}`}>
+    <div className={`inner-page page-container price-page `}>
       <PageIntro title="Цены на ремонт" description="Выберите тип устройства, бренд и модель, чтобы посмотреть доступные работы и их стоимость." />
 
       <section className="price-explorer">
