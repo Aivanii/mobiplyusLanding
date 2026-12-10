@@ -16,17 +16,94 @@ const sampleTypes: EquipmentType[] = [
   { id: 1, name: 'Смартфоны' }, { id: 2, name: 'Планшеты' }, { id: 3, name: 'Ноутбуки' }, { id: 4, name: 'Часы' },
 ]
 
-function equipmentImage(name: string) {
-  const value = String(name || '').toLowerCase()
-  const base = `${import.meta.env.BASE_URL}device-types/`
-  if (/планшет|ipad|tablet/.test(value)) return `${base}tablet.svg`
-  if (/ноутбук|компьютер|macbook|laptop|пк/.test(value)) return `${base}laptop.svg`
-  if (/часы|watch/.test(value)) return `${base}watch.svg`
-  if (/консол|playstation|xbox|игров/.test(value)) return `${base}console.svg`
-  if (/автомоб|авто|car|машин/.test(value)) return `${base}car.svg`
-  if (/наушник|гарнитур|headphone/.test(value)) return `${base}headphones.svg`
-  if (/телевиз|монитор|tv|диспле|экран/.test(value)) return `${base}display.svg`
-  return `${base}smartphone.svg`
+const equipmentIconRules: Array<[RegExp, string]> = [
+  [/телефон|смартфон|mobile phone/, 'phone'],
+  [/ноутбук|laptop|macbook/, 'laptop'],
+  [/планшет|tablet|ipad/, 'tablet'],
+  [/смарт.?часы|часы|smartwatch|watch/, 'smartwatch'],
+  [/джойстик|геймпад|gamepad/, 'gamepad'],
+  [/игровая консоль|консоль|playstation|xbox|игров/, 'console'],
+  [/видеорегистратор|dash.?cam/, 'dashcam'],
+  [/автогаджет/, 'autogadget'],
+  [/автомагнитола|car radio/, 'carradio'],
+  [/радар.?детектор/, 'radar'],
+  [/artway/, 'artway'],
+  [/брелок/, 'keyfob'],
+  [/автозвук/, 'caraudio'],
+  [/парктроник/, 'parktronic'],
+  [/камера.*задн|задн.*камера/, 'rearcamera'],
+  [/автосигнализац/, 'alarm'],
+  [/obd/, 'obd'],
+  [/gps/, 'gps'],
+  [/видеонаблюдение транспорта|транспорта.*видеонаблюдение/, 'vehiclesurveillance'],
+  [/пусковые устройст/, 'starter'],
+  [/инвертор/, 'inverter'],
+  [/компрессор/, 'compressor'],
+  [/преобразователь/, 'converter'],
+  [/блок управления/, 'controlunit'],
+  [/пульт и ключи|пульт.*ключ/, 'remotekey'],
+  [/навигатор/, 'navigator'],
+  [/фотоаппарат/, 'camera'],
+  [/персональный компьютер|настольный компьютер|^пк$|компьютер/, 'desktop'],
+  [/телевизор/, 'tv'],
+  [/наушник|гарнитур/, 'headphones'],
+  [/аудиосистема/, 'audio'],
+  [/монитор/, 'monitor'],
+  [/принтер/, 'printer'],
+  [/картридж/, 'cartridge'],
+  [/моноблок/, 'monoblock'],
+  [/другое/, 'other'],
+  [/видеокамера/, 'videocamera'],
+  [/проектор/, 'projector'],
+  [/саундбар/, 'soundbar'],
+  [/усилитель/, 'amplifier'],
+  [/электронная книга/, 'ebook'],
+  [/роутер/, 'router'],
+  [/модем/, 'modem'],
+  [/сетевое оборудование/, 'network'],
+  [/источник бесперебойного питания|\bups\b/, 'ups'],
+  [/клавиатура/, 'keyboard'],
+  [/мышь/, 'mouse'],
+  [/веб.?камера/, 'webcam'],
+  [/микрофон/, 'microphone'],
+  [/плоттер/, 'plotter'],
+  [/термопринтер/, 'thermalprinter'],
+  [/pos.?оборудование|\bpos\b/, 'pos'],
+  [/кассовое оборудование/, 'cashregister'],
+  [/шредер/, 'shredder'],
+  [/паяльная станция/, 'solder'],
+  [/ламинатор/, 'laminator'],
+  [/электросамокат/, 'scooter'],
+  [/квадрокоптер/, 'drone'],
+  [/домофон/, 'intercom'],
+  [/система видеонаблюдения/, 'surveillance'],
+  [/смарт.?тв приставка/, 'tvbox'],
+  [/игрушка/, 'toy'],
+  [/экшен.?камера/, 'actioncamera'],
+  [/робот.?пылесос/, 'vacuum'],
+  [/утюг/, 'iron'],
+  [/видеокарта/, 'gpu'],
+  [/жесткий диск|жёсткий диск|hdd/, 'hdd'],
+  [/ssd накопитель|\bssd\b/, 'ssd'],
+  [/внешний диск/, 'externaldrive'],
+  [/карта памяти|microsd|mmc/, 'memorycard'],
+  [/usb флешка|флеш.?накопитель|флешка/, 'usb'],
+  [/медицинское оборудование/, 'medical'],
+  [/машинка для стрижки/, 'clipper'],
+  [/плата электронная|электронная плата/, 'circuitboard'],
+  [/пульт дистанционного управления|пульт управления/, 'remote'],
+  [/гирлянда/, 'garland'],
+  [/блок питания/, 'powersupply'],
+  [/авто.?тематика|автомобил|автооборудование/, 'car'],
+];
+
+function equipmentIcon(name: string) {
+  const value = String(name || '').toLocaleLowerCase('ru').trim();
+  return equipmentIconRules.find(([pattern]) => pattern.test(value))?.[1] || 'other';
+}
+
+function equipmentIconHref(name: string) {
+  return `${import.meta.env.BASE_URL}device-types/sprite.svg#${equipmentIcon(name)}`;
 }
 
 export default function PricesPage() {
@@ -171,7 +248,7 @@ export default function PricesPage() {
   const selectedTypeName = types.find((type) => String(type.id) === selectedType)?.name || ''
   const selectedBrandName = brands.find((brand) => String(brand.id) === selectedBrand)?.name || ''
   const selectedModelName = models.find((model) => String(model.id) === selectedModel)?.name || ''
-  const selectedTypeImage = equipmentImage(selectedTypeName)
+  const selectedTypeIcon = equipmentIcon(selectedTypeName)
 
   const filteredTypes = useMemo(() => {
     const query = typeSearch.trim().toLowerCase()
@@ -246,7 +323,7 @@ export default function PricesPage() {
           <div className={`field custom-device-field ${typePickerOpen ? 'is-open' : ''}`}>
             <span className="field-label">Тип устройства</span>
             <button type="button" className={`custom-picker-trigger ${typePickerOpen ? 'is-open' : ''}`} onClick={() => { setTypePickerOpen((open) => !open); setModelPickerOpen(false) }} disabled={loading.types}>
-              <span className="custom-picker-leading"><img src={selectedTypeImage} alt="" aria-hidden="true" /></span>
+              <span className="custom-picker-leading"><svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(selectedTypeName)} /></svg></span>
               <span className="custom-picker-value">{selectedTypeName || (loading.types ? 'Загружаем устройства…' : 'Выберите тип устройства')}</span>
               {typePickerOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
             </button>
@@ -258,10 +335,9 @@ export default function PricesPage() {
                 </label>
                 <div className="custom-picker-options">
                   {filteredTypes.map((type) => {
-                    const image = equipmentImage(type.name)
                     return (
                       <button key={type.id} type="button" className={`custom-picker-option ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
-                        <span className="custom-picker-option-icon"><img src={image} alt="" aria-hidden="true" /></span>
+                        <span className="custom-picker-option-icon"><svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(type.name)} /></svg></span>
                         <span>{type.name}</span>
                         {String(type.id) === selectedType && <Check size={16} />}
                       </button>
@@ -351,7 +427,7 @@ export default function PricesPage() {
                         onClick={() => trackEvent('click', '/prices', 'price_booking')}
                         aria-label={`Записаться: ${row.service}, ${details.brand} ${details.model}`}
                       >
-                        <CalendarDays size={14} /><span>Записаться</span>
+                        <CalendarDays size={18} /><span>Записаться</span>
                       </Link>
                     </motion.div>
                   )
