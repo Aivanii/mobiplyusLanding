@@ -19,8 +19,6 @@ interface StockCardProps { item: AccessoryItem; index: number }
 
 function StockCard({ item, index }: StockCardProps) {
   const Icon = icons[getAccessoryCategory(item)] || ShoppingBag
-  const priceDigits = String(Math.round(Math.abs(Number(item.price) || 0))).length
-  const priceRowClass = priceDigits > 3 ? 'stock-card-price-row stock-card-price-row--long' : 'stock-card-price-row'
   const [detailsOpen, setDetailsOpen] = useState(false)
   const openDetails = () => setDetailsOpen(true)
   return (
@@ -52,7 +50,7 @@ function StockCard({ item, index }: StockCardProps) {
       <div className="stock-card-body">
         <div className="stock-card-brand">{item.brand && <span>{item.brand}</span>}{item.brand && item.color && <span className="stock-card-separator">•</span>}{item.color && <span>{item.color}</span>}</div>
         <h3>{item.name}</h3>
-        <div className={priceRowClass}>
+        <div className="stock-card-price-row">
           <b>{money(item.price)}</b>
           <span className={Number(item.stock) > 0 ? 'stock-available' : 'stock-empty'}><i />{Number(item.stock) > 0 ? 'В наличии: ' + item.stock : 'Нет в наличии'}</span>
         </div>
