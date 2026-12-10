@@ -3130,3 +3130,71 @@ body,
     min-width: 0;
   }
 }
+
+
+/* Price list: vertical scrolling only, without an inner horizontal scrollbar. */
+.price-page .price-table-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.price-page .price-table {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.price-page .price-row {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(84px, auto) minmax(132px, 144px);
+  box-sizing: border-box;
+}
+.price-page .price-row > * {
+  min-width: 0;
+}
+.price-page .price-row-name {
+  overflow-wrap: anywhere;
+}
+.price-page .price-row-cost {
+  min-width: 0;
+  white-space: nowrap;
+}
+.price-page a.price-row-booking {
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  padding-inline: 10px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.price-page .price-loading {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  .price-page .price-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name cost"
+      "booking booking";
+  }
+  .price-page a.price-row-booking {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+  }
+}
