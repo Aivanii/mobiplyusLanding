@@ -16,6 +16,8 @@ const PAGE_SIZE = 24
 interface PartCardProps { item: PartItem; index: number }
 
 function PartCard({ item, index }: PartCardProps) {
+  const priceDigits = String(Math.trunc(Math.abs(Number(item.price) || 0))).length
+  const priceRowClass = priceDigits > 3 ? 'stock-card-price-row stock-card-price-row--long' : 'stock-card-price-row'
   const [detailsOpen, setDetailsOpen] = useState(false)
   const openDetails = () => setDetailsOpen(true)
 
@@ -49,7 +51,7 @@ function PartCard({ item, index }: PartCardProps) {
         <div className="stock-card-body">
           <div className="stock-card-brand"><span>Запчасть</span></div>
           <h3>{item.name}</h3>
-          <div className="stock-card-price-row">
+          <div className={priceRowClass}>
             <b>{money(item.price)}</b>
             <span className="stock-available"><i />В наличии: {item.stock}</span>
           </div>
