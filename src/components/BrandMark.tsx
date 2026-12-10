@@ -32,7 +32,7 @@ export default function BrandMark({ name, index = 0, large = false, logoUrl }: B
   const asset = assets.find(({ key }) => normalized.includes(key))
   return (
     <div className={`brand-mark brand-mark--${tone} ${large ? 'brand-mark--large' : ''}`} aria-label={name}>
-      {logoUrl ? <img src={logoUrl} alt={`${name} logo`} loading="lazy" decoding="async" /> : asset ? <img src={`/brands/${asset.file}`} alt={`${name} logo`} /> : <span>{getBrandInitial(name)}</span>}
+      {logoUrl ? <img src={logoUrl} alt={`${name} logo`} loading="lazy" decoding="async" /> : asset ? <img src={`${import.meta.env.BASE_URL}brands/${asset.file}`} alt={`${name} logo`} /> : <span>{getBrandInitial(name)}</span>}
     </div>
   )
 }
