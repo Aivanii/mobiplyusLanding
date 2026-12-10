@@ -857,9 +857,10 @@ body {
 .header-inner { width: min(1240px, calc(100% - 72px)); min-height: 82px; }
 .brand-symbol {
   width: 40px; height: 40px; gap: 5px;
-  border-radius: 13px;
-  background: linear-gradient(145deg, #9b7de4, #6547bd 78%);
-  box-shadow: 0 8px 20px rgba(108,76,190,.26), inset 0 1px 0 rgba(255,255,255,.34);
+  border: 1px solid rgba(118,85,199,.16);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(41,31,66,.14), inset 0 0 0 2px rgba(255,255,255,.9);
 }
 .brand-symbol span { width: 4px; border-radius: 4px; }
 .brand-word { font-size: 25px; letter-spacing: -1px; }
