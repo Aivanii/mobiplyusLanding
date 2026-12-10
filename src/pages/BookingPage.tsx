@@ -103,7 +103,6 @@ export default function BookingPage() {
         ...getAnalyticsIdentifiers(),
       }
       const result = await api.createBooking(payload)
-      trackEvent('booking_success', '/booking')
       setSuccess(result.booking)
       setForm(initialForm)
       setPersonalDataConsent(false)
