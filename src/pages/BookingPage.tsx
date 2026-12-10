@@ -26,6 +26,7 @@ const toNovosibirskInput = (date: Date): string => {
 export default function BookingPage() {
   const [searchParams] = useSearchParams()
   const requestedType = searchParams.get('type') || ''
+  const requestedFilialId = searchParams.get('filial_id') || ''
   const requestedBrandId = searchParams.get('brand_id') || ''
   const requestedModelId = searchParams.get('model_id') || ''
   const requestedModel = searchParams.get('model') || ''
@@ -51,7 +52,9 @@ export default function BookingPage() {
       setTypes(visibleTypes)
       setForm((current) => ({
         ...current,
-        filial_id: String(visibleFilials[0]?.id || ''),
+        filial_id: visibleFilials.some((item) => String(item.id) === requestedFilialId)
+          ? requestedFilialId
+          : String(visibleFilials[0]?.id || ''),
         equipment_type: visibleTypes.some((item) => String(item.id) === requestedType)
           ? requestedType
           : String(visibleTypes[0]?.id || ''),
@@ -60,7 +63,7 @@ export default function BookingPage() {
       }))
     }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить филиалы и типы устройств.'))).finally(() => alive && setLoadingData(false))
     return () => { alive = false }
-  }, [requestedType, requestedModel, requestedFault])
+  }, [requestedType, requestedFilialId, requestedModel, requestedFault])
 
   const minDate = useMemo(() => toNovosibirskInput(new Date(Date.now() + 60 * 60 * 1000)), [])
   const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -115,7 +118,7 @@ export default function BookingPage() {
 
   return (
     <div className="inner-page page-container booking-page">
-      <PageIntro title="Запись на ремонт" description="Оставьте заявку онлайн, выберите филиал и удобное время. Сотрудники сервиса свяжутся с вами для подтверждения." />
+      <PageIntro title="Запись на ремонт" description="Оставьте заявку онлайн и укажите, когда планируете прийти. Время помогает филиалу планировать загрузку — свободные интервалы не ограничиваются." />
 
       <div className="booking-layout">
         <motion.section className="booking-form-panel" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
@@ -150,7 +153,7 @@ export default function BookingPage() {
 
                 <div className="form-section-label">Филиал и время</div>
                 <label className="field"><span className="field-label">Филиал *</span><div className="select-wrap"><select value={form.filial_id} onChange={update('filial_id')} required disabled={loadingData}><option value="">Выберите филиал</option>{filials.map((filial) => <option key={filial.id} value={filial.id}>{filial.name}</option>)}</select><ChevronDown size={15} /></div></label>
-                <label className="field"><span className="field-label">Дата и время *</span><div className="input-wrap"><CalendarDays size={16} /><input type="datetime-local" min={minDate} value={form.coming_date} onChange={update('coming_date')} required /></div><span className="field-hint">Время записи указывается по Новосибирску.</span></label>
+                <label className="field"><span className="field-label">Дата и время *</span><div className="input-wrap"><CalendarDays size={16} /><input type="datetime-local" min={minDate} value={form.coming_date} onChange={update('coming_date')} required /></div><span className="field-hint">Время указывается по Новосибирску. Можно прийти в любое рабочее время — выбранное время нужно для планирования загрузки филиала.</span></label>
 
                 <div className="honeypot" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></label></div>
                 <label className="booking-consent">
@@ -174,7 +177,7 @@ export default function BookingPage() {
         <aside className="booking-side">
           <div className="booking-side-dark">
             <h3>Без очереди и лишних звонков</h3>
-            <p>Оставьте заявку заранее — команда выбранного филиала получит информацию до вашего прихода.</p>
+            <p>Оставьте заявку заранее — команда выбранного филиала получит информацию и сможет спланировать загрузку.</p>
             <ul className="booking-side-list">
               <li>Укажете модель устройства и неисправность.</li>
               <li>Выберете удобные дату и время.</li>
