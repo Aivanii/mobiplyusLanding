@@ -1,10 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, BatteryCharging, CalendarDays, ClipboardCheck, Package, Search, Smartphone, Wrench } from 'lucide-react'
-import { api } from '../lib/api'
-import type { PriceBrand } from '../lib/types'
 import BrandMark from '../components/BrandMark'
 import { trackEvent } from '../lib/analytics'
 
@@ -72,18 +69,6 @@ const actions: ServiceAction[] = [
 ]
 
 export default function HomePage() {
-  const [brandLogos, setBrandLogos] = useState<PriceBrand[]>([])
-
-  useEffect(() => {
-    let alive = true
-    api.getPriceBrands(1).then((result) => {
-      if (alive) setBrandLogos(result.items || [])
-    }).catch(() => undefined)
-    return () => { alive = false }
-  }, [])
-
-  const logoByBrand = useMemo(() => brandLogos, [brandLogos])
-
   return (
     <>
       <section className="home-hero page-container">
@@ -168,7 +153,7 @@ export default function HomePage() {
                     onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
                     onError={(event) => event.currentTarget.classList.add('is-loaded')}
                   />
-                  <span className="home-popular-brand"><BrandMark name={item.brand} logoUrl={logoByBrand.find((brand) => item.brand.toLowerCase().includes(brand.name.toLowerCase()) || brand.name.toLowerCase().includes(item.brand.toLowerCase()))?.logo_url} />{item.brand}</span>
+                  <span className="home-popular-brand"><BrandMark name={item.brand} />{item.brand}</span>
                 </span>
                 <span className="home-popular-copy">
                   <strong>{item.brand === 'Samsung' ? 'Galaxy ' + item.model : item.brand === 'Apple' ? item.model : item.brand + ' ' + item.model}</strong>
