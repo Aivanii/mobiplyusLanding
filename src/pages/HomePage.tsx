@@ -87,7 +87,7 @@ export default function HomePage() {
     <>
       <section className="home-hero page-container">
         <motion.div className="home-hero-copy" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>
-          <h1>Ремонт техники в <em>mobi+.</em></h1>
+          <h1>Ремонт техники в <em>Моби+.</em></h1>
           <p className="home-hero-description">
             Ремонтируем смартфоны и другую технику. Проводим диагностику,
             заранее согласуем стоимость и проверяем устройство перед выдачей.
