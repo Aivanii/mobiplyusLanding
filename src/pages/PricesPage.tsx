@@ -3,8 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import { motion } from 'framer-motion'
 import {
-  CalendarDays, CarFront, Check, ChevronDown, ChevronUp, Gamepad2, Headphones, Laptop,
-  LoaderCircle, Monitor, Search, SlidersHorizontal, Smartphone, Tablet, Watch, X,
+  CalendarDays, Check, ChevronDown, ChevronUp, LoaderCircle, Search, SlidersHorizontal, X,
 } from 'lucide-react'
 import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
@@ -17,16 +16,17 @@ const sampleTypes: EquipmentType[] = [
   { id: 1, name: 'Смартфоны' }, { id: 2, name: 'Планшеты' }, { id: 3, name: 'Ноутбуки' }, { id: 4, name: 'Часы' },
 ]
 
-function equipmentIcon(name: string) {
-  const value = name.toLowerCase()
-  if (/планшет|ipad|tablet/.test(value)) return Tablet
-  if (/ноутбук|компьютер|macbook/.test(value)) return Laptop
-  if (/часы|watch/.test(value)) return Watch
-  if (/консол|playstation|xbox/.test(value)) return Gamepad2
-  if (/автомоб|авто|car/.test(value)) return CarFront
-  if (/наушник|гарнитур/.test(value)) return Headphones
-  if (/телевиз|монитор|tv/.test(value)) return Monitor
-  return Smartphone
+function equipmentImage(name: string) {
+  const value = String(name || '').toLowerCase()
+  const base = `${import.meta.env.BASE_URL}device-types/`
+  if (/планшет|ipad|tablet/.test(value)) return `${base}tablet.svg`
+  if (/ноутбук|компьютер|macbook|laptop|пк/.test(value)) return `${base}laptop.svg`
+  if (/часы|watch/.test(value)) return `${base}watch.svg`
+  if (/консол|playstation|xbox|игров/.test(value)) return `${base}console.svg`
+  if (/автомоб|авто|car|машин/.test(value)) return `${base}car.svg`
+  if (/наушник|гарнитур|headphone/.test(value)) return `${base}headphones.svg`
+  if (/телевиз|монитор|tv|диспле|экран/.test(value)) return `${base}display.svg`
+  return `${base}smartphone.svg`
 }
 
 export default function PricesPage() {
@@ -171,7 +171,7 @@ export default function PricesPage() {
   const selectedTypeName = types.find((type) => String(type.id) === selectedType)?.name || ''
   const selectedBrandName = brands.find((brand) => String(brand.id) === selectedBrand)?.name || ''
   const selectedModelName = models.find((model) => String(model.id) === selectedModel)?.name || ''
-  const TypeIcon = equipmentIcon(selectedTypeName)
+  const selectedTypeImage = equipmentImage(selectedTypeName)
 
   const filteredTypes = useMemo(() => {
     const query = typeSearch.trim().toLowerCase()
@@ -246,7 +246,7 @@ export default function PricesPage() {
           <div className={`field custom-device-field ${typePickerOpen ? 'is-open' : ''}`}>
             <span className="field-label">Тип устройства</span>
             <button type="button" className={`custom-picker-trigger ${typePickerOpen ? 'is-open' : ''}`} onClick={() => { setTypePickerOpen((open) => !open); setModelPickerOpen(false) }} disabled={loading.types}>
-              <span className="custom-picker-leading"><TypeIcon size={20} /></span>
+              <span className="custom-picker-leading"><img src={selectedTypeImage} alt="" aria-hidden="true" /></span>
               <span className="custom-picker-value">{selectedTypeName || (loading.types ? 'Загружаем устройства…' : 'Выберите тип устройства')}</span>
               {typePickerOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
             </button>
@@ -258,10 +258,10 @@ export default function PricesPage() {
                 </label>
                 <div className="custom-picker-options">
                   {filteredTypes.map((type) => {
-                    const Icon = equipmentIcon(type.name)
+                    const image = equipmentImage(type.name)
                     return (
                       <button key={type.id} type="button" className={`custom-picker-option ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
-                        <span className="custom-picker-option-icon"><Icon size={18} /></span>
+                        <span className="custom-picker-option-icon"><img src={image} alt="" aria-hidden="true" /></span>
                         <span>{type.name}</span>
                         {String(type.id) === selectedType && <Check size={16} />}
                       </button>
