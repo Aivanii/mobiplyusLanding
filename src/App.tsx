@@ -13,7 +13,6 @@ import BookingPage from './pages/BookingPage'
 import LegalPage from './pages/LegalPage'
 import BranchesPage from './pages/BranchesPage'
 import AnalyticsConsentBanner from './components/AnalyticsConsentBanner'
-import { useLocation } from 'react-router-dom'
 import { trackEvent } from './lib/analytics'
 
 const getSystemTheme = (): Theme => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
