@@ -9,7 +9,7 @@ import { getErrorMessage } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
 import { PERSONAL_DATA_CONSENT_VERSION } from '../lib/legal'
 import { filterPublicFilials, normalizeEquipmentTypes } from '../lib/publicData'
-import { getAnalyticsIdentifiers, trackEvent } from '../lib/analytics'
+import { getAnalyticsIdentifiers } from '../lib/analytics'
 
 type BookingFormState = Omit<BookingPayload, 'filial_id' | 'equipment_type' | 'personal_data_consent' | 'consent_version'> & { filial_id: string; equipment_type: string }
 
