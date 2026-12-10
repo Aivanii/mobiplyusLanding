@@ -2426,3 +2426,65 @@ body { scroll-behavior: smooth; }
     padding: 3px;
   }
 }
+
+
+/* Product characteristics are a compact spec sheet, not a few isolated tiles. */
+.stock-product-modal__specifications h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 13px;
+}
+.stock-product-modal__specifications h3::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.stock-product-modal__spec-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+.stock-product-modal__spec-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(100px, .75fr) minmax(0, 1.25fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.stock-product-modal__spec-row dt {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.stock-product-modal__spec-row dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.stock-product-modal__specifications {
+  padding-top: 2px;
+}
+@media (max-width: 640px) {
+  .stock-product-modal__spec-list {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .stock-product-modal__spec-row {
+    grid-template-columns: minmax(110px, .85fr) minmax(0, 1.15fr);
+    gap: 12px;
+    padding: 12px 0;
+  }
+}
