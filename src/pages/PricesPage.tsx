@@ -284,7 +284,7 @@ export default function PricesPage() {
             <span className="field-label">Бренд</span>
             {loading.brands ? <LoadingLine label="Загружаем бренды" /> : selectedBrand ? (
               <button type="button" className="selected-brand-pill" onClick={clearBrand} aria-label="Убрать выбранный бренд">
-                <BrandMark name={selectedBrandName} large />
+                <BrandMark name={selectedBrandName} large logoUrl={brands.find((brand) => String(brand.id) === selectedBrand)?.logo_url} />
                 <span>{selectedBrandName || 'Выбранный бренд'}</span>
                 <X size={17} />
               </button>
@@ -297,7 +297,7 @@ export default function PricesPage() {
                 <div className="brand-picker">
                   {filteredBrands.map((brand, index) => (
                     <button key={brand.id} type="button" className="brand-choice" onClick={() => chooseBrand(brand)}>
-                      <BrandMark name={brand.name} index={index} />
+                      <BrandMark name={brand.name} index={index} logoUrl={brand.logo_url} />
                       <span>{brand.name}</span>
                     </button>
                   ))}
