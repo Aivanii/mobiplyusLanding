@@ -676,7 +676,7 @@ img { max-width: 100%; }
   .brand-word { font-size: 21px; }
   .header-actions { gap: 7px; }
   .theme-toggle, .mobile-menu-button { width: 40px; height: 40px; }
-  .header-book { width: 42px; height: 40px; padding: 0; }
+  .header-book { width: 50px; min-width: 50px; max-width: 50px; height: 48px; min-height: 48px; padding: 0; }
   .header-book span { display: none; }
   .mobile-menu { left: 16px; right: 16px; }
   .inner-page { padding-top: 32px; padding-bottom: 44px; }
