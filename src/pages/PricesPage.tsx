@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import { motion } from 'framer-motion'
 import {
-  CarFront, Check, ChevronDown, ChevronUp, Gamepad2, Headphones, Laptop,
+  CalendarDays, CarFront, Check, ChevronDown, ChevronUp, Gamepad2, Headphones, Laptop,
   LoaderCircle, Monitor, Search, SlidersHorizontal, Smartphone, Tablet, Watch, X,
 } from 'lucide-react'
 import { api } from '../lib/api'
@@ -11,6 +11,7 @@ import { getErrorMessage, money } from '../lib/utils'
 import BrandMark from '../components/BrandMark'
 import { FormError, LoadingLine, PageIntro } from '../components/SiteShell'
 import { normalizeEquipmentTypes } from '../lib/publicData'
+import { trackEvent } from '../lib/analytics'
 
 const sampleTypes: EquipmentType[] = [
   { id: 1, name: 'Смартфоны' }, { id: 2, name: 'Планшеты' }, { id: 3, name: 'Ноутбуки' }, { id: 4, name: 'Часы' },
@@ -329,7 +330,29 @@ export default function PricesPage() {
             <>
               <div className="price-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Найти услугу в списке" /><SlidersHorizontal size={15} /></div>
               <div className="price-table-wrap" ref={priceTableRef}>
-                {visiblePrices.length ? <div className="price-table">{visiblePrices.map((row, index) => <motion.div key={`${row.key}-${index}`} className="price-row" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3, delay: Math.min(index * .025, .24) }}><div className="price-row-name">{row.service}</div><div className="price-row-cost">{money(row.price)}</div><div className="price-row-check"><Check size={14} /></div></motion.div>)}</div> : <div className="no-prices">Ничего не найдено. Попробуйте изменить запрос.</div>}
+                {visiblePrices.length ? <div className="price-table">{visiblePrices.map((row, index) => {
+                  const bookingParams = new URLSearchParams({
+                    type: selectedType,
+                    brand_id: selectedBrand,
+                    model_id: selectedModel,
+                    model: `${details.brand} ${details.model}`,
+                    fault: row.service,
+                  })
+                  return (
+                    <motion.div key={`${row.key}-${index}`} className="price-row" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3, delay: Math.min(index * .025, .24) }}>
+                      <div className="price-row-name">{row.service}</div>
+                      <div className="price-row-cost">{money(row.price)}</div>
+                      <Link
+                        className="price-row-booking"
+                        to={`/booking?${bookingParams.toString()}`}
+                        onClick={() => trackEvent('click', '/prices', 'price_booking')}
+                        aria-label={`Записаться: ${row.service}, ${details.brand} ${details.model}`}
+                      >
+                        <CalendarDays size={14} /><span>Записаться</span>
+                      </Link>
+                    </motion.div>
+                  )
+                })}</div> : <div className="no-prices">Ничего не найдено. Попробуйте изменить запрос.</div>}
               </div>
             </>
           ) : (
