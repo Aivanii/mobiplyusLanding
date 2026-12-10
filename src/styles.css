@@ -572,12 +572,54 @@ img { max-width: 100%; }
 .footer-contact a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 16px; font-weight: 700; }
 .footer-contact a:hover { color: #d7ceff; text-decoration: underline; }
 .footer-contact span { color: rgba(255,255,255,.72); font-size: 14px; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 54px; padding-right: 8px; }
-.footer-links > div { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 36px; padding-right: 8px; }
+.footer-links > div { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 150px; }
 .footer-label { margin-bottom: 3px; color: rgba(255,255,255,.75); font-size: 15px; font-weight: 700; }
 .footer-links a { color: #fff; font-size: 15px; line-height: 1.4; }
 .footer-links a:hover { color: #d7ceff; text-decoration: underline; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.76); font-size: 14px; }
+.footer-social-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.footer-social-links a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 15px; }
+.footer-social-links a:hover { color: #d7ceff; text-decoration: underline; }
+.footer-settings-button { padding: 0; border: 0; background: transparent; color: rgba(255,255,255,.9); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.footer-settings-button:hover { color: #d7ceff; text-decoration: underline; }
+.analytics-consent { position: fixed; z-index: 10000; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1100px; margin: 0 auto; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgba(20,15,40,.22); }
+.analytics-consent-copy { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.analytics-consent-icon { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 9px; background: var(--violet-soft); color: var(--violet-dark); }
+.analytics-consent-copy h2 { margin: 0 0 5px; font-size: 16px; }
+.analytics-consent-copy p { margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.analytics-consent-copy a { color: var(--violet-dark); font-size: 13px; text-decoration: underline; }
+.analytics-consent-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.analytics-consent-actions button { min-height: 38px; padding: 0 12px; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.analytics-consent-accept { border: 1px solid var(--violet); background: var(--violet); color: #fff; }
+.analytics-consent-decline, .analytics-consent-close { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.analytics-consent-close { display: none; width: 38px; padding: 0 !important; }
+.branches-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; padding: 24px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.branches-intro h2 { margin: 0 0 8px; font-size: 22px; }
+.branches-intro p { max-width: 760px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.branches-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.branch-card { display: flex; flex-direction: column; min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.branch-card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.branch-card-pin { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 9px; background: var(--violet-soft); color: var(--violet-dark); }
+.branch-card-heading h2 { margin: 0 0 3px; font-size: 19px; }
+.branch-card-heading span:not(.branch-card-pin) { color: var(--muted); font-size: 13px; }
+.branch-card-details { display: flex; flex-direction: column; gap: 11px; }
+.branch-card-detail { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.branch-card-detail svg { flex: 0 0 auto; color: var(--violet-dark); }
+.branch-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 18px 0 14px; }
+.branch-card-actions a { display: inline-flex; align-items: center; gap: 6px; color: var(--violet-dark); font-size: 14px; font-weight: 700; }
+.branch-card-book { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: auto; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px; color: var(--violet-dark); font-size: 14px; font-weight: 700; }
+.branch-card-book:hover { border-color: var(--violet); background: var(--violet-soft); text-decoration: none; }
+@media (max-width: 760px) {
+  .analytics-consent { left: 12px; right: 12px; bottom: 12px; flex-direction: column; align-items: stretch; gap: 12px; padding: 15px; }
+  .analytics-consent-actions { flex-wrap: wrap; }
+  .analytics-consent-actions button { flex: 1 1 auto; }
+  .analytics-consent-close { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 38px !important; }
+  .branches-grid { grid-template-columns: 1fr; }
+  .branches-intro { align-items: stretch; flex-direction: column; padding: 18px; }
+  .branches-intro .button { width: 100%; }
+}
+
 
 /* Убираем декоративные подписи из старой темы */
 .eyebrow, .hero-index, .hero-footnote, .rail-caption, .page-intro__aside,
@@ -664,6 +706,7 @@ img { max-width: 100%; }
   .site-footer { margin-bottom: 16px; padding: 23px 18px; }
   .footer-top { flex-direction: column; gap: 24px; }
   .footer-links { gap: 25px; padding-right: 0; }
+  .footer-social-links { min-width: 100% !important; }
   .footer-links > div { min-width: min(100%, 180px); }
   .footer-bottom { font-size: 14px; }
 }
