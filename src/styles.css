@@ -1816,10 +1816,10 @@ body { scroll-behavior: smooth; }
 .price-page .custom-picker-search,
 .price-page .brand-picker-search {
   position: relative;
-  width: 100%;
+  width: calc(100% - 6px);
   min-width: 0;
   min-height: 48px;
-  margin: 3px 3px 12px;
+  margin: 3px auto 12px;
   padding: 0 14px;
   box-sizing: border-box;
   border-radius: 13px;
