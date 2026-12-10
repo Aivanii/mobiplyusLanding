@@ -2570,7 +2570,7 @@ body { scroll-behavior: smooth; }
   transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .22s ease;
 }
 .stock-photo-stage img.is-loaded {
-  animation: stock-photo-image-enter .3s cubic-bezier(.2,.8,.2,1) both;
+  animation: stock-photo-image-enter .3s cubic-bezier(.2,.8,.2,1);
 }
 @keyframes stock-photo-image-enter {
   from { opacity: 0; transform: translateX(9px) scale(.985); }
@@ -2592,7 +2592,7 @@ body { scroll-behavior: smooth; }
   to { opacity: 1; transform: scale(1); }
 }
 .stock-product-modal__thumbnails button.is-active {
-  animation: stock-thumbnail-select .22s ease-out both;
+  animation: stock-thumbnail-select .22s ease-out;
 }
 @keyframes stock-thumbnail-select {
   0% { transform: scale(.96); }
@@ -2602,7 +2602,6 @@ body { scroll-behavior: smooth; }
 .stock-product-modal__close:active {
   transform: rotate(0) scale(.92);
 }
-.stock-product-modal__is-closing { pointer-events: none; }
 .stock-product-modal.is-closing {
   pointer-events: none;
   animation: stock-modal-backdrop-out .19s ease-in both;
