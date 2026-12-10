@@ -19,7 +19,7 @@ interface StockCardProps { item: AccessoryItem; index: number }
 
 function StockCard({ item, index }: StockCardProps) {
   const Icon = icons[getAccessoryCategory(item)] || ShoppingBag
-  const priceDigits = String(Math.trunc(Math.abs(Number(item.price) || 0))).length
+  const priceDigits = String(Math.round(Math.abs(Number(item.price) || 0))).length
   const priceRowClass = priceDigits > 3 ? 'stock-card-price-row stock-card-price-row--long' : 'stock-card-price-row'
   const [detailsOpen, setDetailsOpen] = useState(false)
   const openDetails = () => setDetailsOpen(true)
