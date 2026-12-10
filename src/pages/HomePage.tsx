@@ -81,7 +81,7 @@ export default function HomePage() {
     return () => { alive = false }
   }, [])
 
-  const logoByBrand = useMemo(() => new Map(brandLogos.map((brand) => [brand.name.toLowerCase(), brand.logo_url])), [brandLogos])
+  const logoByBrand = useMemo(() => brandLogos, [brandLogos])
 
   return (
     <>
@@ -162,7 +162,7 @@ export default function HomePage() {
                     onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
                     onError={(event) => event.currentTarget.classList.add('is-loaded')}
                   />
-                  <span className="home-popular-brand"><BrandMark name={item.brand} logoUrl={logoByBrand.get(item.brand.toLowerCase())} />{item.brand}</span>
+                  <span className="home-popular-brand"><BrandMark name={item.brand} logoUrl={logoByBrand.find((brand) => item.brand.toLowerCase().includes(brand.name.toLowerCase()) || brand.name.toLowerCase().includes(item.brand.toLowerCase()))?.logo_url} />{item.brand}</span>
                 </span>
                 <span className="home-popular-copy">
                   <strong>{item.brand === 'Samsung' ? 'Galaxy ' + item.model : item.brand === 'Apple' ? item.model : item.brand + ' ' + item.model}</strong>
