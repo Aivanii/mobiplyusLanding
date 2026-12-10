@@ -76,6 +76,9 @@ export interface PartItem extends CatalogNomenclature {
   stock: number
   filial_id: number
   filial: string
+  branch?: string
+  branch_id?: number
   address?: string
+  filial_address?: string
   images?: string[]
 }
