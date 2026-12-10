@@ -46,7 +46,6 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
     ['Размер', sizeValue],
     ['Мощность', item.power_watts ? item.power_watts + ' Вт' : ''],
     ['Артикул', cleanValue(item.sku)],
-    ['Штрихкод', cleanValue(item.barcode)],
     ['Совместимость', compatible],
   ]
   const details = detailRows.filter((entry): entry is [string, string] => Boolean(entry[1]))
@@ -185,20 +184,20 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
           {(details.length > 0 || customAttributes.length > 0) && (
             <section className="stock-product-modal__specifications">
               <h3>Характеристики номенклатуры</h3>
-              <div className="stock-product-modal__spec-grid">
+              <dl className="stock-product-modal__spec-list">
                 {details.map(([label, value]) => (
-                  <div className="stock-product-modal__spec" key={label}>
-                    <span>{label}</span>
-                    <strong>{value}</strong>
+                  <div className="stock-product-modal__spec-row" key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
                   </div>
                 ))}
                 {customAttributes.map((attribute, index) => (
-                  <div className="stock-product-modal__spec" key={attribute.name + index}>
-                    <span>{attribute.name}</span>
-                    <strong>{attribute.value}</strong>
+                  <div className="stock-product-modal__spec-row" key={attribute.name + index}>
+                    <dt>{attribute.name}</dt>
+                    <dd>{attribute.value}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </section>
           )}
 
