@@ -2727,3 +2727,153 @@ body,
     white-space: normal;
   }
 }
+
+
+/* Price page mobile layout: selected device fields and service rows stay within the viewport. */
+.price-page,
+.price-page .price-explorer,
+.price-page .explorer-sidebar,
+.price-page .price-results {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.price-page .price-explorer {
+  width: 100%;
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+}
+.price-page .explorer-sidebar,
+.price-page .price-results,
+.price-page .explorer-sidebar .field,
+.price-page .custom-device-field,
+.price-page .custom-picker-trigger,
+.price-page .selected-brand-pill,
+.price-page .brand-picker-search,
+.price-page .brand-picker,
+.price-page .custom-picker-panel,
+.price-page .custom-picker-options,
+.price-page .price-search,
+.price-page .price-table-wrap,
+.price-page .price-table,
+.price-page .price-row {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.price-page .selected-brand-pill {
+  width: 100%;
+}
+.price-page .selected-brand-pill > span:nth-child(2) {
+  min-width: 0;
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.price-page .price-row {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  gap: 8px;
+}
+.price-page .price-row-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.price-page .price-row-cost {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(13px, 3.8vw, 16px);
+}
+@media (max-width: 900px) {
+  .price-page .price-explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .price-page .explorer-sidebar,
+  .price-page .price-results {
+    width: 100%;
+    border-radius: 0;
+  }
+  .price-page .explorer-sidebar {
+    border-radius: 22px 22px 0 0;
+  }
+  .price-page .price-results {
+    border-radius: 0 0 22px 22px;
+  }
+}
+@media (max-width: 600px) {
+  .price-page {
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+    min-width: 0;
+  }
+  .price-page .price-explorer {
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .price-page .explorer-sidebar,
+  .price-page .price-results {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 15px;
+  }
+  .price-page .explorer-sidebar > *,
+  .price-page .price-results > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .price-page .brand-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .price-page .brand-choice {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 7px;
+    gap: 7px;
+  }
+  .price-page .brand-choice > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .price-page .selected-brand-pill {
+    gap: 9px;
+    padding-inline: 9px;
+  }
+  .price-page .price-search,
+  .price-page .price-table-wrap,
+  .price-page .price-table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .price-page .price-table-wrap {
+    overflow-x: hidden;
+  }
+  .price-page .price-row {
+    grid-template-columns: minmax(0, 1fr) auto 16px;
+    gap: 6px;
+    padding-inline: 2px;
+  }
+  .price-page .price-row-name {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .price-page .price-row-cost {
+    font-size: 13px;
+  }
+  .price-page .price-row-check {
+    justify-content: flex-end;
+  }
+  .price-page .results-top h3 {
+    overflow-wrap: anywhere;
+    font-size: 21px;
+  }
+}
