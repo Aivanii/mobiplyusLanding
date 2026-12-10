@@ -36,7 +36,7 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
     cleanValue(item.compatible_model),
   ].filter(Boolean).join(' · ')
   const sizeValue = cleanValue(item.size_label || (typeof item.size === 'string' ? item.size : item.size ? String(item.size) : ''))
-  const details: Array<[string, string]> = [
+  const detailRows: Array<[string, string]> = [
     ['Раздел', cleanValue(item.category)],
     ['Тип', cleanValue(item.accessory_type)],
     ['Бренд', cleanValue(item.brand)],
@@ -48,7 +48,8 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
     ['Артикул', cleanValue(item.sku)],
     ['Штрихкод', cleanValue(item.barcode)],
     ['Совместимость', compatible],
-  ].filter((entry) => Boolean(entry[1]))
+  ]
+  const details = detailRows.filter((entry): entry is [string, string] => Boolean(entry[1]))
   const customAttributes = item.custom_attributes || []
 
   useEffect(() => {
