@@ -8,8 +8,64 @@ import { getErrorMessage, money } from '../lib/utils'
 import { filterPublicFilials } from '../lib/publicData'
 import { FormError, PageIntro } from '../components/SiteShell'
 import StockPhotoGallery from '../components/StockPhotoGallery'
+import StockProductModal from '../components/StockProductModal'
 
 const PAGE_SIZE = 24
+
+
+interface PartCardProps { item: PartItem; index: number }
+
+function PartCard({ item, index }: PartCardProps) {
+  const [detailsOpen, setDetailsOpen] = useState(false)
+  const openDetails = () => setDetailsOpen(true)
+
+  return (
+    <>
+      <motion.article
+        className="stock-card stock-card--interactive"
+        key={String(item.filial_id) + ':' + String(item.id)}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -3 }}
+        whileTap={{ scale: .995 }}
+        transition={{ duration: .28, delay: Math.min(index * .025, .2) }}
+        role="group"
+        tabIndex={0}
+        aria-label={'Открыть карточку запчасти: ' + item.name}
+        onClick={openDetails}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            openDetails()
+          }
+        }}
+      >
+        <StockPhotoGallery
+          className={'stock-product-art stock-product-art--' + (index % 4)}
+          images={item.images}
+          name={item.name}
+          fallback={<div className="stock-product-icon"><Wrench size={34} strokeWidth={1.35} /></div>}
+        />
+        <div className="stock-card-body">
+          <div className="stock-card-brand"><span>Запчасть</span></div>
+          <h3>{item.name}</h3>
+          <div className="stock-card-price-row">
+            <b>{money(item.price)}</b>
+            <span className="stock-available"><i />В наличии: {item.stock}</span>
+          </div>
+          <div className="stock-card-branch">
+            <MapPin size={16} />
+            <span>
+              <b>{item.filial || 'Филиал не указан'}</b>
+              <small>{item.address || 'Уточняйте адрес у сотрудников'}</small>
+            </span>
+          </div>
+        </div>
+      </motion.article>
+      {detailsOpen && <StockProductModal item={item} onClose={() => setDetailsOpen(false)} />}
+    </>
+  )
+}
 
 export default function PartsPage() {
   const [branches, setBranches] = useState<Filial[]>([])
@@ -153,37 +209,8 @@ export default function PartsPage() {
           <>
             <div className="stock-grid">
               {items.map((item, index) => (
-                <motion.article
-                  className="stock-card"
-                  key={String(item.filial_id) + ':' + String(item.id)}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: .3, delay: Math.min(index * .025, .2) }}
-                >
-                  <StockPhotoGallery
-                    className={'stock-product-art stock-product-art--' + (index % 4)}
-                    images={item.images}
-                    name={item.name}
-                    fallback={<div className="stock-product-icon"><Wrench size={34} strokeWidth={1.35} /></div>}
-                  />
-                  <div className="stock-card-body">
-                    <div className="stock-card-brand"><span>Запчасть</span></div>
-                    <h3>{item.name}</h3>
-                    <div className="stock-card-price-row">
-                      <b>{money(item.price)}</b>
-                      <span className="stock-available"><i />В наличии: {item.stock}</span>
-                    </div>
-                    <div className="stock-card-branch">
-                      <MapPin size={16} />
-                      <span>
-                        <b>{item.filial || 'Филиал не указан'}</b>
-                        <small>{item.address || 'Уточняйте адрес у сотрудников'}</small>
-                      </span>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
+                <PartCard key={String(item.filial_id) + ':' + String(item.id)} item={item} index={index} />
+              ))}            </div>
             {hasMore && <div ref={loadMoreTrigger} className="catalog-scroll-trigger" aria-live="polite">{loadingMore && <span>Загружаем ещё запчасти…</span>}</div>}
           </>
         ) : (
