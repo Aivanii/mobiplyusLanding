@@ -210,7 +210,8 @@ export default function PartsPage() {
             <div className="stock-grid">
               {items.map((item, index) => (
                 <PartCard key={String(item.filial_id) + ':' + String(item.id)} item={item} index={index} />
-              ))}            </div>
+              ))}
+            </div>
             {hasMore && <div ref={loadMoreTrigger} className="catalog-scroll-trigger" aria-live="polite">{loadingMore && <span>Загружаем ещё запчасти…</span>}</div>}
           </>
         ) : (
