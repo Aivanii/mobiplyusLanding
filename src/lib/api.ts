@@ -1,4 +1,4 @@
-import type { AccessoryItem, BookingPayload, BookingResult, CatalogPage, EquipmentType, Filial, OrderStatus, PartItem, PriceBrand, PriceDetails, PriceModel } from './types'
+import type { AccessoryItem, BookingPayload, BookingResult, CatalogPage, EquipmentType, Filial, OrderStatus, PartItem, PopularModel, PriceBrand, PriceDetails, PriceModel } from './types'
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'https://service.mobiplyus.ru/publicApi').replace(/\/$/, '')
 const ACCESSORIES_PATH = import.meta.env.VITE_ACCESSORIES_API_PATH || '/accessories'
@@ -67,6 +67,7 @@ export const api = {
   ping: () => request<{ success: boolean; service?: string; version?: string }>('/ping'),
   getEquipmentTypes: () => request<{ success: boolean; items: EquipmentType[] }>('/equipmentTypes'),
   getFilials: () => request<{ success: boolean; items: Filial[] }>('/filials'),
+  getPopularModels: () => request<{ success: boolean; items: PopularModel[] }>('/popularModels'),
   getPriceBrands: (equipmentType: string | number) => request<{ success: boolean; items: PriceBrand[] }>('/priceBrands', { params: { equipment_type: equipmentType } }),
   getPriceModels: (equipmentType: string | number, brandId: string | number, params: { q?: string; limit?: number; offset?: number } = {}) => request<CatalogPage<PriceModel>>('/priceModels', { params: { equipment_type: equipmentType, brand_id: brandId, ...params } }),
   getPriceDetails: (modelId: string | number) => request<{ success: boolean; item: PriceDetails }>('/priceDetails', { params: { model_id: modelId } }),
