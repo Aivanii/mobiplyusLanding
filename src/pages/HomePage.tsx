@@ -44,14 +44,14 @@ const fallbackPopularModels: PopularModel[] = [
     brand: 'Xiaomi',
     model: '17 Ultra',
     description: 'Оптика Leica · флагманская серия',
-    image_url: 'https://cdn5.elipso.hr/elipsowebmedia/images/full/A_169060.jpg',
+    image_url: 'https://www.proshop.dk/Images/915x900/3446346_0a5d6d3e-0b57-4f75-b9d5-1c8b913e4ca3.png',
   },
   {
     id: 'google-pixel-11-pro',
     brand: 'Google Pixel',
     model: '11 Pro',
     description: 'Камера и Google Gemini',
-    image_url: 'https://www.videotron.com/sites/default/files/styles/cropped_small/public/image/google-pixel-11-pro-obsidian-front-and-back.png?itok=EGhv6fmc',
+    image_url: 'https://www.powerplanetonline.com/cdnassets/products/108501/google-pixel-11-pro-fog-principal_l.webp',
   },
 ]
 
