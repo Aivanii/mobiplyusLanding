@@ -24,7 +24,8 @@ function OperatorDetails() {
     { label: 'Дата регистрации', value: LEGAL_OPERATOR.registrationDate },
     { label: 'Уставный капитал', value: LEGAL_OPERATOR.authorizedCapital },
     ...(LEGAL_OPERATOR.email ? [{ label: 'Электронная почта', value: LEGAL_OPERATOR.email }] : []),
-    ...(LEGAL_OPERATOR.phone ? [{ label: 'Телефон', value: LEGAL_OPERATOR.phone }] : []),
+    ...(LEGAL_OPERATOR.phone ? [{ label: 'Телефон компании', value: LEGAL_OPERATOR.phone }] : []),
+    ...(LEGAL_OPERATOR.phoneHours ? [{ label: 'Часы работы телефона', value: LEGAL_OPERATOR.phoneHours }] : []),
   ]
 
   return (
