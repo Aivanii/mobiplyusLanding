@@ -11,7 +11,6 @@ import AccessoriesPage from './pages/AccessoriesPage'
 import PartsPage from './pages/PartsPage'
 import BookingPage from './pages/BookingPage'
 import LegalPage from './pages/LegalPage'
-import BranchesPage from './pages/BranchesPage'
 import AnalyticsConsentBanner from './components/AnalyticsConsentBanner'
 import { trackEvent } from './lib/analytics'
 
@@ -88,7 +87,6 @@ export default function App() {
           <Route path="/accessories" element={<AccessoriesPage />} />
           <Route path="/parts" element={<PartsPage />} />
           <Route path="/booking" element={<BookingPage />} />
-          <Route path="/branches" element={<BranchesPage />} />
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/consent" element={<LegalPage kind="consent" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />
