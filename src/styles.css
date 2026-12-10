@@ -2488,3 +2488,54 @@ body { scroll-behavior: smooth; }
     padding: 12px 0;
   }
 }
+
+
+/* Responsive catalogue density: phones 2, tablets 4, desktop 5–6 products per row. */
+@media (max-width: 767px) {
+  .stock-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stock-card-body {
+    padding: 12px;
+  }
+  .stock-card-body h3 {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .stock-card-price-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stock-card-branch {
+    gap: 7px;
+  }
+  .stock-card-branch small {
+    font-size: 10px;
+  }
+  .stock-product-art.stock-photo-gallery,
+  .stock-product-art.stock-photo-gallery--empty {
+    aspect-ratio: 1 / 1;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .stock-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .stock-card-body {
+    padding: 13px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .stock-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (min-width: 1600px) {
+  .stock-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
