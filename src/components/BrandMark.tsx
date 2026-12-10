@@ -24,15 +24,15 @@ const assets = [
   { key: 'sharp', file: 'sharp.svg' },
 ]
 
-interface BrandMarkProps { name: string; index?: number; large?: boolean }
+interface BrandMarkProps { name: string; index?: number; large?: boolean; logoUrl?: string | null }
 
-export default function BrandMark({ name, index = 0, large = false }: BrandMarkProps) {
+export default function BrandMark({ name, index = 0, large = false, logoUrl }: BrandMarkProps) {
   const tone = tones[index % tones.length]
   const normalized = String(name || '').toLowerCase().trim()
   const asset = assets.find(({ key }) => normalized.includes(key))
   return (
     <div className={`brand-mark brand-mark--${tone} ${large ? 'brand-mark--large' : ''}`} aria-label={name}>
-      {asset ? <img src={`/brands/${asset.file}`} alt={`${name} logo`} /> : <span>{getBrandInitial(name)}</span>}
+      {logoUrl ? <img src={logoUrl} alt={`${name} logo`} loading="lazy" decoding="async" /> : asset ? <img src={`/brands/${asset.file}`} alt={`${name} logo`} /> : <span>{getBrandInitial(name)}</span>}
     </div>
   )
 }
