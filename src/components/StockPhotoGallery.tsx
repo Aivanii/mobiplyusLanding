@@ -48,13 +48,13 @@ export default function StockPhotoGallery({ images, name, fallback, className }:
   return (
     <div className={className + ' stock-photo-gallery'} aria-label={'Фотографии товара: ' + name}>
       <div className="stock-photo-stage">
-        {!activeFailed ? (
+        {activeUrl && !activeFailed ? (
           <>
             <img
               key={activeUrl}
               src={activeUrl}
               alt={name}
-              loading="eager"
+              loading="lazy"
               decoding="async"
               className={activeLoaded ? 'is-loaded' : 'is-loading'}
               onLoad={() => setLoadedUrl(activeUrl)}
@@ -69,12 +69,12 @@ export default function StockPhotoGallery({ images, name, fallback, className }:
               </div>
             )}
           </>
-        ) : (
+        ) : activeFailed ? (
           <div className="stock-photo-unavailable">
             <ImageOff size={28} />
             <span>Фото недоступно</span>
           </div>
-        )}
+        ) : fallback}
       </div>
 
       {validImages.length > 1 && (
