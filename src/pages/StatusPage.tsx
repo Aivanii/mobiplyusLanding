@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
+import { trackEvent } from '../lib/analytics'
 
 export default function StatusPage() {
   const [orderNumber, setOrderNumber] = useState('')
@@ -20,10 +21,13 @@ export default function StatusPage() {
     setError('')
     setOrder(null)
     setLoading(true)
+    trackEvent('status_lookup', '/status')
     try {
       const result = await api.checkOrderStatus(orderNumber, phone)
       setOrder(result.order)
+      trackEvent('status_lookup_success', '/status')
     } catch (requestError) {
+      trackEvent('status_lookup_failed', '/status')
       setError(getErrorMessage(requestError, 'Не удалось найти заказ. Проверьте данные и попробуйте ещё раз.'))
     } finally {
       setLoading(false)
