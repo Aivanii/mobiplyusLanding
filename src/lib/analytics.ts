@@ -2,6 +2,8 @@ const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'https://service.mobiplyu
 const CONSENT_KEY = 'mobiplus-analytics-consent'
 const VISITOR_KEY = 'mobiplus-analytics-visitor'
 const SESSION_KEY = 'mobiplus-analytics-session'
+const SESSION_ACTIVITY_KEY = 'mobiplus-analytics-session-activity'
+const SESSION_TIMEOUT_MS = 30 * 60 * 1000
 
 type AnalyticsEvent = 'page_view' | 'click' | 'status_lookup' | 'status_lookup_success' | 'status_lookup_failed' | 'booking_success'
 
@@ -64,7 +66,11 @@ export function getAnalyticsConsentChoice(): 'accepted' | 'declined' | null {
 }
 
 export function setAnalyticsConsent(choice: 'accepted' | 'declined'): void {
-  storage()?.setItem(CONSENT_KEY, choice)
+  try {
+    storage()?.setItem(CONSENT_KEY, choice)
+  } catch {
+    // Statistics remain disabled when browser storage is unavailable.
+  }
 }
 
 export function getAnalyticsIdentifiers(): AnalyticsIds {
@@ -76,7 +82,20 @@ export function getAnalyticsIdentifiers(): AnalyticsIds {
     sessionStore = null
   }
   const visitorId = getStoredId(VISITOR_KEY, storage())
-  const sessionId = getStoredId(SESSION_KEY, sessionStore)
+  let sessionId = ''
+  if (sessionStore) {
+    try {
+      const lastActivity = Number(sessionStore.getItem(SESSION_ACTIVITY_KEY) || 0)
+      const now = Date.now()
+      if (now - lastActivity > SESSION_TIMEOUT_MS) {
+        sessionStore.removeItem(SESSION_KEY)
+      }
+      sessionId = getStoredId(SESSION_KEY, sessionStore)
+      sessionStore.setItem(SESSION_ACTIVITY_KEY, String(now))
+    } catch {
+      sessionId = ''
+    }
+  }
   return visitorId && sessionId
     ? { analytics_visitor_id: visitorId, analytics_session_id: sessionId }
     : {}
