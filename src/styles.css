@@ -506,8 +506,8 @@ img { max-width: 100%; }
 .price-row { min-height: 54px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--line); }
 .price-row-name { min-width: 0; font-size: 15px; line-height: 1.4; }
 .price-row-cost { font-size: 16px; font-weight: 700; white-space: nowrap; }
-.price-row-booking { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--violet-dark); font-size: 13px; font-weight: 700; white-space: nowrap; transition: background .18s ease, border-color .18s ease; }
-.price-row-booking:hover { border-color: var(--violet); background: var(--violet-soft); text-decoration: none; }
+.price-row-booking { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; color: var(--violet-dark); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .18s ease, border-color .18s ease; }
+.price-row-booking > svg { width: 18px; height: 18px; flex: 0 0 auto; }\n.price-row-booking:hover { border-color: var(--violet); background: var(--violet-soft); text-decoration: none; }
 @media (max-width: 560px) {
   .price-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
   .price-row-booking { grid-column: 1 / -1; width: 100%; }
