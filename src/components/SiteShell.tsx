@@ -90,12 +90,12 @@ export function Footer() {
         <div className="footer-links">
           <div>
             <span className="footer-label">Сервис</span>
-            <Link to="/booking">Запись на ремонт</Link>
-            <Link to="/status">Статус заказа</Link>
-            <Link to="/prices">Цены</Link>
-            <Link to="/accessories">Аксессуары</Link>
-            <Link to="/parts">Запчасти</Link>
-            <Link to="/branches">Филиалы</Link>
+            <Link to="/booking" onClick={() => trackEvent('click', window.location.pathname, 'booking')}>Запись на ремонт</Link>
+            <Link to="/status" onClick={() => trackEvent('click', window.location.pathname, 'status')}>Статус заказа</Link>
+            <Link to="/prices" onClick={() => trackEvent('click', window.location.pathname, 'prices')}>Цены</Link>
+            <Link to="/accessories" onClick={() => trackEvent('click', window.location.pathname, 'accessories')}>Аксессуары</Link>
+            <Link to="/parts" onClick={() => trackEvent('click', window.location.pathname, 'parts')}>Запчасти</Link>
+            <Link to="/branches" onClick={() => trackEvent('click', window.location.pathname, 'branches')}>Филиалы</Link>
           </div>
           <div className="footer-legal">
             <span className="footer-label">Документы</span>
@@ -114,7 +114,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} mobi+</span>
+        <span>© {new Date().getFullYear()} Моби+</span>
         <span>{LEGAL_OPERATOR.shortName} · ИНН {LEGAL_OPERATOR.inn}</span>
       </div>
     </footer>
