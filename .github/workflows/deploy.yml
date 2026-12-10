@@ -34,6 +34,29 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Create static entry points for app routes
+        run: |
+          for route in prices status accessories parts booking privacy consent terms; do
+            mkdir -p "dist/$route"
+            cat > "dist/$route/index.html" <<EOF
+          <!doctype html>
+          <html lang="ru">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>mobi+</title>
+            <script>
+              (function () {
+                var base = '/mobiplyusLanding/';
+                window.location.replace(base + '#/' + '$route' + window.location.search + window.location.hash);
+              })();
+            </script>
+          </head>
+          <body></body>
+          </html>
+          EOF
+          done
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
