@@ -104,6 +104,75 @@ img { max-width: 100%; }
 .brand-word { font-size: 23px; line-height: 1; font-weight: 750; letter-spacing: -.7px; }
 .brand-word > span { color: var(--violet); }
 .brand-word sup { display: none; }
+.liquid-nav {
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.liquid-nav > .nav-link,
+.liquid-nav > .mobile-nav-link {
+  position: relative;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.liquid-nav.is-dragging > .nav-link,
+.liquid-nav.is-dragging > .mobile-nav-link {
+  background: transparent !important;
+  color: var(--violet-dark);
+}
+:root.dark .liquid-nav.is-dragging > .nav-link,
+:root.dark .liquid-nav.is-dragging > .mobile-nav-link {
+  color: #fff;
+}
+.liquid-nav-bubble {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 999px;
+  opacity: 0;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.84), rgba(255,255,255,.36) 54%, rgba(232,222,255,.44));
+  box-shadow:
+    0 9px 24px rgba(62,45,95,.14),
+    0 2px 6px rgba(62,45,95,.08),
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(118,85,199,.08);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+  transition:
+    transform .17s cubic-bezier(.2,.8,.2,1),
+    width .17s cubic-bezier(.2,.8,.2,1),
+    height .17s cubic-bezier(.2,.8,.2,1),
+    opacity .12s ease;
+  will-change: transform, width, height;
+}
+.liquid-nav-bubble::before {
+  content: "";
+  position: absolute;
+  inset: 1px 9px auto;
+  height: 45%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.74), rgba(255,255,255,0));
+  filter: blur(3px);
+}
+.liquid-nav-bubble.is-visible { opacity: 1; }
+:root.dark .liquid-nav-bubble {
+  border-color: rgba(224,211,255,.36);
+  background: linear-gradient(145deg, rgba(169,145,220,.34), rgba(108,83,159,.22) 58%, rgba(76,60,112,.3));
+  box-shadow:
+    0 10px 24px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 -1px 0 rgba(205,187,255,.1);
+}
+:root.dark .liquid-nav-bubble::before {
+  background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0));
+}
 .desktop-nav {
   min-width: 0;
   display: flex;
