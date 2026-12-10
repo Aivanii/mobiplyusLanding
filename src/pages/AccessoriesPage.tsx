@@ -8,6 +8,7 @@ import { api, demoAccessories } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
 import StockPhotoGallery from '../components/StockPhotoGallery'
+import StockProductModal from '../components/StockProductModal'
 import { filterPublicFilials, getAccessoryCategory, isHiddenPublicFilial } from '../lib/publicData'
 
 const PAGE_SIZE = 24
@@ -18,8 +19,28 @@ interface StockCardProps { item: AccessoryItem; index: number }
 
 function StockCard({ item, index }: StockCardProps) {
   const Icon = icons[getAccessoryCategory(item)] || ShoppingBag
+  const [detailsOpen, setDetailsOpen] = useState(false)
+  const openDetails = () => setDetailsOpen(true)
   return (
-    <motion.article className="stock-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35, delay: Math.min(index * .025, .2) }}>
+    <>
+    <motion.article
+      className="stock-card stock-card--interactive"
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: .995 }}
+      transition={{ duration: .28, delay: Math.min(index * .025, .2) }}
+      role="group"
+      tabIndex={0}
+      aria-label={'Открыть карточку товара: ' + item.name}
+      onClick={openDetails}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          openDetails()
+        }
+      }}
+    >
       <StockPhotoGallery
         className={'stock-product-art stock-product-art--' + (index % 4)}
         images={item.images}
@@ -39,6 +60,8 @@ function StockCard({ item, index }: StockCardProps) {
         </div>
       </div>
     </motion.article>
+    {detailsOpen && <StockProductModal item={item} onClose={() => setDetailsOpen(false)} />}
+    </>
   )
 }
 
