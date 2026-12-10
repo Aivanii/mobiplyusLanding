@@ -87,9 +87,17 @@ export function trackEvent(event: AnalyticsEvent, pagePath: string, target?: str
   const ids = getAnalyticsIdentifiers()
   if (!ids.analytics_visitor_id || !ids.analytics_session_id) return
 
+  const hashRoute = window.location.hash.startsWith('#/')
+    ? window.location.hash.slice(1).split('?')[0]
+    : ''
+  const rawPage = pagePath.split('?')[0]
+  const currentPage = hashRoute || rawPage
+  const allowedPages = ['/', '/prices', '/booking', '/status', '/accessories', '/parts', '/branches', '/privacy', '/consent', '/terms']
+  const normalizedPage = allowedPages.includes(currentPage) ? currentPage : '/'
+
   const payload = {
     event,
-    page: pagePath.split('?')[0].slice(0, 120),
+    page: normalizedPage.slice(0, 120),
     target: target || '',
     visitor_id: ids.analytics_visitor_id,
     session_id: ids.analytics_session_id,
