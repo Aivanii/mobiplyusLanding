@@ -44,7 +44,7 @@ const fallbackPopularModels: PopularModel[] = [
     brand: 'Xiaomi',
     model: '17 Ultra',
     description: 'Оптика Leica · флагманская серия',
-    image_url: 'https://www.proshop.dk/Images/915x900/3446346_0a5d6d3e-0b57-4f75-b9d5-1c8b913e4ca3.png',
+    image_url: 'https://www.proshop.dk/Images/915x900/3446346_0a0dfa48ebc3.png',
   },
   {
     id: 'google-pixel-11-pro',
