@@ -7,6 +7,7 @@ import { CalendarDays, Menu, MessageCircle, MessagesSquare, Moon, Phone, Send, S
 import { LEGAL_OPERATOR } from '../lib/legal'
 import { trackEvent } from '../lib/analytics'
 import { openAnalyticsSettings } from './AnalyticsConsentBanner'
+import { BRAND_LOGO_URL } from '../lib/branding'
 
 const links = [
   { to: '/', label: 'Главная' },
@@ -28,7 +29,7 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
     <header className="site-header">
       <div className="header-inner">
         <Link to="/" className="brand-lockup" onClick={closeMenu} aria-label="Моби+ — главная">
-          <span className="brand-symbol"><span /><span /></span>
+          <span className="brand-symbol"><img className="brand-logo-image" src={BRAND_LOGO_URL} alt="Логотип Моби+" /></span>
           <span className="brand-word">Моби<span>+</span></span>
         </Link>
 
@@ -78,7 +79,7 @@ export function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <Link to="/" className="brand-lockup brand-lockup--footer">
-            <span className="brand-symbol"><span /><span /></span>
+            <span className="brand-symbol"><img className="brand-logo-image" src={BRAND_LOGO_URL} alt="Логотип Моби+" /></span>
             <span className="brand-word">Моби<span>+</span></span>
           </Link>
           <p className="footer-note">Ремонтируем технику и помогаем<br />ей снова работать каждый день.</p>
