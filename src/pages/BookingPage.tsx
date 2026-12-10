@@ -3,12 +3,13 @@ import type { ChangeEvent, FormEvent } from 'react'
 import type { BookingPayload, BookingResult, EquipmentType, Filial } from '../lib/types'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, ChevronDown, MapPin, Phone, Smartphone, UserRound, Wrench } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { getErrorMessage } from '../lib/utils'
 import { FormError, PageIntro } from '../components/SiteShell'
 import { PERSONAL_DATA_CONSENT_VERSION } from '../lib/legal'
 import { filterPublicFilials, normalizeEquipmentTypes } from '../lib/publicData'
+import { getAnalyticsIdentifiers, trackEvent } from '../lib/analytics'
 
 type BookingFormState = Omit<BookingPayload, 'filial_id' | 'equipment_type' | 'personal_data_consent' | 'consent_version'> & { filial_id: string; equipment_type: string }
 
@@ -23,6 +24,14 @@ const toNovosibirskInput = (date: Date): string => {
 }
 
 export default function BookingPage() {
+  const [searchParams] = useSearchParams()
+  const requestedType = searchParams.get('type') || ''
+  const requestedBrandId = searchParams.get('brand_id') || ''
+  const requestedModelId = searchParams.get('model_id') || ''
+  const requestedModel = searchParams.get('model') || ''
+  const requestedFault = searchParams.get('fault') || ''
+  const [priceBrandId, setPriceBrandId] = useState(requestedBrandId)
+  const [priceModelId, setPriceModelId] = useState(requestedModelId)
   const [form, setForm] = useState<BookingFormState>(initialForm)
   const [filials, setFilials] = useState<Filial[]>([])
   const [types, setTypes] = useState<EquipmentType[]>([])
@@ -43,14 +52,31 @@ export default function BookingPage() {
       setForm((current) => ({
         ...current,
         filial_id: String(visibleFilials[0]?.id || ''),
-        equipment_type: String(visibleTypes[0]?.id || ''),
+        equipment_type: visibleTypes.some((item) => String(item.id) === requestedType)
+          ? requestedType
+          : String(visibleTypes[0]?.id || ''),
+        device_model: requestedModel,
+        fault: requestedFault,
       }))
     }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить филиалы и типы устройств.'))).finally(() => alive && setLoadingData(false))
     return () => { alive = false }
-  }, [])
+  }, [requestedType, requestedModel, requestedFault])
 
   const minDate = useMemo(() => toNovosibirskInput(new Date(Date.now() + 60 * 60 * 1000)), [])
-  const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((current) => ({ ...current, [key]: event.target.value }))
+  const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const value = event.target.value
+    if (key === 'device_model' && value.trim() !== requestedModel.trim()) {
+      setPriceBrandId('')
+      setPriceModelId('')
+    }
+    setForm((current) => ({ ...current, [key]: value }))
+  }
+
+  const updateEquipmentType = (event: ChangeEvent<HTMLSelectElement>) => {
+    setPriceBrandId('')
+    setPriceModelId('')
+    setForm((current) => ({ ...current, equipment_type: event.target.value, device_model: '' }))
+  }
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -69,8 +95,12 @@ export default function BookingPage() {
         coming_date: form.coming_date,
         personal_data_consent: true,
         consent_version: PERSONAL_DATA_CONSENT_VERSION,
+        ...(Number(priceBrandId) > 0 ? { price_brand_id: Number(priceBrandId) } : {}),
+        ...(Number(priceModelId) > 0 ? { price_model_id: Number(priceModelId) } : {}),
+        ...getAnalyticsIdentifiers(),
       }
       const result = await api.createBooking(payload)
+      trackEvent('booking_success', '/booking')
       setSuccess(result.booking)
       setForm(initialForm)
       setPersonalDataConsent(false)
@@ -112,7 +142,7 @@ export default function BookingPage() {
 
                 <div className="form-section-label">Устройство</div>
                 <div className="form-two-col">
-                  <label className="field"><span className="field-label">Тип устройства *</span><div className="select-wrap"><select value={form.equipment_type} onChange={update('equipment_type')} required disabled={loadingData}><option value="">Выберите тип</option>{types.map((type) => <option key={type.id} value={type.id}>{type.name}</option>)}</select><ChevronDown size={15} /></div></label>
+                  <label className="field"><span className="field-label">Тип устройства *</span><div className="select-wrap"><select value={form.equipment_type} onChange={updateEquipmentType} required disabled={loadingData}><option value="">Выберите тип</option>{types.map((type) => <option key={type.id} value={type.id}>{type.name}</option>)}</select><ChevronDown size={15} /></div></label>
                   <label className="field"><span className="field-label">Модель *</span><div className="input-wrap"><Smartphone size={16} /><input value={form.device_model} onChange={update('device_model')} placeholder="Например, iPhone 13" required maxLength={255} /></div></label>
                 </div>
                 <label className="field"><span className="field-label">Что случилось? *</span><div className="input-wrap input-wrap--textarea"><Wrench size={16} /><textarea value={form.fault} onChange={update('fault')} placeholder="Опишите неисправность своими словами" required maxLength={255} rows={3} /></div></label>
