@@ -4,6 +4,7 @@ import type { Theme, ThemeMode } from '../lib/types'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CalendarDays, Menu, Moon, Sun, X } from 'lucide-react'
+import { LEGAL_OPERATOR } from '../lib/legal'
 
 const links = [
   { to: '/', label: 'Главная' },
@@ -98,7 +99,7 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} mobi+</span>
-        <span>Новосибирск</span>
+        <span>{LEGAL_OPERATOR.shortName} · ИНН {LEGAL_OPERATOR.inn}</span>
       </div>
     </footer>
   )
