@@ -2828,20 +2828,31 @@ body,
     max-width: 100%;
   }
   .price-page .brand-picker {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 2px 0 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: auto;
+    contain: inline-size;
   }
   .price-page .brand-choice {
     min-width: 0;
     width: 100%;
     max-width: 100%;
-    padding: 7px;
-    gap: 7px;
+    padding: 8px 10px;
+    gap: 8px;
+    overflow: hidden;
   }
   .price-page .brand-choice > span {
     min-width: 0;
+    flex: 1 1 0;
     overflow-wrap: anywhere;
+    word-break: normal;
   }
   .price-page .selected-brand-pill {
     gap: 9px;
