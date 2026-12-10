@@ -11,12 +11,24 @@ import AccessoriesPage from './pages/AccessoriesPage'
 import PartsPage from './pages/PartsPage'
 import BookingPage from './pages/BookingPage'
 import LegalPage from './pages/LegalPage'
+import BranchesPage from './pages/BranchesPage'
+import AnalyticsConsentBanner from './components/AnalyticsConsentBanner'
+import { useLocation } from 'react-router-dom'
+import { trackEvent } from './lib/analytics'
 
 const getSystemTheme = (): Theme => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
 function getInitialThemeMode(): ThemeMode {
   const saved = localStorage.getItem('mobiplus-theme-mode')
   return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system'
+}
+
+function AnalyticsTracker() {
+  const location = useLocation()
+  useEffect(() => {
+    trackEvent('page_view', location.pathname)
+  }, [location.pathname])
+  return null
 }
 
 function RouteMotion({ children }: { children: ReactNode }) {
@@ -68,6 +80,7 @@ export default function App() {
       <div className="app-shell">
       <div className="ambient ambient--one" /><div className="ambient ambient--two" />
       <Header theme={theme} themeMode={themeMode} onCycleTheme={cycleTheme} />
+      <AnalyticsTracker />
       <RouteMotion>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -76,6 +89,7 @@ export default function App() {
           <Route path="/accessories" element={<AccessoriesPage />} />
           <Route path="/parts" element={<PartsPage />} />
           <Route path="/booking" element={<BookingPage />} />
+          <Route path="/branches" element={<BranchesPage />} />
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/consent" element={<LegalPage kind="consent" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />
@@ -83,6 +97,7 @@ export default function App() {
         </Routes>
       </RouteMotion>
       <Footer />
+      <AnalyticsConsentBanner />
       </div>
     </MotionConfig>
   )
