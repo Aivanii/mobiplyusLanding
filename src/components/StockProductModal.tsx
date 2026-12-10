@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, ImageOff, MapPin, X } from 'lucide-react'
 import type { AccessoryItem, PartItem } from '../lib/types'
@@ -24,6 +24,15 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
   const [activeIndex, setActiveIndex] = useState(0)
   const [loadedUrl, setLoadedUrl] = useState('')
   const [failedUrls, setFailedUrls] = useState<string[]>([])
+  const [isClosing, setIsClosing] = useState(false)
+  const closeTimer = useRef<number | null>(null)
+  const closingStarted = useRef(false)
+  const requestClose = useCallback(() => {
+    if (closingStarted.current) return
+    closingStarted.current = true
+    setIsClosing(true)
+    closeTimer.current = window.setTimeout(onClose, 190)
+  }, [onClose])
   const activeUrl = images[activeIndex]
   const activeFailed = Boolean(activeUrl && failedUrls.includes(activeUrl))
   const activeLoaded = Boolean(activeUrl && loadedUrl === activeUrl)
@@ -56,7 +65,7 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
     document.body.style.overflow = 'hidden'
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') requestClose()
       if (event.key === 'ArrowLeft' && images.length > 1) {
         setActiveIndex((current) => (current - 1 + images.length) % images.length)
       }
@@ -70,7 +79,11 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [images.length, onClose])
+  }, [images.length, requestClose])
+
+  useEffect(() => () => {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
+  }, [])
 
   useEffect(() => {
     setActiveIndex(0)
@@ -82,7 +95,7 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
   const showNext = () => setActiveIndex((current) => (current + 1) % images.length)
 
   return createPortal(
-    <div className="stock-product-modal" role="presentation" onMouseDown={onClose}>
+    <div className={isClosing ? "stock-product-modal is-closing" : "stock-product-modal"} role="presentation" onMouseDown={requestClose}>
       <section
         className="stock-product-modal__panel"
         role="dialog"
@@ -95,7 +108,7 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
             <span>{cleanValue(item.brand) || cleanValue(item.category) || 'Карточка товара'}</span>
             <h2 id="stock-product-modal-title">{item.name}</h2>
           </div>
-          <button type="button" className="stock-product-modal__close" onClick={onClose} aria-label="Закрыть карточку товара">
+          <button type="button" className="stock-product-modal__close" onClick={requestClose} aria-label="Закрыть карточку товара">
             <X size={22} />
           </button>
         </header>
