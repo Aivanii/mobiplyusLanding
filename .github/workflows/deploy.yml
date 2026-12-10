@@ -1,4 +1,5 @@
 name: Publish mobi+ preview
+run-name: Publish mobi+ preview
 
 on:
   push:
