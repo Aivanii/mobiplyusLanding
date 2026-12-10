@@ -3067,3 +3067,60 @@ body,
     justify-content: center;
   }
 }
+
+
+/* Device category illustrations in the equipment picker. */
+.custom-picker-leading > img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.custom-picker-option-icon > img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+/* On narrow screens the booking action gets its own full-width row.
+   This prevents the label from overflowing into the price column. */
+@media (max-width: 600px) {
+  .price-page .price-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name cost"
+      "booking booking";
+    align-items: center;
+    gap: 7px 10px;
+    padding: 11px 2px;
+  }
+  .price-page .price-row-name {
+    grid-area: name;
+    min-width: 0;
+  }
+  .price-page .price-row-cost {
+    grid-area: cost;
+    justify-self: end;
+    white-space: nowrap;
+  }
+  .price-page .price-row-booking {
+    grid-area: booking;
+    grid-column: 1 / -1;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 40px;
+    justify-self: stretch;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+  .price-page .price-row-booking > svg {
+    flex: 0 0 auto;
+  }
+  .price-page .price-row-booking > span {
+    min-width: 0;
+  }
+}
