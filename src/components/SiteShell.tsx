@@ -34,7 +34,7 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
 
         <nav className="desktop-nav" aria-label="Основное меню">
           {links.map(({ to, label }) => (
-            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}>
+            <NavLink key={to} to={to} end={to === '/'} onClick={() => trackEvent('click', location.pathname, to === '/status' ? 'status' : to === '/' ? 'home' : to.slice(1))} className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}>
               {label}
             </NavLink>
           ))}
@@ -44,7 +44,7 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
           <button type="button" className="theme-toggle" onClick={onCycleTheme} aria-label={`Сменить тему. Сейчас: ${themeMode === 'system' ? 'системная' : themeMode === 'dark' ? 'тёмная' : 'светлая'}`} title={themeMode === 'system' ? 'Тема устройства' : 'Ручной выбор темы'}>
             {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
-          <Link to="/booking" className={`header-book ${location.pathname === '/booking' ? 'is-active' : ''}`} aria-label="Записаться на ремонт" onClick={closeMenu}>
+          <Link to="/booking" className={`header-book ${location.pathname === '/booking' ? 'is-active' : ''}`} aria-label="Записаться на ремонт" onClick={() => { trackEvent('click', location.pathname, 'booking'); closeMenu() }}>
             <CalendarDays size={17} />
             <span>Запись на ремонт</span>
           </Link>
