@@ -5,7 +5,7 @@ const SESSION_KEY = 'mobiplus-analytics-session'
 const SESSION_ACTIVITY_KEY = 'mobiplus-analytics-session-activity'
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000
 
-type AnalyticsEvent = 'page_view' | 'click' | 'status_lookup' | 'status_lookup_success' | 'status_lookup_failed' | 'booking_success'
+type AnalyticsEvent = 'page_view' | 'click' | 'status_lookup' | 'status_lookup_success' | 'status_lookup_failed'
 
 interface AnalyticsIds {
   analytics_visitor_id?: string
