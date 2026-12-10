@@ -2888,3 +2888,65 @@ body,
     font-size: 21px;
   }
 }
+
+
+/* Temporary width diagnostic for the price page; enable with ?widthDebug=1. */
+@media (max-width: 600px) {
+  .price-page.width-debug,
+  .price-page.width-debug .price-explorer,
+  .price-page.width-debug .explorer-sidebar,
+  .price-page.width-debug .explorer-sidebar > .field,
+  .price-page.width-debug .brand-picker-search,
+  .price-page.width-debug .brand-picker,
+  .price-page.width-debug .brand-choice {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  .price-page.width-debug *,
+  .price-page.width-debug *::before,
+  .price-page.width-debug *::after {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .price-page.width-debug {
+    overflow-x: hidden !important;
+    box-shadow: inset 0 0 0 3px #e11d48 !important;
+  }
+  .price-page.width-debug .price-explorer {
+    overflow-x: hidden !important;
+    box-shadow: inset 0 0 0 3px #f97316 !important;
+  }
+  .price-page.width-debug .explorer-sidebar {
+    overflow-x: hidden !important;
+    box-shadow: inset 0 0 0 3px #2563eb !important;
+  }
+  .price-page.width-debug .explorer-sidebar > .field {
+    overflow-x: hidden !important;
+    box-shadow: inset 0 0 0 2px #16a34a !important;
+  }
+  .price-page.width-debug .brand-picker-search {
+    box-shadow: inset 0 0 0 2px #a855f7 !important;
+  }
+  .price-page.width-debug .brand-picker {
+    overflow-x: hidden !important;
+    box-shadow: inset 0 0 0 2px #0891b2 !important;
+  }
+  .price-page.width-debug .brand-choice {
+    overflow: hidden !important;
+    box-shadow: inset 0 0 0 2px #ea580c !important;
+  }
+  .price-page.width-debug .brand-choice > span {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  .price-page.width-debug .brand-mark {
+    overflow: hidden !important;
+    box-shadow: inset 0 0 0 2px #a3a3a3 !important;
+  }
+}
