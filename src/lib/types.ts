@@ -32,5 +32,50 @@ export interface CatalogPage<T> {
   next_offset?: number
   demo?: boolean
 }
-export interface AccessoryItem { id: number | string; name: string; brand?: string; category?: string; accessory_type?: string; color?: string; material?: string; price: number; stock: number; filial_id?: number; filial?: string; branch?: string; branch_id?: number; address?: string; filial_address?: string; images?: string[] }
-export interface PartItem { id: number; name: string; price: number; stock: number; filial_id: number; filial: string; address?: string; images?: string[] }
+export interface CatalogNomenclature {
+  model?: string
+  sku?: string
+  barcode?: string
+  description?: string
+  custom_attributes?: Array<{ name: string; value: string }>
+  size?: number | string | null
+  size_label?: string
+  power_watts?: number | null
+  compatible_equipment_type?: number
+  compatible_equipment_type_name?: string
+  compatible_brand?: string
+  compatible_model?: string
+}
+export interface AccessoryItem extends CatalogNomenclature {
+  id: number | string
+  name: string
+  brand?: string
+  category?: string
+  accessory_type?: string
+  color?: string
+  material?: string
+  price: number
+  stock: number
+  filial_id?: number
+  filial?: string
+  branch?: string
+  branch_id?: number
+  address?: string
+  filial_address?: string
+  images?: string[]
+}
+export interface PartItem extends CatalogNomenclature {
+  id: number
+  name: string
+  brand?: string
+  category?: string
+  accessory_type?: string
+  color?: string
+  material?: string
+  price: number
+  stock: number
+  filial_id: number
+  filial: string
+  address?: string
+  images?: string[]
+}
