@@ -38,23 +38,18 @@ jobs:
         run: |
           for route in prices status accessories parts booking privacy consent terms; do
             mkdir -p "dist/$route"
-            cat > "dist/$route/index.html" <<EOF
-          <!doctype html>
-          <html lang="ru">
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>mobi+</title>
-            <script>
-              (function () {
-                var base = '/mobiplyusLanding/';
-                window.location.replace(base + '#/' + '$route' + window.location.search + window.location.hash);
-              })();
-            </script>
-          </head>
-          <body></body>
-          </html>
-          EOF
+            printf '%s\n' \
+              '<!doctype html>' \
+              '<html lang="ru">' \
+              '<head>' \
+              '  <meta charset="UTF-8">' \
+              '  <meta name="viewport" content="width=device-width, initial-scale=1">' \
+              '  <title>mobi+</title>' \
+              "  <script>window.location.replace('/mobiplyusLanding/#/$route' + window.location.search + window.location.hash);</script>" \
+              '</head>' \
+              '<body></body>' \
+              '</html>' \
+              > "dist/$route/index.html"
           done
 
       - name: Configure GitHub Pages
