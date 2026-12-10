@@ -156,7 +156,7 @@ export default function PricesPage() {
   }, [selectedModel])
 
   useEffect(() => {
-    if (!selectedModel || !details) return
+    if (!selectedModel || !details || loading.details) return
     const frame = window.requestAnimationFrame(() => {
       priceTableRef.current?.scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -165,7 +165,7 @@ export default function PricesPage() {
       })
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [selectedModel, details])
+  }, [selectedModel, details, loading.details])
 
   const selectedTypeName = types.find((type) => String(type.id) === selectedType)?.name || ''
   const selectedBrandName = brands.find((brand) => String(brand.id) === selectedBrand)?.name || ''
