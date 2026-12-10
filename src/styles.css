@@ -1762,6 +1762,36 @@ body { scroll-behavior: smooth; }
   color: rgba(255,255,255,.76);
 }
 
+/* Контраст контактов и ссылок в светлом подвале. */
+.footer-contact a,
+.footer-social-links a {
+  color: #393547;
+}
+.footer-contact a:hover,
+.footer-social-links a:hover,
+.footer-settings-button:hover {
+  color: #6548c5;
+}
+.footer-contact span,
+.footer-settings-button {
+  color: #625e70;
+}
+
+/* В тёмной теме сохраняем светлые подписи на тёмном фоне. */
+:root.dark .footer-contact a,
+:root.dark .footer-social-links a {
+  color: rgba(255,255,255,.9);
+}
+:root.dark .footer-contact a:hover,
+:root.dark .footer-social-links a:hover,
+:root.dark .footer-settings-button:hover {
+  color: #d7ceff;
+}
+:root.dark .footer-contact span,
+:root.dark .footer-settings-button {
+  color: rgba(255,255,255,.72);
+}
+
 
 /* Brand picker: stable two-column cards without clipped or broken names. */
 .price-page .explorer-sidebar {
