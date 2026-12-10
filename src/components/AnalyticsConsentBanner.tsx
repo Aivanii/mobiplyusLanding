@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BarChart3, X } from 'lucide-react'
+import { Cookie, X } from 'lucide-react'
 import { getAnalyticsConsentChoice, setAnalyticsConsent, trackEvent } from '../lib/analytics'
 
 export default function AnalyticsConsentBanner() {
@@ -23,16 +23,16 @@ export default function AnalyticsConsentBanner() {
   return (
     <aside className="analytics-consent" role="dialog" aria-modal="false" aria-labelledby="analytics-consent-title">
       <div className="analytics-consent-copy">
-        <span className="analytics-consent-icon"><BarChart3 size={19} /></span>
+        <span className="analytics-consent-icon"><Cookie size={19} /></span>
         <div>
-          <h2 id="analytics-consent-title">Помогите улучшить Моби+</h2>
-          <p>Мы можем собирать статистику просмотров страниц, основных нажатий, проверок статуса и общего количества успешно созданных онлайн-заявок. Для повторных визитов используется случайный идентификатор браузера. Телефоны, номера заказов и содержание заявок не записываются в статистику. Вы можете отказаться.</p>
+          <h2 id="analytics-consent-title">Мы используем cookie</h2>
+          <p>Мы используем файлы cookie и похожие технологии, чтобы сайт работал корректно и анализировать посещаемость. Вы можете принять или отклонить их использование.</p>
           <Link to="/privacy">Подробнее в политике обработки данных</Link>
         </div>
       </div>
       <div className="analytics-consent-actions">
-        <button type="button" className="analytics-consent-accept" onClick={() => choose('accepted')}>Разрешить статистику</button>
-        <button type="button" className="analytics-consent-decline" onClick={() => choose('declined')}>Не разрешать</button>
+        <button type="button" className="analytics-consent-accept" onClick={() => choose('accepted')}>Принять</button>
+        <button type="button" className="analytics-consent-decline" onClick={() => choose('declined')}>Отклонить</button>
         <button type="button" className="analytics-consent-close" onClick={() => choose('declined')} aria-label="Закрыть"><X size={17} /></button>
       </div>
     </aside>
