@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import type { Theme, ThemeMode } from '../lib/types'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -123,7 +123,7 @@ function LiquidNavigation({ mobile = false, onNavigate }: LiquidNavigationProps)
     bubbleTimerRef.current = window.setTimeout(() => setBubble(null), 190)
   }
 
-  const handleClickCapture = (event: React.MouseEvent<HTMLElement>) => {
+  const handleClickCapture = (event: ReactMouseEvent<HTMLElement>) => {
     if (!suppressClickRef.current) return
     event.preventDefault()
     event.stopPropagation()
