@@ -15,7 +15,6 @@ const links = [
   { to: '/accessories', label: 'Аксессуары' },
   { to: '/parts', label: 'Запчасти' },
   { to: '/status', label: 'Мой заказ' },
-  { to: '/branches', label: 'Филиалы' },
 ]
 
 interface HeaderProps { theme: Theme; themeMode: ThemeMode; onCycleTheme: () => void }
@@ -96,7 +95,6 @@ export function Footer() {
             <Link to="/prices" onClick={() => trackEvent('click', window.location.pathname, 'prices')}>Цены</Link>
             <Link to="/accessories" onClick={() => trackEvent('click', window.location.pathname, 'accessories')}>Аксессуары</Link>
             <Link to="/parts" onClick={() => trackEvent('click', window.location.pathname, 'parts')}>Запчасти</Link>
-            <Link to="/branches" onClick={() => trackEvent('click', window.location.pathname, 'branches')}>Филиалы</Link>
           </div>
           <div className="footer-legal">
             <span className="footer-label">Документы</span>
