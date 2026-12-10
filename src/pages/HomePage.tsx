@@ -6,6 +6,7 @@ import { ArrowUpRight, BatteryCharging, CalendarDays, ClipboardCheck, Package, S
 import { api } from '../lib/api'
 import type { PriceBrand } from '../lib/types'
 import BrandMark from '../components/BrandMark'
+import { trackEvent } from '../lib/analytics'
 
 interface ServiceAction { title: string; description: string; to: string; icon: LucideIcon }
 
@@ -93,8 +94,8 @@ export default function HomePage() {
             заранее согласуем стоимость и проверяем устройство перед выдачей.
           </p>
           <div className="home-hero-actions">
-            <Link to="/booking" className="home-primary-button">Записаться на ремонт <ArrowUpRight size={18} /></Link>
-            <Link to="/status" className="home-secondary-link">Проверить заказ</Link>
+            <Link to="/booking" className="home-primary-button" onClick={() => trackEvent('click', '/', 'booking')}>Записаться на ремонт <ArrowUpRight size={18} /></Link>
+            <Link to="/status" className="home-secondary-link" onClick={() => trackEvent('click', '/', 'status')}>Проверить заказ</Link>
           </div>
         </motion.div>
 
@@ -124,7 +125,11 @@ export default function HomePage() {
         <div className="home-actions-grid">
           {actions.map(({ title, description, to, icon: Icon }, index) => (
             <motion.div key={to} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .2, delay: index * .02 }}>
-              <Link to={to} className="home-action-card">
+              <Link
+                to={to}
+                className="home-action-card"
+                onClick={() => trackEvent('click', '/', to === '/booking' ? 'booking' : to === '/status' ? 'status' : to.slice(1))}
+              >
                 <span className="home-action-icon"><Icon size={25} /></span>
                 <span className="home-action-copy"><strong>{title}</strong><span>{description}</span></span>
                 <span className="home-action-arrow"><ArrowUpRight size={20} /></span>
@@ -152,6 +157,7 @@ export default function HomePage() {
               <Link
                 to={`/prices?type=1&brand=${encodeURIComponent(item.brand)}&model=${encodeURIComponent(item.model)}`}
                 className="home-popular-card"
+                onClick={() => trackEvent('click', '/', 'price_model')}
               >
                 <span className="home-popular-image">
                   <img
@@ -178,7 +184,7 @@ export default function HomePage() {
 
       <section className="home-bottom-cta page-container">
         <div><h2>Нужна помощь с устройством?</h2><p>Оставьте заявку — мы свяжемся с вами.</p></div>
-        <Link to="/booking" className="home-primary-button">Записаться в сервис <ArrowUpRight size={18} /></Link>
+        <Link to="/booking" className="home-primary-button" onClick={() => trackEvent('click', '/', 'booking')}>Записаться в сервис <ArrowUpRight size={18} /></Link>
       </section>
     </>
   )
