@@ -190,6 +190,7 @@ export default function PricesPage() {
   }, [details, search])
 
   const chooseType = (type: EquipmentType) => {
+    trackEvent('click', '/prices', 'price_type')
     setSelectedType(String(type.id))
     setSelectedBrand('')
     setSelectedModel('')
@@ -204,6 +205,7 @@ export default function PricesPage() {
   }
 
   const chooseBrand = (brand: PriceBrand) => {
+    trackEvent('click', '/prices', 'price_brand')
     setSelectedBrand(String(brand.id))
     setBrandSearch('')
     setModelSearch('')
@@ -227,6 +229,7 @@ export default function PricesPage() {
   }
 
   const chooseModel = (model: PriceModel) => {
+    trackEvent('click', '/prices', 'price_model')
     setSelectedModel(String(model.id))
     setModelPickerOpen(false)
     setError('')
