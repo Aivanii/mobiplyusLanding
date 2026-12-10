@@ -16,24 +16,6 @@ const sampleTypes: EquipmentType[] = [
   { id: 1, name: 'Смартфоны' }, { id: 2, name: 'Планшеты' }, { id: 3, name: 'Ноутбуки' }, { id: 4, name: 'Часы' },
 ]
 
-function scrollToTopSlow(duration = 1550) {
-  const startY = window.scrollY
-  const startedAt = performance.now()
-  let frame = 0
-
-  const tick = (now: number) => {
-    const progress = Math.min(1, (now - startedAt) / duration)
-    const eased = progress < 0.5
-      ? 4 * progress * progress * progress
-      : 1 - Math.pow(-2 * progress + 2, 3) / 2
-    window.scrollTo(0, startY * (1 - eased))
-    if (progress < 1) frame = window.requestAnimationFrame(tick)
-  }
-
-  frame = window.requestAnimationFrame(tick)
-  return () => window.cancelAnimationFrame(frame)
-}
-
 function equipmentIcon(name: string) {
   const value = name.toLowerCase()
   if (/планшет|ipad|tablet/.test(value)) return Tablet
@@ -53,6 +35,7 @@ export default function PricesPage() {
   const requestedModel = searchParams.get('model') || ''
   const presetBrandApplied = useRef(false)
   const presetModelApplied = useRef(false)
+  const priceTableRef = useRef<HTMLDivElement | null>(null)
   const [types, setTypes] = useState<EquipmentType[]>([])
   const [brands, setBrands] = useState<PriceBrand[]>([])
   const [models, setModels] = useState<PriceModel[]>([])
@@ -174,8 +157,14 @@ export default function PricesPage() {
 
   useEffect(() => {
     if (!selectedModel || !details) return
-    const cancel = scrollToTopSlow(1550)
-    return cancel
+    const frame = window.requestAnimationFrame(() => {
+      priceTableRef.current?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+        inline: 'nearest',
+      })
+    })
+    return () => window.cancelAnimationFrame(frame)
   }, [selectedModel, details])
 
   const selectedTypeName = types.find((type) => String(type.id) === selectedType)?.name || ''
@@ -339,7 +328,7 @@ export default function PricesPage() {
           {loading.details ? <div className="price-loading"><LoaderCircle className="spin" size={24} /><span>Собираем актуальные цены...</span></div> : details ? (
             <>
               <div className="price-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Найти услугу в списке" /><SlidersHorizontal size={15} /></div>
-              <div className="price-table-wrap">
+              <div className="price-table-wrap" ref={priceTableRef}>
                 {visiblePrices.length ? <div className="price-table">{visiblePrices.map((row, index) => <motion.div key={`${row.key}-${index}`} className="price-row" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3, delay: Math.min(index * .025, .24) }}><div className="price-row-name">{row.service}</div><div className="price-row-cost">{money(row.price)}</div><div className="price-row-check"><Check size={14} /></div></motion.div>)}</div> : <div className="no-prices">Ничего не найдено. Попробуйте изменить запрос.</div>}
               </div>
             </>
