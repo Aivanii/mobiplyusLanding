@@ -561,7 +561,7 @@ img { max-width: 100%; }
 /* Подвал */
 .site-footer {
   width: min(1200px, calc(100% - 64px));
-  margin: 0 auto 24px;
+  margin: 0 auto;
   padding: 28px;
   border-radius: 8px;
   background: #26233b;
