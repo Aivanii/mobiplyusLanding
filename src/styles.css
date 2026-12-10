@@ -2527,15 +2527,9 @@ body { scroll-behavior: smooth; }
     padding: 13px;
   }
 }
-@media (min-width: 1200px) and (max-width: 1599px) {
+@media (min-width: 1200px) {
   .stock-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-@media (min-width: 1600px) {
-  .stock-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 16px;
   }
 }
