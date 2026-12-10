@@ -8,7 +8,7 @@ React + TypeScript + Vite + Tailwind CSS client site for the MobiPlus repair ser
 - `/status` — order lookup by order number and the phone linked to the client. Uses `POST /publicApi/orderStatus`.
 - `/prices` — device type → brand → model → repair prices. Uses `GET /publicApi/equipmentTypes`, `/priceBrands`, `/priceModels`, `/priceDetails`.
 - `/accessories` — accessory availability by branch, with search and category filters. Spare parts are excluded. Uses `GET /publicApi/accessories`.
-- `/parts` — separate spare-parts section. The current public API does not expose spare-part inventory, so the page explains that live stock and prices are not connected instead of showing unverified items.
+- `/parts` — separate spare-parts catalog. Uses `GET /publicApi/catalogParts` to show available stock, sale prices, branch details and product photos from the CRM; supports branch filtering, search and pagination.
 - `/booking` — online repair booking. Loads equipment types and branches, then submits to `POST /publicApi/createBooking`.
 
 ## Visual system
@@ -67,8 +67,20 @@ Use `.env` to override it for staging or local development. The Yii controller a
 | Order status | `POST /orderStatus` | `{ order_number, phone }` | `{ success, order: { number, status, equipment_type, equipment, filial, created_at } }` |
 | Repair booking | `POST /createBooking` | `{ name, surname, phone, filial_id, equipment_type, device_model, fault, info, coming_date, website }` | `{ success, booking: { id, status, filial, coming_date } }` |
 | Accessories stock | `GET /accessories` | Optional `filial_id`, `q` | `{ success, items: [{ id, name, brand, category, color, material, price, stock, filial_id, filial, address }], count }` |
+| Spare-parts stock | `GET /catalogParts` | Optional `filial_id`, `q`, `limit`, `offset` | `{ success, items: [{ id, name, brand, category, model, price, stock, filial_id, filial, address, images }], count, has_more, next_offset }` |
 
 `coming_date` is sent in `YYYY-MM-DDTHH:mm` format. The existing PHP method parses it in the `Asia/Novosibirsk` timezone. The site labels the booking time as Novosibirsk time.
+
+## Spare-parts API
+
+The public endpoint is:
+
+```text
+GET /publicApi/catalogParts
+Optional query: filial_id, q, limit, offset
+```
+
+It reads active spare-part nomenclature from the CRM and calculates available quantity from active filial warehouses after subtracting reserved stock. It returns the retail sale price, branch and address, product attributes and attached photos. Internal and excluded warehouses/branches, inactive items and items without available stock are not shown. The endpoint is read-only and does not expose purchase costs.
 
 ## Accessories API
 
