@@ -108,6 +108,7 @@ export function Footer() {
             <span className="footer-label">Мы на связи</span>
             <a href="https://t.me/mobiplyus" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('click', window.location.pathname, 'social_telegram')}><Send size={16} />Telegram</a>
             <a href="https://wa.me/79231775090" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('click', window.location.pathname, 'social_whatsapp')}><MessageCircle size={16} />WhatsApp</a>
+            <a href="https://vk.com/mobiplyus" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('click', window.location.pathname, 'social_vk')}><MessagesSquare size={16} />ВКонтакте</a>
             <a href="https://max.ru/u/f9LHodD0cOJttbTwfTZpRqR64xaUN8g7uAr9FM4toq12n4vuFOxtZ3T-AVs" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('click', window.location.pathname, 'social_max')}><MessagesSquare size={16} />MAX</a>
           </div>
         </div>
