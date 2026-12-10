@@ -1,11 +1,16 @@
-export const PERSONAL_DATA_CONSENT_VERSION = '2026-12-09'
+export const PERSONAL_DATA_CONSENT_VERSION = '2026-12-10'
 
 export const LEGAL_OPERATOR = {
-  name: '[УКАЖИТЕ ПОЛНОЕ НАИМЕНОВАНИЕ ИП ИЛИ ООО]',
-  inn: '[УКАЖИТЕ ИНН]',
-  ogrn: '[УКАЖИТЕ ОГРН ИЛИ ОГРНИП]',
-  address: '[УКАЖИТЕ ЮРИДИЧЕСКИЙ И ПОЧТОВЫЙ АДРЕС]',
-  email: '[УКАЖИТЕ EMAIL ДЛЯ ОБРАЩЕНИЙ]',
-  phone: '[УКАЖИТЕ КОНТАКТНЫЙ ТЕЛЕФОН]',
-  databaseLocation: '[УКАЖИТЕ ФАКТИЧЕСКУЮ СТРАНУ И РЕГИОН РАЗМЕЩЕНИЯ БАЗЫ ДАННЫХ]',
+  fullName: 'Общество с ограниченной ответственностью «МОБИ+»',
+  shortName: 'ООО «МОБИ+»',
+  inn: '5406600350',
+  kpp: '540601001',
+  ogrn: '1165476054644',
+  address: '630091, Новосибирская область, г. Новосибирск, ул. Мичурина, д. 10/1, помещ. 211',
+  director: 'Сайфутдинов Муроджон Маликович',
+  registrationDate: '20.01.2016',
+  authorizedCapital: '10 000 ₽',
+  email: '',
+  phone: '',
+  databaseLocation: '',
 } as const
