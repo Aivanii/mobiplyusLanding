@@ -35,7 +35,6 @@ export interface CatalogPage<T> {
 export interface CatalogNomenclature {
   model?: string
   sku?: string
-  barcode?: string
   description?: string
   custom_attributes?: Array<{ name: string; value: string }>
   size?: number | string | null
