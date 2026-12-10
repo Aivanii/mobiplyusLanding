@@ -3,8 +3,10 @@ import type { ReactNode } from 'react'
 import type { Theme, ThemeMode } from '../lib/types'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CalendarDays, Menu, Moon, Phone, Sun, X } from 'lucide-react'
+import { CalendarDays, Menu, MessageCircle, MessagesSquare, Moon, Phone, Send, Sun, X } from 'lucide-react'
 import { LEGAL_OPERATOR } from '../lib/legal'
+import { trackEvent } from '../lib/analytics'
+import { openAnalyticsSettings } from './AnalyticsConsentBanner'
 
 const links = [
   { to: '/', label: 'Главная' },
@@ -12,6 +14,7 @@ const links = [
   { to: '/accessories', label: 'Аксессуары' },
   { to: '/parts', label: 'Запчасти' },
   { to: '/status', label: 'Мой заказ' },
+  { to: '/branches', label: 'Филиалы' },
 ]
 
 interface HeaderProps { theme: Theme; themeMode: ThemeMode; onCycleTheme: () => void }
@@ -24,9 +27,9 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link to="/" className="brand-lockup" onClick={closeMenu} aria-label="mobi+ — главная">
+        <Link to="/" className="brand-lockup" onClick={closeMenu} aria-label="Моби+ — главная">
           <span className="brand-symbol"><span /><span /></span>
-          <span className="brand-word">mobi<span>+</span></span>
+          <span className="brand-word">Моби<span>+</span></span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Основное меню">
@@ -76,7 +79,7 @@ export function Footer() {
         <div className="footer-brand">
           <Link to="/" className="brand-lockup brand-lockup--footer">
             <span className="brand-symbol"><span /><span /></span>
-            <span className="brand-word">mobi<span>+</span></span>
+            <span className="brand-word">Моби<span>+</span></span>
           </Link>
           <p className="footer-note">Ремонтируем технику и помогаем<br />ей снова работать каждый день.</p>
           <div className="footer-contact">
@@ -92,12 +95,20 @@ export function Footer() {
             <Link to="/prices">Цены</Link>
             <Link to="/accessories">Аксессуары</Link>
             <Link to="/parts">Запчасти</Link>
+            <Link to="/branches">Филиалы</Link>
           </div>
           <div className="footer-legal">
             <span className="footer-label">Документы</span>
             <Link to="/privacy">Политика обработки данных</Link>
             <Link to="/consent">Согласие на обработку данных</Link>
             <Link to="/terms">Правила использования сайта</Link>
+            <button type="button" className="footer-settings-button" onClick={openAnalyticsSettings}>Настройки статистики</button>
+          </div>
+          <div className="footer-social-links">
+            <span className="footer-label">Мы на связи</span>
+            <a href="https://t.me/mobiplyus" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('click', window.location.pathname, 'social_telegram')}><Send size={16} />Telegram</a>
+            <a href="https://wa.me/79231775090" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('click', window.location.pathname, 'social_whatsapp')}><MessageCircle size={16} />WhatsApp</a>
+            <a href="https://max.ru/u/f9LHodD0cOJttbTwfTZpRqR64xaUN8g7uAr9FM4toq12n4vuFOxtZ3T-AVs" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('click', window.location.pathname, 'social_max')}><MessagesSquare size={16} />MAX</a>
           </div>
         </div>
       </div>
