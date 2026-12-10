@@ -712,6 +712,7 @@ img { max-width: 100%; }
   .parts-branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
+  .mobile-menu.liquid-nav { touch-action: none; }
   .header-inner { min-height: 68px; }
   .desktop-nav { display: none; }
   .header-actions { margin-left: auto; }
