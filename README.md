@@ -1,6 +1,6 @@
-# mobi+ client website
+# Моби+ client website
 
-React + TypeScript + Vite + Tailwind CSS client site for the MobiPlus repair service.
+React + TypeScript + Vite + Tailwind CSS client site for the Моби+ repair service.
 
 ## Included pages
 
@@ -9,7 +9,8 @@ React + TypeScript + Vite + Tailwind CSS client site for the MobiPlus repair ser
 - `/prices` — device type → brand → model → repair prices. Uses `GET /publicApi/equipmentTypes`, `/priceBrands`, `/priceModels`, `/priceDetails`.
 - `/accessories` — accessory availability by branch, with search and category filters. Spare parts are excluded. Uses `GET /publicApi/accessories`.
 - `/parts` — separate spare-parts catalog. Uses `GET /publicApi/catalogParts` to show available stock, sale prices, branch details and product photos from the CRM; supports branch filtering, search and pagination.
-- `/booking` — online repair booking. Loads equipment types and branches, then submits to `POST /publicApi/createBooking`.
+- `/booking` — online repair booking, including prefilled repair model and service from the price list.
+- `/branches` — current filial addresses, phone numbers, hours and route links from the CRM. Loads equipment types and branches, then submits to `POST /publicApi/createBooking`.
 
 ## Visual system
 
@@ -136,3 +137,8 @@ The page uses real API data by default. Local preview cards are shown only when 
 - The site submits order number and phone in the request body, not the URL.
 - No automatic retry is performed for booking or status checks, to avoid duplicate writes or consuming the API's rate limit.
 - User-facing text is Russian. Source comments are kept in English or omitted.
+
+
+## Website analytics
+
+The site sends first-party page views and allowlisted button events to `POST /publicApi/track` only after a visitor accepts the optional analytics notice. A random browser identifier is stored in localStorage and a session identifier in sessionStorage. The analytics payload excludes IP addresses, phone numbers, order numbers and form contents. The CRM analytics dashboard is available to administrators and supervisors after the analytics SQL table has been created.
