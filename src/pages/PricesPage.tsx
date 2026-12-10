@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import { motion } from 'framer-motion'
 import {
-  CalendarDays, Check, ChevronDown, ChevronUp, LoaderCircle, Search, SlidersHorizontal, X,
+  CalendarDays, Check, ChevronDown, ChevronUp, LoaderCircle, Search, SlidersHorizontal, Smartphone, X,
 } from 'lucide-react'
 import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
