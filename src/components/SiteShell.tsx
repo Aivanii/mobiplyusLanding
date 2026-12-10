@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { Theme, ThemeMode } from '../lib/types'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CalendarDays, Menu, Moon, Sun, X } from 'lucide-react'
+import { CalendarDays, Menu, Moon, Phone, Sun, X } from 'lucide-react'
 import { LEGAL_OPERATOR } from '../lib/legal'
 
 const links = [
@@ -79,6 +79,10 @@ export function Footer() {
             <span className="brand-word">mobi<span>+</span></span>
           </Link>
           <p className="footer-note">Ремонтируем технику и помогаем<br />ей снова работать каждый день.</p>
+          <div className="footer-contact">
+            <a href="tel:+73833890095"><Phone size={16} />{LEGAL_OPERATOR.phone}</a>
+            <span>{LEGAL_OPERATOR.phoneHours}</span>
+          </div>
         </div>
         <div className="footer-links">
           <div>
