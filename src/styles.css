@@ -507,7 +507,8 @@ img { max-width: 100%; }
 .price-row-name { min-width: 0; font-size: 15px; line-height: 1.4; }
 .price-row-cost { font-size: 16px; font-weight: 700; white-space: nowrap; }
 .price-row-booking { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; color: var(--violet-dark); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .18s ease, border-color .18s ease; }
-.price-row-booking > svg { width: 18px; height: 18px; flex: 0 0 auto; }\n.price-row-booking:hover { border-color: var(--violet); background: var(--violet-soft); text-decoration: none; }
+.price-row-booking > svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.price-row-booking:hover { border-color: var(--violet); background: var(--violet-soft); text-decoration: none; }
 @media (max-width: 560px) {
   .price-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
   .price-row-booking { grid-column: 1 / -1; width: 100%; }
@@ -3020,12 +3021,13 @@ body,
   flex: 0 0 auto;
   display: block;
 }
+.home-primary-button > svg { width: 20px; height: 20px; }
 .header-book {
   min-width: max-content;
-  min-height: 44px;
+  min-height: 48px;
 }
 .home-primary-button {
-  min-height: 48px;
+  min-height: 52px;
   max-width: 100%;
   align-self: flex-start;
   padding-inline: 18px;
@@ -3045,16 +3047,17 @@ body,
 }
 @media (max-width: 600px) {
   .header-book {
-    width: 42px;
-    min-width: 42px;
-    max-width: 42px;
-    height: 40px;
-    min-height: 40px;
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+    height: 48px;
+    min-height: 48px;
     padding: 0;
   }
   .header-book > span {
     display: none;
   }
+  .header-book > svg { width: 20px; height: 20px; }
   .home-hero-actions {
     align-items: stretch;
   }
@@ -3069,18 +3072,21 @@ body,
 }
 
 
-/* Device category illustrations in the equipment picker. */
-.custom-picker-leading > img {
+/* Minimalist icons for device types. */
+.custom-picker-leading > .device-type-icon {
   display: block;
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
+  width: 30px;
+  height: 30px;
 }
-.custom-picker-option-icon > img {
+.custom-picker-option-icon > .device-type-icon {
   display: block;
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
+  width: 24px;
+  height: 24px;
+}
+.device-type-icon {
+  fill: none;
+  stroke: currentColor;
+  overflow: visible;
 }
 
 /* On narrow screens the booking action gets its own full-width row.
@@ -3111,7 +3117,7 @@ body,
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    min-height: 40px;
+    min-height: 48px;
     justify-self: stretch;
     box-sizing: border-box;
     padding: 8px 12px;
