@@ -250,7 +250,7 @@ export default function PricesPage() {
         <div className="explorer-sidebar">
           <h2>Выберите устройство</h2>
 
-          <div className="field custom-device-field">
+          <div className={`field custom-device-field ${typePickerOpen ? 'is-open' : ''}`}>
             <span className="field-label">Тип устройства</span>
             <button type="button" className={`custom-picker-trigger ${typePickerOpen ? 'is-open' : ''}`} onClick={() => { setTypePickerOpen((open) => !open); setModelPickerOpen(false) }} disabled={loading.types}>
               <span className="custom-picker-leading"><TypeIcon size={20} /></span>
@@ -307,7 +307,7 @@ export default function PricesPage() {
             ) : <div className="picker-placeholder">{selectedType ? 'Для этого типа пока нет брендов в прайсе.' : 'Сначала выберите тип устройства.'}</div>}
           </div>
 
-          <div className="field custom-device-field">
+          <div className={`field custom-device-field ${modelPickerOpen ? 'is-open' : ''}`}>
             <span className="field-label">Модель</span>
             <button type="button" className={`custom-picker-trigger ${modelPickerOpen ? 'is-open' : ''}`} onClick={() => { setModelPickerOpen((open) => !open); setTypePickerOpen(false) }} disabled={!selectedBrand}>
               <span className="custom-picker-leading"><Smartphone size={19} /></span>
