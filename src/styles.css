@@ -2662,3 +2662,68 @@ body { scroll-behavior: smooth; }
   .stock-product-modal__arrow,
   .stock-product-modal__thumbnails button { animation: none !important; transition: none !important; }
 }
+
+
+/* Mobile viewport guard: keep the document inside the physical screen width on iOS Safari. */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+#root,
+.app-shell,
+.page-transition {
+  min-width: 0;
+  max-width: 100%;
+}
+.app-shell {
+  width: 100%;
+  overflow-x: clip;
+}
+@supports not (overflow: clip) {
+  html,
+  body,
+  #root,
+  .app-shell {
+    overflow-x: hidden;
+  }
+}
+@media (max-width: 600px) {
+  .header-inner,
+  .page-container,
+  .site-footer {
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+    min-width: 0;
+  }
+  .inner-page,
+  .page-intro,
+  .page-intro__main,
+  .home-hero,
+  .home-hero-copy,
+  .home-hero-art,
+  .home-actions-section,
+  .home-popular-section,
+  .stock-toolbar,
+  .stock-controls,
+  .parts-intro-card,
+  .parts-catalog,
+  .status-layout,
+  .booking-layout,
+  .price-explorer,
+  .price-results,
+  .legal-document {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .home-hero-copy h1 em {
+    white-space: normal;
+  }
+  .home-popular-all {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
