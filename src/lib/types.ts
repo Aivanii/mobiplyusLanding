@@ -22,7 +22,7 @@ export interface OrderStatus {
   issued_at?: string
   final_amount?: number | null
 }
-export interface BookingPayload { name: string; surname: string; phone: string; filial_id: number; equipment_type: number; device_model: string; fault: string; coming_date: string; info: string; website: string; personal_data_consent?: boolean; consent_version?: string }
+export interface BookingPayload { name: string; surname: string; phone: string; filial_id: number; equipment_type: number; device_model: string; fault: string; coming_date: string; info: string; website: string; personal_data_consent?: boolean; consent_version?: string; price_brand_id?: number; price_model_id?: number; analytics_visitor_id?: string; analytics_session_id?: string }
 export interface BookingResult { id: number; status: string; filial: string; coming_date: string }
 export interface CatalogPage<T> {
   success: boolean
