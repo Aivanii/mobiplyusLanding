@@ -4,6 +4,7 @@ export interface EquipmentType { id: number; name: string; group?: string }
 export interface Filial { id: number; name: string; address?: string; phone?: string; open?: string; close?: string }
 export interface PriceBrand { id: number; name: string; logo_url?: string | null }
 export interface PriceModel { id: number; name: string }
+export interface PopularModel { id: number; brand: string; model: string; description: string; badge?: string; equipment_type?: number; image_url?: string | null; position?: number }
 export interface PriceRow { service: string; key: string | number; price: number }
 export interface PriceDetails { id?: number; equipment_type?: number; brand: string; model: string; info1?: string; info2?: string; link1?: string; link2?: string; prices: PriceRow[] }
 export interface OrderStatus {
