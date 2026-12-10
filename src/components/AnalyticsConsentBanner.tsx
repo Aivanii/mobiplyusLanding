@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BarChart3, X } from 'lucide-react'
-import { hasAnalyticsConsent, getAnalyticsConsentChoice, setAnalyticsConsent, trackEvent } from '../lib/analytics'
+import { getAnalyticsConsentChoice, setAnalyticsConsent, trackEvent } from '../lib/analytics'
 
 export default function AnalyticsConsentBanner() {
   const [visible, setVisible] = useState(() => getAnalyticsConsentChoice() === null)
