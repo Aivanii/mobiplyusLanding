@@ -1,62 +1,57 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, BatteryCharging, CalendarDays, ClipboardCheck, Package, Search, Smartphone, Wrench } from 'lucide-react'
 import BrandMark from '../components/BrandMark'
 import { trackEvent } from '../lib/analytics'
+import { api } from '../lib/api'
+import type { PopularModel } from '../lib/types'
 
 interface ServiceAction { title: string; description: string; to: string; icon: LucideIcon }
 
-interface PopularModel {
-  id: string
-  brand: string
-  model: string
-  description: string
-  image: string
-}
-
-const popularModels: PopularModel[] = [
+const fallbackPopularModels: PopularModel[] = [
   {
     id: 'apple-iphone-18-pro-max',
     brand: 'Apple',
     model: 'iPhone 18 Pro Max',
     description: 'Большой экран · Pro-камера',
-    image: 'https://api.priceinkenya.com/media/153139/conversions/iphone-18-pro---pro-max-a-original.webp',
+    image_url: 'https://api.priceinkenya.com/media/153139/conversions/iphone-18-pro---pro-max-a-original.webp',
   },
   {
     id: 'apple-iphone-duo',
     brand: 'Apple',
     model: 'iPhone Duo',
     description: 'Первый складной iPhone',
-    image: 'https://www.apple.com/newsroom/images/2026/09/apple-unveils-iphone-duo/article/Apple-iPhone-Duo-colors-260909_big.jpg.large.jpg',
+    image_url: 'https://www.apple.com/newsroom/images/2026/09/apple-unveils-iphone-duo/article/Apple-iPhone-Duo-colors-260909_big.jpg.large.jpg',
   },
   {
     id: 'samsung-galaxy-z-fold8',
     brand: 'Samsung',
     model: 'Z Fold8',
     description: 'Большой складной экран',
-    image: 'https://shop.samsung.com/ie/images/products/30619/39368/2000x2000/H8Mid512.webp',
+    image_url: 'https://shop.samsung.com/ie/images/products/30619/39368/2000x2000/H8Mid512.webp',
   },
   {
     id: 'samsung-galaxy-s26-ultra',
     brand: 'Samsung',
     model: 'S26 Ultra',
     description: 'Флагманская камера и дисплей',
-    image: 'https://smartkoshk.com/cdn/shop/files/uk-galaxy-s26-ultra-s948-577114-sm-s948bzkgeub-550747263.png?v=1772052040&width=1920',
+    image_url: 'https://smartkoshk.com/cdn/shop/files/uk-galaxy-s26-ultra-s948-577114-sm-s948bzkgeub-550747263.png?v=1772052040&width=1920',
   },
   {
     id: 'xiaomi-17-ultra',
     brand: 'Xiaomi',
     model: '17 Ultra',
     description: 'Оптика Leica · флагманская серия',
-    image: 'https://cdn5.elipso.hr/elipsowebmedia/images/full/A_169060.jpg',
+    image_url: 'https://cdn5.elipso.hr/elipsowebmedia/images/full/A_169060.jpg',
   },
   {
     id: 'google-pixel-11-pro',
     brand: 'Google Pixel',
     model: '11 Pro',
     description: 'Камера и Google Gemini',
-    image: 'https://www.videotron.com/sites/default/files/styles/cropped_small/public/image/google-pixel-11-pro-obsidian-front-and-back.png?itok=EGhv6fmc',
+    image_url: 'https://www.videotron.com/sites/default/files/styles/cropped_small/public/image/google-pixel-11-pro-obsidian-front-and-back.png?itok=EGhv6fmc',
   },
 ]
 
@@ -69,6 +64,18 @@ const actions: ServiceAction[] = [
 ]
 
 export default function HomePage() {
+  const [popularModels, setPopularModels] = useState<PopularModel[]>(fallbackPopularModels)
+
+  useEffect(() => {
+    let alive = true
+    api.getPopularModels().then((result) => {
+      if (alive && Array.isArray(result.items)) setPopularModels(result.items)
+    }).catch(() => {
+      // Keep the built-in cards visible if the CRM API is temporarily unavailable.
+    })
+    return () => { alive = false }
+  }, [])
+
   return (
     <>
       <section className="home-hero page-container">
@@ -140,20 +147,23 @@ export default function HomePage() {
               transition={{ duration: 0.34, delay: index * 0.045, ease: [0.22, 1, 0.36, 1] }}
             >
               <Link
-                to={`/prices?type=1&brand=${encodeURIComponent(item.brand)}&model=${encodeURIComponent(item.model)}`}
+                to={`/prices?type=${item.equipment_type || 1}&brand=${encodeURIComponent(item.brand)}&model=${encodeURIComponent(item.model)}`}
                 className="home-popular-card"
                 onClick={() => trackEvent('click', '/', 'price_model')}
               >
                 <span className="home-popular-image">
-                  <img
-                    src={item.image}
-                    alt={item.brand + ' ' + item.model}
-                    loading="lazy"
-                    decoding="async"
-                    onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
-                    onError={(event) => event.currentTarget.classList.add('is-loaded')}
-                  />
+                  {item.image_url ? (
+                    <img
+                      src={item.image_url}
+                      alt={item.brand + ' ' + item.model}
+                      loading="lazy"
+                      decoding="async"
+                      onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
+                      onError={(event) => { event.currentTarget.style.display = 'none' }}
+                    />
+                  ) : null}
                   <span className="home-popular-brand"><BrandMark name={item.brand} />{item.brand}</span>
+                  {item.badge ? <span className="home-popular-tag">{item.badge}</span> : null}
                 </span>
                 <span className="home-popular-copy">
                   <strong>{item.brand === 'Samsung' ? 'Galaxy ' + item.model : item.brand === 'Apple' ? item.model : item.brand + ' ' + item.model}</strong>
@@ -164,7 +174,6 @@ export default function HomePage() {
             </motion.div>
           ))}
         </div>
-        <p className="home-popular-source">Фотографии устройств взяты с официальных страниц производителей.</p>
       </section>
 
       <section className="home-bottom-cta page-container">
