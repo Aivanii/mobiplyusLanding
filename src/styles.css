@@ -84,20 +84,23 @@ img { max-width: 100%; }
 }
 .brand-lockup { display: inline-flex; align-items: center; flex: 0 0 auto; gap: 10px; min-width: 0; }
 .brand-symbol {
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border-radius: 7px;
-  background: var(--violet);
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: transparent;
   transform: none;
   box-shadow: none;
 }
-.brand-symbol span { display: block; width: 4px; border-radius: 3px; background: #fff; transform: none; }
-.brand-symbol span:first-child { height: 13px; }
-.brand-symbol span:last-child { height: 19px; }
+.brand-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
 .brand-word { font-size: 23px; line-height: 1; font-weight: 750; letter-spacing: -.7px; }
 .brand-word > span { color: var(--violet); }
 .brand-word sup { display: none; }
