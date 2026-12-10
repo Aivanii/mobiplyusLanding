@@ -1,0 +1,1 @@
+export const BRAND_LOGO_URL = "https://sun9-61.vkuserphoto.ru/s/v1/ig2/29-U3YbCzO-3F7_vD7vWo07HvdD-SD7jwKebsVfSDipLOTxRLq-GxXRjhAZpTFbM5e9FaLDeAGLSTAsi1r_-d8GKkzKHPw.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1254x1254&from=bu&cs=1254x0"
