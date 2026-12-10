@@ -248,7 +248,6 @@ export default function PricesPage() {
   const selectedTypeName = types.find((type) => String(type.id) === selectedType)?.name || ''
   const selectedBrandName = brands.find((brand) => String(brand.id) === selectedBrand)?.name || ''
   const selectedModelName = models.find((model) => String(model.id) === selectedModel)?.name || ''
-  const selectedTypeIcon = equipmentIcon(selectedTypeName)
 
   const filteredTypes = useMemo(() => {
     const query = typeSearch.trim().toLowerCase()
