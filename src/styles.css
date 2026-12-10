@@ -2490,46 +2490,137 @@ body { scroll-behavior: smooth; }
 }
 
 
-/* Responsive catalogue density: phones 2, tablets 4, desktop 5–6 products per row. */
+/* Каталог: плавно меняем плотность сетки без узких карточек. */
 @media (max-width: 767px) {
   .stock-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-  .stock-card-body {
-    padding: 12px;
-  }
-  .stock-card-body h3 {
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  .stock-card-price-row {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .stock-card-branch {
-    gap: 7px;
-  }
-  .stock-card-branch small {
-    font-size: 10px;
-  }
-  .stock-product-art.stock-photo-gallery,
-  .stock-product-art.stock-photo-gallery--empty {
-    aspect-ratio: 1 / 1;
-  }
+  .stock-card-body { padding: 12px; }
+  .stock-card-body h3 { font-size: 13px; line-height: 1.4; }
+  .stock-card-branch { gap: 7px; }
+  .stock-card-branch small { font-size: 10px; }
 }
-@media (min-width: 768px) and (max-width: 1199px) {
+@media (min-width: 768px) {
   .stock-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: clamp(14px, 1.35vw, 18px);
   }
-  .stock-card-body {
-    padding: 13px;
-  }
+  .stock-card-body { padding: clamp(13px, 1.25vw, 18px); }
 }
-@media (min-width: 1200px) {
-  .stock-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
-  }
+
+/* Резервируем одинаковую высоту под марку и название, чтобы цена начиналась на одном уровне. */
+.stock-card-brand { min-height: 20px; }
+.stock-card h3 {
+  display: -webkit-box;
+  height: 3.9em;
+  min-height: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-height: 1.3;
+}
+.stock-card-price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding-bottom: 12px;
+}
+.stock-card-price-row > b {
+  min-width: 0;
+  color: var(--violet-dark);
+  font-size: clamp(14px, 1.45vw, 20px);
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.stock-card-price-row > .stock-available,
+.stock-card-price-row > .stock-empty {
+  justify-self: end;
+  gap: 5px;
+  font-size: clamp(10px, .95vw, 14px);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.stock-card-price-row--long {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  row-gap: 3px;
+  min-height: 58px;
+}
+.stock-card-price-row--long > b { justify-self: start; }
+.stock-card-price-row--long > .stock-available,
+.stock-card-price-row--long > .stock-empty { justify-self: end; }
+
+@media (max-width: 380px) {
+  .stock-card-body { padding: 8px; }
+  .stock-card-price-row { gap: 3px; }
+  .stock-card-price-row > b { font-size: 12px; }
+  .stock-card-price-row > .stock-available,
+  .stock-card-price-row > .stock-empty { gap: 3px; font-size: 9px; }
+  .stock-card-price-row > .stock-available i,
+  .stock-card-price-row > .stock-empty i { width: 6px; height: 6px; }
+}
+
+/* Небольшие переходы при смене фото, выборе миниатюры и нажатии на элементы карточки. */
+.stock-card--interactive {
+  transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .22s ease;
+}
+.stock-photo-stage img.is-loaded {
+  animation: stock-photo-image-enter .3s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes stock-photo-image-enter {
+  from { opacity: 0; transform: translateX(9px) scale(.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.stock-photo-dots button {
+  transition: width .22s ease, background-color .22s ease, transform .22s ease;
+}
+.stock-photo-dots button:hover { transform: scale(1.25); }
+.stock-photo-dots button:active { transform: scale(.88); }
+.stock-photo-arrow:active {
+  transform: translateY(-50%) scale(.92);
+}
+.stock-product-modal__viewer > img.is-loaded {
+  animation: stock-modal-image-enter .3s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes stock-modal-image-enter {
+  from { opacity: 0; transform: scale(.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+.stock-product-modal__thumbnails button.is-active {
+  animation: stock-thumbnail-select .22s ease-out both;
+}
+@keyframes stock-thumbnail-select {
+  0% { transform: scale(.96); }
+  65% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+.stock-product-modal__close:active {
+  transform: rotate(0) scale(.92);
+}
+.stock-product-modal__is-closing { pointer-events: none; }
+.stock-product-modal.is-closing {
+  pointer-events: none;
+  animation: stock-modal-backdrop-out .19s ease-in both;
+}
+.stock-product-modal.is-closing .stock-product-modal__panel {
+  animation: stock-modal-panel-out .19s cubic-bezier(.4,0,.8,.2) both;
+}
+@keyframes stock-modal-backdrop-out {
+  to { opacity: 0; backdrop-filter: blur(0); }
+}
+@keyframes stock-modal-panel-out {
+  to { opacity: 0; transform: translateY(12px) scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stock-card--interactive,
+  .stock-photo-stage img,
+  .stock-photo-dots button,
+  .stock-product-modal__close,
+  .stock-product-modal__arrow,
+  .stock-product-modal__thumbnails button { animation: none !important; transition: none !important; }
 }
