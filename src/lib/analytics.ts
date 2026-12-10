@@ -111,7 +111,7 @@ export function trackEvent(event: AnalyticsEvent, pagePath: string, target?: str
     : ''
   const rawPage = pagePath.split('?')[0]
   const currentPage = hashRoute || rawPage
-  const allowedPages = ['/', '/prices', '/booking', '/status', '/accessories', '/parts', '/branches', '/privacy', '/consent', '/terms']
+  const allowedPages = ['/', '/prices', '/booking', '/status', '/accessories', '/parts', '/privacy', '/consent', '/terms']
   const normalizedPage = allowedPages.includes(currentPage) ? currentPage : '/'
 
   const payload = {
