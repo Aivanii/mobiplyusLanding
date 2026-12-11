@@ -160,6 +160,12 @@ export default function PartsPage() {
     return () => observer.disconnect()
   }, [hasMore, loading, loadingMore, error, offset, branch, activeSearch])
 
+  const sortedItems = useMemo(() => [...items].sort((a, b) => {
+    const aHasImage = (a.images || []).some((url) => typeof url === 'string' && /^https?:\\/\\//i.test(url))
+    const bHasImage = (b.images || []).some((url) => typeof url === 'string' && /^https?:\\/\\//i.test(url))
+    return Number(bHasImage) - Number(aHasImage) || Number(b.stock || 0) - Number(a.stock || 0)
+  }), [items])
+
   const availableBranches = useMemo(() => filterPublicFilials(branches), [branches])
 
   return (
@@ -203,7 +209,7 @@ export default function PartsPage() {
         ) : items.length ? (
           <>
             <div className="stock-grid">
-              {items.map((item, index) => (
+              {sortedItems.map((item, index) => (
                 <PartCard key={String(item.filial_id) + ':' + String(item.id)} item={item} index={index} />
               ))}
             </div>
