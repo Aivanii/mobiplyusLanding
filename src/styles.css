@@ -5198,7 +5198,15 @@ body, :root.dark body { background: var(--bg) !important; }
   grid-column: span 2;
   min-height: 136px;
   grid-template-columns: 58px minmax(0,1fr);
+  grid-template-rows: 1fr;
+  align-items: center;
   padding: 20px;
+}
+.price-page .repair-type-grid-inline .repair-type-card.is-featured .repair-type-card-icon {
+  grid-row: 1;
+}
+.price-page .repair-type-grid-inline .repair-type-card.is-featured strong {
+  align-self: center;
 }
 .price-page .repair-type-grid-inline .repair-type-card.is-featured .repair-type-card-icon {
   width: 58px;
