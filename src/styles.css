@@ -4822,3 +4822,53 @@ body, :root.dark body { background: var(--bg) !important; }
   color: var(--ink);
   font-weight: 800;
 }
+
+
+/* Full Mobi+ wordmark replaces the separate symbol and text lockup. */
+.brand-lockup {
+  width: 152px;
+  flex: 0 0 152px;
+  gap: 0;
+  justify-content: flex-start;
+}
+.brand-lockup .brand-logo-image--full {
+  display: block;
+  width: 150px;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 890 / 340;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 0;
+}
+.brand-lockup--footer {
+  width: 166px;
+  flex-basis: 166px;
+}
+.brand-lockup--footer .brand-logo-image--full {
+  width: 164px;
+}
+@media (max-width: 800px) {
+  .brand-lockup {
+    width: 132px;
+    flex-basis: 132px;
+  }
+  .brand-lockup .brand-logo-image--full { width: 130px; }
+  .brand-lockup--footer {
+    width: 152px;
+    flex-basis: 152px;
+  }
+  .brand-lockup--footer .brand-logo-image--full { width: 150px; }
+}
+@media (max-width: 600px) {
+  .brand-lockup {
+    width: 116px;
+    flex-basis: 116px;
+  }
+  .brand-lockup .brand-logo-image--full { width: 114px; }
+  .brand-lockup--footer {
+    width: 142px;
+    flex-basis: 142px;
+  }
+  .brand-lockup--footer .brand-logo-image--full { width: 140px; }
+}
