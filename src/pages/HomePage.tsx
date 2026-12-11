@@ -107,14 +107,10 @@ export default function HomePage() {
 
         <figure className="home-hero-visual">
           <img
-            src="https://images.unsplash.com/photo-1550041473-d296a3a8a18a?auto=format&fit=crop&fm=jpg&q=85&w=1900"
-            alt="Мастер аккуратно ремонтирует смартфон на рабочем месте"
+            src="/mobiplyusLanding/images/repair-technician.svg"
+            alt="Специалист ремонтирует электронную плату под микроскопом"
             fetchPriority="high"
           />
-          <figcaption>
-            <span>Внимание к деталям</span>
-            <span>Каждое устройство проходит проверку</span>
-          </figcaption>
         </figure>
       </section>
 
@@ -203,35 +199,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-workshop-band">
-        <div className="home-workshop-section page-container">
-        <div className="home-workshop-visual">
-          <img
-            src="https://images.unsplash.com/photo-1746005718007-2cc042848478?auto=format&fit=crop&fm=jpg&q=85&w=1600"
-            alt="Разобранный смартфон и компоненты на рабочем столе мастера"
-            loading="lazy"
-          />
-          <span>Работа с устройством — шаг за шагом</span>
+      <section className="home-process-section page-container">
+        <div className="home-section-intro">
+          <div>
+            <p className="home-kicker">Как проходит ремонт</p>
+            <h2>Понятно на каждом этапе</h2>
+          </div>
+          <p>Сначала выясняем причину неисправности, затем согласуем работы и проверяем устройство.</p>
         </div>
-        <div className="home-workshop-copy">
-          <p className="home-kicker">Как проходит ремонт</p>
-          <h2>Понятный процесс. Никаких сюрпризов.</h2>
-          <p className="home-workshop-lead">
-            Вы понимаете, что происходит с устройством: от приёма до проверки готового ремонта.
-          </p>
-          <ol className="home-repair-steps">
-            {repairSteps.map((step) => (
-              <li key={step.number}>
-                <span>{step.number}</span>
-                <div><strong>{step.title}</strong><p>{step.description}</p></div>
-              </li>
-            ))}
-          </ol>
-          <Link to="/booking" className="home-text-link" onClick={() => trackEvent('click', '/', 'booking_process')}>
-            Записаться в сервис <ArrowUpRight size={18} />
-          </Link>
-        </div>
-        </div>
+        <ol className="home-process-grid">
+          {repairSteps.map((step) => (
+            <li key={step.number}>
+              <span>{step.number}</span>
+              <strong>{step.title}</strong>
+              <p>{step.description}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="home-bottom-cta page-container">
