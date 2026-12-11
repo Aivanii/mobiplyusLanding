@@ -54,14 +54,7 @@
     <p class="code">404</p>
     <h1>Страница не найдена</h1>
     <p>Возможно, адрес изменился или страница больше не существует. Проверьте ссылку или вернитесь на главную.</p>
-    <a id="home-link" href="/mobiplyusLanding/">На главную</a>
+    <a href="/">На главную</a>
   </main>
-  <script>
-    (function () {
-      var projectBase = '/mobiplyusLanding/';
-      var homePath = window.location.pathname.indexOf(projectBase) === 0 ? projectBase : '/';
-      document.getElementById('home-link').setAttribute('href', homePath);
-    })();
-  </script>
 </body>
 </html>
