@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import { motion } from 'framer-motion'
 import {
-  ArrowLeft, ArrowUpRight, CalendarDays, Check, LoaderCircle, Search, SlidersHorizontal, Smartphone,
+  CalendarDays, Check, LoaderCircle, Search, SlidersHorizontal, Smartphone,
 } from 'lucide-react'
 import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
@@ -377,7 +377,7 @@ export default function PricesPage() {
                     <button key={type.id} type="button" className={`repair-type-card ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
                       <span className="repair-type-card-icon"><svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(type.name)} /></svg></span>
                       <strong>{type.name}</strong>
-                      <ArrowUpRight size={16} className="repair-type-card-arrow" />
+                      <span className="repair-type-card-action">Выбрать категорию</span>
                     </button>
                   ))}
                   {!filteredTypes.length && <div className="custom-picker-empty">Тип устройства не найден</div>}
@@ -390,7 +390,7 @@ export default function PricesPage() {
           {wizardStep === 2 && (
             <div className="repair-wizard-stage">
               <button type="button" className="repair-wizard-back" onClick={backToType}>
-                <ArrowLeft size={16} /> Назад к типу устройства
+                <span className="repair-wizard-back-step">Шаг 1</span><span>Изменить тип устройства</span>
               </button>
               <div className="price-stage-heading">
                 <span className="price-stage-kicker">Этап 2</span>
@@ -426,7 +426,7 @@ export default function PricesPage() {
           {wizardStep === 3 && (
             <div className="repair-wizard-stage">
               <button type="button" className="repair-wizard-back" onClick={backToBrands}>
-                <ArrowLeft size={16} /> Назад к брендам
+                <span className="repair-wizard-back-step">Шаг 2</span><span>Изменить бренд</span>
               </button>
               {selectedModel ? (
                 <div className="repair-wizard-selected">
@@ -449,8 +449,8 @@ export default function PricesPage() {
                   <div className="repair-model-list">
                     {loading.models ? <div className="custom-picker-empty"><LoaderCircle className="spin" size={18} /> Загружаем модели…</div> : models.length ? models.map((model) => (
                       <button key={model.id} type="button" className="repair-model-option" onClick={() => chooseModel(model)}>
-                        <span>{model.name}</span>
-                        <ArrowUpRight size={16} />
+                        <span className="repair-model-option-copy"><strong>{model.name}</strong><small>Модель устройства</small></span>
+                        <span className="repair-model-option-action">Выбрать</span>
                       </button>
                     )) : <div className="custom-picker-empty">Модели не найдены</div>}
                   </div>
