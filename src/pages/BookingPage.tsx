@@ -146,7 +146,7 @@ export default function BookingPage() {
 
                 <div className="form-section-label">Филиал и время</div>
                 <label className="field"><span className="field-label">Филиал *</span><CustomSelect value={form.filial_id} onChange={(value) => setForm((current) => ({ ...current, filial_id: value }))} options={filials.map((filial) => ({ value: String(filial.id), label: filial.name }))} placeholder="Выберите филиал" disabled={loadingData} /></label>
-                <label className="field"><span className="field-label">Дата и время *</span><div className="input-wrap"><CalendarDays size={16} /><input type="datetime-local" min={minDate} value={form.coming_date} onChange={update('coming_date')} required /></div><span className="field-hint">Время указывается по Новосибирску. Можно прийти в любое рабочее время — выбранное время нужно для планирования загрузки филиала.</span></label>
+                <label className="field"><span className="field-label">Дата и время *</span><div className="input-wrap input-wrap--datetime"><CalendarDays size={17} /><input type="datetime-local" min={minDate} value={form.coming_date} onChange={update('coming_date')} required /></div><span className="field-hint">Время указывается по Новосибирску. Можно прийти в любое рабочее время — выбранное время нужно для планирования загрузки филиала.</span></label>
 
                 <div className="honeypot" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></label></div>
                 <label className="booking-consent">
