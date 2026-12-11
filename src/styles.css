@@ -4387,3 +4387,14 @@ body, :root.dark body { background: var(--bg) !important; }
 .nav-link, .mobile-nav-link { border-radius: 9px !important; }
 .custom-select-menu, .custom-picker-panel, .mobile-menu { border-radius: 14px !important; }
 .home-hero-visual, .home-popular-image { border-radius: var(--radius-image); }
+
+
+/* The supplied workshop photo is framed above the lower ad strip. */
+.home-hero-visual { aspect-ratio: 16 / 9; }
+.home-hero-visual img { object-position: center top; }
+@media (max-width: 800px) {
+  .home-hero-visual { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 600px) {
+  .home-hero-visual { aspect-ratio: 16 / 9; }
+}
