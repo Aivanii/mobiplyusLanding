@@ -6357,3 +6357,37 @@ body, :root.dark body { background: var(--bg) !important; }
 :root:not(.dark) .home-workshop-band {
   box-shadow: 0 12px 34px rgba(28, 25, 36, .08);
 }
+
+/* A real not-found screen for unknown client-side routes. */
+.not-found-page {
+  min-height: min(62vh, 620px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 54px;
+}
+.not-found-code {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--violet);
+  font-size: clamp(66px, 11vw, 112px);
+  font-weight: 850;
+  line-height: .95;
+  letter-spacing: -.085em;
+}
+.not-found-page h1 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 760;
+  letter-spacing: -.045em;
+}
+.not-found-page p {
+  max-width: 520px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.not-found-page .button { min-width: 160px; }
