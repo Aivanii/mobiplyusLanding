@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Check, Smartphone } from 'lucide-react'
+import { ArrowUpRight, Smartphone } from 'lucide-react'
 import { trackEvent } from '../lib/analytics'
 import { api } from '../lib/api'
 import type { PopularModel } from '../lib/types'
