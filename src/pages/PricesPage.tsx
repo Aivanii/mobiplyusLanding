@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import { motion } from 'framer-motion'
 import {
-  ArrowLeft, ArrowUpRight, CalendarDays, Check, LoaderCircle, Search, SlidersHorizontal, Smartphone, X,
+  ArrowLeft, ArrowUpRight, CalendarDays, Check, LoaderCircle, Search, SlidersHorizontal, Smartphone,
 } from 'lucide-react'
 import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
@@ -129,21 +129,6 @@ export default function PricesPage() {
   const [modelSearch, setModelSearch] = useState(() => requestedModel)
   const [modelQuery, setModelQuery] = useState(() => requestedModel.trim())
   const [wizardStep, setWizardStep] = useState(1)
-  const [typeModalOpen, setTypeModalOpen] = useState(false)
-
-  useEffect(() => {
-    if (!typeModalOpen) return
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setTypeModalOpen(false)
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [typeModalOpen])
 
   useEffect(() => {
     let alive = true
@@ -291,7 +276,6 @@ export default function PricesPage() {
     setModelSearch('')
     setModelQuery('')
     setWizardStep(2)
-    setTypeModalOpen(false)
     setError('')
   }
 
@@ -316,7 +300,6 @@ export default function PricesPage() {
     setModelQuery('')
     setTypeSearch('')
     setWizardStep(1)
-    setTypeModalOpen(true)
     setError('')
   }
 
@@ -350,7 +333,7 @@ export default function PricesPage() {
     <div className={`inner-page page-container price-page `}>
       <PageIntro title="Цены на ремонт" description="Выберите тип устройства, бренд и модель, чтобы посмотреть доступные работы и их стоимость." />
 
-      <section className="price-explorer">
+      <section className="price-explorer price-explorer-single">
         <div className="explorer-sidebar repair-wizard">
           <div className="repair-wizard-heading">
             <div>
@@ -360,6 +343,13 @@ export default function PricesPage() {
             <span className="repair-wizard-count">{selectedModel ? '3 / 3' : selectedBrand ? '2 / 3' : selectedType ? '1 / 3' : '0 / 3'}</span>
           </div>
 
+          <div className="repair-wizard-selection" aria-label="Выбранные параметры">
+            <button type="button" className={selectedType ? 'is-selected' : 'is-current'} onClick={backToType}><span>Тип</span><strong>{selectedTypeName || 'Не выбран'}</strong></button>
+            <span className="repair-wizard-selection-divider">/</span>
+            <button type="button" className={selectedBrand ? 'is-selected' : wizardStep === 2 ? 'is-current' : ''} onClick={() => selectedType && backToBrands()} disabled={!selectedType}><span>Бренд</span><strong>{selectedBrandName || 'Не выбран'}</strong></button>
+            <span className="repair-wizard-selection-divider">/</span>
+            <button type="button" className={selectedModel ? 'is-selected' : wizardStep === 3 ? 'is-current' : ''} onClick={changeModel} disabled={!selectedBrand}><span>Модель</span><strong>{selectedModelName || 'Не выбрана'}</strong></button>
+          </div>
           <div className="repair-wizard-progress" aria-label="Прогресс выбора устройства">
             <div className="repair-wizard-progress-track">
               <span style={{ width: (selectedModel ? 100 : selectedBrand ? 66 : selectedType ? 33 : 0) + '%' }} />
@@ -376,10 +366,22 @@ export default function PricesPage() {
               <div className="repair-wizard-stage-icon"><Smartphone size={25} /></div>
               <h3>С чего начнём?</h3>
               <p>Выберите категорию техники, чтобы мы показали доступные бренды и модели.</p>
-              <button type="button" className="repair-wizard-primary" onClick={() => setTypeModalOpen(true)} disabled={loading.types}>
-                {loading.types ? 'Загружаем категории…' : 'Выбрать тип устройства'}
-                <ArrowUpRight size={17} />
-              </button>
+              <label className="brand-picker-search repair-wizard-search repair-type-inline-search">
+                <Search size={16} />
+                <input value={typeSearch} onChange={(event) => setTypeSearch(event.target.value)} placeholder="Найти тип устройства" />
+              </label>
+              {loading.types ? <LoadingLine label="Загружаем типы устройств" /> : (
+                <div className="repair-type-grid repair-type-grid-inline">
+                  {filteredTypes.map((type) => (
+                    <button key={type.id} type="button" className={`repair-type-card ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
+                      <span className="repair-type-card-icon"><svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(type.name)} /></svg></span>
+                      <strong>{type.name}</strong>
+                      <ArrowUpRight size={16} className="repair-type-card-arrow" />
+                    </button>
+                  ))}
+                  {!filteredTypes.length && <div className="custom-picker-empty">Тип устройства не найден</div>}
+                </div>
+              )}
               {error && <FormError>{error}</FormError>}
             </div>
           )}
@@ -389,10 +391,6 @@ export default function PricesPage() {
               <button type="button" className="repair-wizard-back" onClick={backToType}>
                 <ArrowLeft size={16} /> Назад к типу устройства
               </button>
-              <div className="repair-wizard-current">
-                <span>Выбранный тип</span>
-                <strong>{selectedTypeName}</strong>
-              </div>
               <div className="repair-wizard-stage-title">
                 <h3>Выберите бренд</h3>
                 <p>Найдите производителя по логотипу или названию.</p>
@@ -428,16 +426,8 @@ export default function PricesPage() {
               <button type="button" className="repair-wizard-back" onClick={backToBrands}>
                 <ArrowLeft size={16} /> Назад к брендам
               </button>
-              <div className="repair-wizard-current">
-                <span>Выбранный бренд</span>
-                <strong>{selectedBrandName}</strong>
-              </div>
               {selectedModel ? (
                 <div className="repair-wizard-selected">
-                  <div className="repair-wizard-selected-brand">
-                    <BrandMark name={selectedBrandName} large logoUrl={brands.find((brand) => String(brand.id) === selectedBrand)?.logo_url} />
-                    <span>{selectedBrandName}</span>
-                  </div>
                   <span className="repair-wizard-selected-label">Выбранная модель</span>
                   <strong>{selectedModelName || (details ? details.model : 'Загружаем модель…')}</strong>
                   {loading.details && <LoadingLine label="Загружаем прайс" />}
@@ -504,46 +494,7 @@ export default function PricesPage() {
         </div>
       </section>
 
-      {typeModalOpen && (
-        <div className="repair-type-modal-backdrop" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setTypeModalOpen(false)
-        }}>
-          <section className="repair-type-modal" role="dialog" aria-modal="true" aria-labelledby="repair-type-modal-title">
-            <div className="repair-type-modal-header">
-              <div>
-                <span className="repair-wizard-eyebrow">Шаг 1 из 3</span>
-                <h2 id="repair-type-modal-title">Что будем ремонтировать?</h2>
-                <p>Выберите тип устройства</p>
-              </div>
-              <button type="button" className="repair-type-modal-close" onClick={() => setTypeModalOpen(false)} aria-label="Закрыть окно">
-                <X size={20} />
-              </button>
-            </div>
-            <label className="brand-picker-search repair-type-search">
-              <Search size={17} />
-              <input value={typeSearch} onChange={(event) => setTypeSearch(event.target.value)} placeholder="Найти тип устройства" autoFocus />
-            </label>
-            <div className="repair-type-grid">
-              {filteredTypes.map((type) => (
-                <button
-                  key={type.id}
-                  type="button"
-                  className={`repair-type-card ${String(type.id) === selectedType ? 'is-selected' : ''}`}
-                  onClick={() => chooseType(type)}
-                >
-                  <span className="repair-type-card-icon">
-                    <svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(type.name)} /></svg>
-                  </span>
-                  <strong>{type.name}</strong>
-                  <ArrowUpRight size={16} className="repair-type-card-arrow" />
-                </button>
-              ))}
-              {!filteredTypes.length && <div className="custom-picker-empty">Тип устройства не найден</div>}
-            </div>
-            {error && <FormError>{error}</FormError>}
-          </section>
-        </div>
-      )}
+
     </div>
   )
 }
