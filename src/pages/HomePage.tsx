@@ -74,6 +74,7 @@ const repairSteps = [
 
 export default function HomePage() {
   const [popularModels, setPopularModels] = useState<PopularModel[]>(fallbackPopularModels)
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
     let alive = true
@@ -107,7 +108,7 @@ export default function HomePage() {
 
         <figure className="home-hero-visual">
           <img
-            src="/mobiplyusLanding/images/repair-technician.svg"
+            src={`${import.meta.env.BASE_URL}images/repair-technician-original.png`}
             alt="Специалист ремонтирует электронную плату под микроскопом"
             fetchPriority="high"
           />
@@ -176,14 +177,14 @@ export default function HomePage() {
               onClick={() => trackEvent('click', '/', 'price_model')}
             >
               <span className="home-popular-image">
-                {item.image_url ? (
+                {item.image_url && !failedImages[String(item.id)] ? (
                   <img
                     src={item.image_url}
                     alt={item.brand + ' ' + item.model}
                     loading="lazy"
                     decoding="async"
                     onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
-                    onError={(event) => { event.currentTarget.style.display = 'none' }}
+                    onError={() => setFailedImages((current) => ({ ...current, [String(item.id)]: true }))}
                   />
                 ) : <span className="home-popular-image-fallback"><Smartphone size={34} /></span>}
               </span>
