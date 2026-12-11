@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CalendarDays, ChevronDown, Menu, MessageCircle, MessagesSquare, Moon, Phone, Send, Sun, X } from 'lucide-react'
 import { LEGAL_OPERATOR } from '../lib/legal'
 import { trackEvent } from '../lib/analytics'
-import { BRAND_LOGO_URL } from '../lib/branding'
+import { BRAND_LOGO_DARK_URL, BRAND_LOGO_URL } from '../lib/branding'
 
 const links = [
   { to: '/', label: 'Главная' },
@@ -52,8 +52,7 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
     <header className="site-header">
       <div className="header-inner">
         <Link to="/" className="brand-lockup" onClick={closeMenu} aria-label="Моби+ — главная">
-          <span className="brand-symbol"><img className="brand-logo-image" src={BRAND_LOGO_URL} alt="Логотип Моби+" /></span>
-          <span className="brand-word">Моби<span>+</span></span>
+          <img className="brand-logo-image brand-logo-image--full" src={theme === 'dark' ? BRAND_LOGO_DARK_URL : BRAND_LOGO_URL} alt="Моби+" />
         </Link>
 
         <nav className="desktop-nav" aria-label="Основное меню">
@@ -92,14 +91,13 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
   )
 }
 
-export function Footer() {
+export function Footer({ theme }: { theme: Theme }) {
   return (
     <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-brand">
           <Link to="/" className="brand-lockup brand-lockup--footer">
-            <span className="brand-symbol"><img className="brand-logo-image" src={BRAND_LOGO_URL} alt="Логотип Моби+" /></span>
-            <span className="brand-word">Моби<span>+</span></span>
+            <img className="brand-logo-image brand-logo-image--full" src={theme === 'dark' ? BRAND_LOGO_DARK_URL : BRAND_LOGO_URL} alt="Моби+" />
           </Link>
           <p className="footer-note">Ремонтируем технику и помогаем<br />ей снова работать каждый день.</p>
           <div className="footer-contact">
