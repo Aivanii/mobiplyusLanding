@@ -14,6 +14,66 @@ import LegalPage from './pages/LegalPage'
 import AnalyticsConsentBanner from './components/AnalyticsConsentBanner'
 import { trackEvent } from './lib/analytics'
 
+const pageSeo: Record<string, { title: string; description: string }> = {
+  '/': {
+    title: 'Моби+ — ремонт смартфонов и техники',
+    description: 'Сервисный центр Моби+. Онлайн-запись на ремонт смартфонов и другой техники, цены на работы, проверка статуса заказа, аксессуары и запчасти.',
+  },
+  '/booking': {
+    title: 'Запись на ремонт — Моби+',
+    description: 'Оставьте онлайн-заявку на ремонт смартфона или другой техники в сервисном центре Моби+.',
+  },
+  '/prices': {
+    title: 'Цены на ремонт телефонов и техники — Моби+',
+    description: 'Подберите тип устройства, бренд и модель, чтобы посмотреть доступные работы и цены на ремонт.',
+  },
+  '/status': {
+    title: 'Проверить статус ремонта — Моби+',
+    description: 'Узнайте текущий статус заказа на ремонт устройства в сервисном центре Моби+.',
+  },
+  '/accessories': {
+    title: 'Аксессуары — Моби+',
+    description: 'Каталог аксессуаров и информация о наличии товаров в сервисном центре Моби+.',
+  },
+  '/parts': {
+    title: 'Запчасти — Моби+',
+    description: 'Каталог запчастей и проверка наличия деталей для ремонта техники в Моби+.',
+  },
+  '/privacy': {
+    title: 'Политика конфиденциальности — Моби+',
+    description: 'Информация об обработке и защите персональных данных пользователей сайта Моби+.',
+  },
+  '/consent': {
+    title: 'Согласие на обработку данных — Моби+',
+    description: 'Условия согласия на обработку персональных данных при использовании сайта Моби+.',
+  },
+  '/terms': {
+    title: 'Условия использования — Моби+',
+    description: 'Условия использования сайта и онлайн-сервисов Моби+.',
+  },
+}
+
+function updatePageSeo(pathname: string) {
+  const page = pageSeo[pathname] || pageSeo['/']
+  document.title = page.title
+
+  const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
+    let element = document.head.querySelector<HTMLMetaElement>(selector)
+    if (!element) {
+      element = document.createElement('meta')
+      element.setAttribute(attribute, key)
+      document.head.appendChild(element)
+    }
+    element.content = content
+  }
+
+  setMeta('meta[name="description"]', 'name', 'description', page.description)
+  setMeta('meta[property="og:title"]', 'property', 'og:title', page.title)
+  setMeta('meta[property="og:description"]', 'property', 'og:description', page.description)
+  setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', page.title)
+  setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', page.description)
+}
+
 const getSystemTheme = (): Theme => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
 function getInitialThemeMode(): ThemeMode {
@@ -24,6 +84,7 @@ function getInitialThemeMode(): ThemeMode {
 function AnalyticsTracker() {
   const location = useLocation()
   useEffect(() => {
+    updatePageSeo(location.pathname)
     trackEvent('page_view', location.pathname)
   }, [location.pathname])
   return null
