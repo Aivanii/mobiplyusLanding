@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Theme, ThemeMode } from './lib/types'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { Header, Footer } from './components/SiteShell'
 import HomePage from './pages/HomePage'
@@ -54,7 +54,7 @@ const pageSeo: Record<string, { title: string; description: string }> = {
 }
 
 function updatePageSeo(pathname: string) {
-  const page = pageSeo[pathname] || pageSeo['/']
+  const page = pageSeo[pathname] || { title: 'Страница не найдена — Моби+', description: 'Запрошенная страница не найдена. Вернитесь на главную страницу Моби+.' }
   document.title = page.title
 
   const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
@@ -98,6 +98,17 @@ function RouteMotion({ children }: { children: ReactNode }) {
         {children}
       </motion.main>
     </AnimatePresence>
+  )
+}
+
+function NotFoundPage() {
+  return (
+    <div className="inner-page page-container not-found-page">
+      <span className="not-found-code">404</span>
+      <h1>Страница не найдена</h1>
+      <p>Возможно, адрес изменился или страница больше не существует. Проверьте ссылку или вернитесь на главную.</p>
+      <Link to="/" className="button button-primary">На главную</Link>
+    </div>
   )
 }
 
@@ -151,7 +162,7 @@ export default function App() {
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/consent" element={<LegalPage kind="consent" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </RouteMotion>
       <Footer theme={theme} />
