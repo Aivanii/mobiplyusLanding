@@ -4254,3 +4254,5 @@ body, :root.dark body { background: var(--bg) !important; }
   .home-process-grid li { min-height: 0; }
   .home-process-grid li > span { margin-bottom: 8px; }
 }
+
+:root { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
