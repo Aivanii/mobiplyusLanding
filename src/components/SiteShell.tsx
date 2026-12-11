@@ -150,9 +150,9 @@ export function CustomSelect({ value, options, onChange, placeholder = 'Выбе
   leading?: ReactNode
 }) {
   const [open, setOpen] = useState(false)
-  const rootRef = React.useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
   const selected = options.find((option) => option.value === value)
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) return
     const close = (event: MouseEvent) => { if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false) }
     const keydown = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
