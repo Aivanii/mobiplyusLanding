@@ -4256,3 +4256,134 @@ body, :root.dark body { background: var(--bg) !important; }
 }
 
 :root { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+
+/* Follow-up fixes: keep the device pickers visible and keep the sidebar compact. */
+.price-page .price-explorer {
+  overflow: visible !important;
+  align-items: start;
+}
+.price-page .explorer-sidebar {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+.price-page .price-results {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  align-self: stretch;
+}
+.price-page .custom-device-field {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+}
+.price-page .custom-device-field.is-open {
+  z-index: 140 !important;
+}
+.price-page .custom-picker-panel {
+  z-index: 141 !important;
+  max-height: min(460px, calc(100vh - 220px));
+}
+.price-page .custom-picker-options,
+.price-page .model-picker-options {
+  max-height: min(390px, calc(100vh - 300px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.price-page .brand-picker {
+  max-height: 420px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: auto;
+}
+
+/* Accessory and spare-part images use an exact square viewport on every screen. */
+.stock-product-art.stock-photo-gallery,
+.stock-product-art.stock-photo-gallery--empty {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: hidden;
+}
+.stock-photo-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px 42px 32px !important;
+  background: #fff;
+}
+.stock-photo-stage img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+.stock-photo-loading-state,
+.stock-photo-unavailable { inset: 18px 42px 32px !important; }
+.stock-product-art.stock-photo-gallery--empty { display: grid; place-items: center; }
+@media (max-width: 560px) {
+  .stock-product-art.stock-photo-gallery,
+  .stock-product-art.stock-photo-gallery--empty {
+    max-height: none !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+  .stock-photo-stage { padding: 14px 38px 28px !important; }
+  .stock-photo-loading-state,
+  .stock-photo-unavailable { inset: 14px 38px 28px !important; }
+}
+
+/* Softer, rounded visual language shared by all pages. */
+:root {
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-image: 14px;
+}
+:root.dark {
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-image: 14px;
+}
+.stock-card,
+.status-form-card, .status-empty-card, .status-result-card,
+.booking-form-panel, .booking-branch-card, .booking-assurance,
+.parts-intro-card, .stock-toolbar, .stock-empty-state, .legal-document,
+.price-explorer, .home-popular-card, .home-process-grid li, .home-bottom-cta {
+  border-radius: var(--radius-card) !important;
+  box-shadow: 0 3px 14px rgba(24, 22, 32, .035);
+}
+:root.dark .stock-card,
+:root.dark .status-form-card, :root.dark .status-empty-card, :root.dark .status-result-card,
+:root.dark .booking-form-panel, :root.dark .booking-branch-card, :root.dark .booking-assurance,
+:root.dark .parts-intro-card, :root.dark .stock-toolbar, :root.dark .stock-empty-state,
+:root.dark .legal-document, :root.dark .price-explorer, :root.dark .home-popular-card,
+:root.dark .home-process-grid li, :root.dark .home-bottom-cta {
+  box-shadow: 0 3px 16px rgba(0, 0, 0, .12);
+}
+.stock-photo-gallery { border-radius: var(--radius-image) var(--radius-image) 0 0; }
+.stock-photo-stage { border-radius: inherit; }
+.stock-photo-loading-state, .stock-photo-unavailable { border-radius: 10px; }
+.stock-card--interactive:hover,
+.home-popular-card:hover { transform: translateY(-2px); }
+.input-wrap, .select-wrap, .plain-textarea, .stock-search, .stock-branch-select,
+.price-search, .price-model-search, .custom-select-trigger, .custom-picker-trigger,
+.selected-brand-pill, .custom-picker-search, .brand-picker-search {
+  border-radius: var(--radius-control) !important;
+}
+.button, .button-primary, .button-quiet, .home-primary-button, .header-book,
+.theme-toggle, .mobile-menu-button {
+  border-radius: 10px !important;
+}
+.nav-link, .mobile-nav-link { border-radius: 9px !important; }
+.custom-select-menu, .custom-picker-panel, .mobile-menu { border-radius: 14px !important; }
+.home-hero-visual, .home-popular-image { border-radius: var(--radius-image); }
