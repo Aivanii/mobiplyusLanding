@@ -4872,3 +4872,87 @@ body, :root.dark body { background: var(--bg) !important; }
   }
   .brand-lockup--footer .brand-logo-image--full { width: 140px; }
 }
+
+
+/* A single wide device and price workspace. */
+.price-page .price-explorer-single {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden !important;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 5px 24px rgba(28,24,38,.055);
+}
+.price-page .price-explorer-single .explorer-sidebar.repair-wizard {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 34px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.repair-wizard-selection {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 20px;
+}
+.repair-wizard-selection button {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.repair-wizard-selection button:disabled { opacity: .55; cursor: default; }
+.repair-wizard-selection button.is-selected { border-color: rgba(118,85,199,.34); }
+.repair-wizard-selection button.is-current { border-color: var(--violet); background: var(--violet-soft); }
+.repair-wizard-selection button span { color: var(--muted); font-size: 11px; }
+.repair-wizard-selection button strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.repair-wizard-selection-divider { align-self: center; color: var(--muted-light); }
+.price-page .repair-wizard-progress { margin: 18px 0 22px; }
+.price-page .repair-type-inline-search { max-width: 440px; }
+.price-page .repair-type-grid-inline {
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  max-height: 430px;
+  overflow: auto;
+  padding: 2px 3px 4px 0;
+}
+.price-page .repair-type-grid-inline .repair-type-card { min-height: 104px; }
+.price-page .price-results {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 34px);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.price-page .price-results .price-waiting { min-height: 130px; }
+@media (max-width: 600px) {
+  .price-page .price-explorer-single .explorer-sidebar.repair-wizard,
+  .price-page .price-results { padding: 18px; }
+  .repair-wizard-selection { gap: 5px; }
+  .repair-wizard-selection button { padding: 9px 7px; }
+  .repair-wizard-selection button strong { font-size: 11px; }
+  .repair-wizard-selection button span { font-size: 10px; }
+  .repair-wizard-selection-divider { font-size: 11px; }
+  .price-page .repair-type-grid-inline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
