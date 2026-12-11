@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aivanii.github.io/mobiplyusLanding/sitemap.xml
