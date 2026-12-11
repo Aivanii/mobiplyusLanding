@@ -136,7 +136,7 @@ export default function HomePage() {
             <p className="home-kicker">Все возможности Mobi+</p>
             <h2>Выберите нужный раздел</h2>
           </div>
-          <p>Запись, проверка заказа, цены и каталоги — без лишних переходов.</p>
+          <p>Запись, проверка заказа, цены и каталоги — в одном месте.</p>
         </div>
         <div className="home-service-list">
           {actions.map((action) => (
