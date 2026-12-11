@@ -340,32 +340,33 @@ export default function PricesPage() {
               <span className="repair-wizard-eyebrow">Подбор устройства</span>
               <h2>Выберите устройство</h2>
             </div>
-            <span className="repair-wizard-count">{selectedModel ? '3 / 3' : selectedBrand ? '2 / 3' : selectedType ? '1 / 3' : '0 / 3'}</span>
+            <span className="repair-wizard-count">Шаг {wizardStep} из 3</span>
           </div>
 
-          <div className="repair-wizard-selection" aria-label="Выбранные параметры">
-            <button type="button" className={selectedType ? 'is-selected' : 'is-current'} onClick={backToType}><span>Тип</span><strong>{selectedTypeName || 'Не выбран'}</strong></button>
-            <span className="repair-wizard-selection-divider">/</span>
-            <button type="button" className={selectedBrand ? 'is-selected' : wizardStep === 2 ? 'is-current' : ''} onClick={() => selectedType && backToBrands()} disabled={!selectedType}><span>Бренд</span><strong>{selectedBrandName || 'Не выбран'}</strong></button>
-            <span className="repair-wizard-selection-divider">/</span>
-            <button type="button" className={selectedModel ? 'is-selected' : wizardStep === 3 ? 'is-current' : ''} onClick={changeModel} disabled={!selectedBrand}><span>Модель</span><strong>{selectedModelName || 'Не выбрана'}</strong></button>
-          </div>
-          <div className="repair-wizard-progress" aria-label="Прогресс выбора устройства">
-            <div className="repair-wizard-progress-track">
-              <span style={{ width: (selectedModel ? 100 : selectedBrand ? 66 : selectedType ? 33 : 0) + '%' }} />
-            </div>
-            <div className="repair-wizard-progress-labels">
-              <span className={selectedType ? 'is-done' : wizardStep === 1 ? 'is-current' : ''}>Тип</span>
-              <span className={selectedBrand ? 'is-done' : wizardStep === 2 ? 'is-current' : ''}>Бренд</span>
-              <span className={selectedModel ? 'is-done' : wizardStep === 3 ? 'is-current' : ''}>Модель</span>
-            </div>
-          </div>
+          <nav className="price-stepper" aria-label="Этапы выбора устройства">
+            <button type="button" className={wizardStep === 1 ? 'is-current' : selectedType ? 'is-done' : ''} onClick={backToType}>
+              <span className="price-step-number">{selectedType ? <Check size={14} /> : '1'}</span>
+              <span className="price-step-copy"><strong>Тип устройства</strong><small>{selectedTypeName || 'Выберите категорию'}</small></span>
+            </button>
+            <span className="price-step-connector" />
+            <button type="button" className={wizardStep === 2 ? 'is-current' : selectedBrand ? 'is-done' : ''} onClick={() => selectedType && backToBrands()} disabled={!selectedType}>
+              <span className="price-step-number">{selectedBrand ? <Check size={14} /> : '2'}</span>
+              <span className="price-step-copy"><strong>Бренд</strong><small>{selectedBrandName || 'Выберите бренд'}</small></span>
+            </button>
+            <span className="price-step-connector" />
+            <button type="button" className={wizardStep === 3 ? 'is-current' : selectedModel ? 'is-done' : ''} onClick={changeModel} disabled={!selectedBrand}>
+              <span className="price-step-number">{selectedModel ? <Check size={14} /> : '3'}</span>
+              <span className="price-step-copy"><strong>Модель</strong><small>{selectedModelName || 'Выберите модель'}</small></span>
+            </button>
+          </nav>
 
           {wizardStep === 1 && (
             <div className="repair-wizard-stage repair-wizard-start">
-              <div className="repair-wizard-stage-icon"><Smartphone size={25} /></div>
-              <h3>С чего начнём?</h3>
-              <p>Выберите категорию техники, чтобы мы показали доступные бренды и модели.</p>
+              <div className="price-stage-heading">
+                <span className="price-stage-kicker">Этап 1</span>
+                <h3>Какое устройство нужно отремонтировать?</h3>
+                <p>Сначала выберите категорию техники — затем мы покажем подходящие бренды и модели.</p>
+              </div>
               <label className="brand-picker-search repair-wizard-search repair-type-inline-search">
                 <Search size={16} />
                 <input value={typeSearch} onChange={(event) => setTypeSearch(event.target.value)} placeholder="Найти тип устройства" />
@@ -391,9 +392,10 @@ export default function PricesPage() {
               <button type="button" className="repair-wizard-back" onClick={backToType}>
                 <ArrowLeft size={16} /> Назад к типу устройства
               </button>
-              <div className="repair-wizard-stage-title">
-                <h3>Выберите бренд</h3>
-                <p>Найдите производителя по логотипу или названию.</p>
+              <div className="price-stage-heading">
+                <span className="price-stage-kicker">Этап 2</span>
+                <h3>Какого бренда ваше устройство?</h3>
+                <p>Выберите производителя из списка или воспользуйтесь поиском.</p>
               </div>
               {loading.brands ? <LoadingLine label="Загружаем бренды" /> : brands.length ? (
                 <>
@@ -435,9 +437,10 @@ export default function PricesPage() {
                 </div>
               ) : (
                 <>
-                  <div className="repair-wizard-stage-title">
-                    <h3>Выберите модель</h3>
-                    <p>Начните вводить название или найдите модель в списке.</p>
+                  <div className="price-stage-heading">
+                    <span className="price-stage-kicker">Этап 3</span>
+                    <h3>Уточните модель устройства</h3>
+                    <p>Введите название модели или выберите её из списка.</p>
                   </div>
                   <label className="custom-picker-search repair-wizard-search">
                     <Search size={16} />
@@ -457,7 +460,7 @@ export default function PricesPage() {
           )}
         </div>
         <div className="price-results">
-          <div className="results-top"><div><h3>{details ? `${details.brand} ${details.model}` : 'Стоимость работ'}</h3></div></div>
+          <div className="results-top"><div><span className="price-results-kicker">Прайс-лист</span><h3>{details ? `${details.brand} ${details.model}` : 'Стоимость ремонта'}</h3><p>{details ? 'Доступные услуги и актуальные цены для выбранной модели.' : 'После выбора модели здесь появится список работ и их стоимость.'}</p></div></div>
           {error && <FormError>{error}</FormError>}
           {loading.details ? <div className="price-loading"><LoaderCircle className="spin" size={24} /><span>Собираем актуальные цены...</span></div> : details ? (
             <>
