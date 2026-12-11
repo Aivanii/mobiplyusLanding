@@ -6269,3 +6269,91 @@ body, :root.dark body { background: var(--bg) !important; }
 :root.dark .home-bottom-cta {
   background: var(--surface) !important;
 }
+
+/* Light theme: soft lavender atmosphere with crisp white content surfaces. */
+:root:not(.dark) {
+  --bg: #f6f5fb;
+  --surface: #ffffff;
+  --surface-soft: #efedf7;
+  --line: #e6e2ef;
+  --violet-soft: #efebf8;
+  --card-shadow: 0 6px 22px rgba(48, 37, 79, .055);
+  --card-shadow-hover: 0 12px 30px rgba(48, 37, 79, .09);
+}
+
+:root:not(.dark) body {
+  background:
+    radial-gradient(ellipse at 7% 0%, rgba(128, 99, 194, .09), transparent 34rem),
+    radial-gradient(ellipse at 94% 24%, rgba(173, 160, 207, .08), transparent 30rem),
+    linear-gradient(180deg, #fbfaff 0%, #f5f4fa 56%, #f8f7fb 100%) !important;
+  background-attachment: fixed !important;
+}
+
+:root:not(.dark) .app-shell {
+  background: transparent !important;
+}
+
+:root:not(.dark) .site-header {
+  background: rgba(255, 255, 255, .9) !important;
+  border-bottom-color: rgba(115, 91, 158, .13);
+  box-shadow: 0 3px 18px rgba(42, 33, 66, .035);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+:root:not(.dark) .home-popular-band {
+  background: linear-gradient(180deg, #f0eef7 0%, #f5f4fa 100%) !important;
+}
+
+:root:not(.dark) .home-popular-card,
+:root:not(.dark) .home-process-grid li,
+:root:not(.dark) .home-service-list,
+:root:not(.dark) .stock-toolbar,
+:root:not(.dark) .stock-card,
+:root:not(.dark) .status-form-card,
+:root:not(.dark) .status-empty-card,
+:root:not(.dark) .status-result-card,
+:root:not(.dark) .status-help-row,
+:root:not(.dark) .booking-form-panel,
+:root:not(.dark) .booking-branch-card,
+:root:not(.dark) .booking-assurance,
+:root:not(.dark) .parts-intro-card,
+:root:not(.dark) .legal-document {
+  border-color: var(--line);
+  box-shadow: 0 5px 20px rgba(48, 37, 79, .045);
+}
+
+:root:not(.dark) .home-service-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+}
+
+:root:not(.dark) .home-service-link:hover {
+  background: #f7f5fb;
+}
+
+:root:not(.dark) .home-bottom-cta {
+  border-color: #e3dcef;
+  background: #f0edf7 !important;
+}
+
+:root:not(.dark) .home-popular-image,
+:root:not(.dark) .home-popular-image-fallback {
+  background: #f1eff7 !important;
+}
+
+:root:not(.dark) .home-popular-card:hover {
+  border-color: #d7cdea;
+  box-shadow: 0 10px 26px rgba(48, 37, 79, .075);
+}
+
+:root:not(.dark) .home-proof-strip {
+  border-top-color: #e3dfeb;
+  border-bottom-color: #e3dfeb;
+}
+
+:root:not(.dark) .home-workshop-band {
+  box-shadow: 0 12px 34px rgba(28, 25, 36, .08);
+}
