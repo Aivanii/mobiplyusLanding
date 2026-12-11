@@ -5181,3 +5181,100 @@ body, :root.dark body { background: var(--bg) !important; }
 @media(prefers-reduced-motion:reduce){
 .price-page .repair-type-grid-inline .repair-type-card,.price-page .repair-type-grid-inline .repair-type-card::before,.price-page .repair-model-option,.price-page .repair-brand-choice{transition:none}
 }
+
+
+/* Final refinements for device and brand priority, plus full-width model choices. */
+.price-page .repair-model-list {
+  width: 100%;
+  max-width: none;
+}
+.price-page .repair-model-option {
+  width: 100%;
+}
+.price-page .repair-type-card-action::after {
+  content: none;
+}
+.price-page .repair-type-grid-inline .repair-type-card.is-featured {
+  grid-column: span 2;
+  min-height: 136px;
+  grid-template-columns: 58px minmax(0,1fr);
+  padding: 20px;
+}
+.price-page .repair-type-grid-inline .repair-type-card.is-featured .repair-type-card-icon {
+  width: 58px;
+  height: 58px;
+  flex-basis: 58px;
+  border-radius: 16px;
+}
+.price-page .repair-type-grid-inline .repair-type-card.is-featured .device-type-icon {
+  width: 33px;
+  height: 33px;
+}
+.price-page .repair-type-grid-inline .repair-type-card.is-featured strong {
+  font-size: 17px;
+}
+.price-page .repair-brand-choice.is-featured {
+  grid-column: span 2;
+  min-height: 116px;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  text-align: left;
+}
+.price-page .repair-brand-choice.is-featured .brand-mark {
+  width: 58px;
+  height: 58px;
+  flex-basis: 58px;
+  border-radius: 14px;
+}
+.price-page .repair-brand-choice.is-featured .brand-mark img {
+  width: 44px;
+  height: 44px;
+}
+.price-page .repair-brand-choice.is-featured > span:not(.brand-mark) {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 750;
+}
+.price-page .repair-brand-choice.is-featured > svg:last-child {
+  position: static;
+  flex: 0 0 auto;
+}
+@media (max-width: 680px) {
+  .price-page .repair-type-grid-inline .repair-type-card.is-featured {
+    grid-column: span 2;
+    min-height: 112px;
+    grid-template-columns: 46px minmax(0,1fr);
+    padding: 13px;
+  }
+  .price-page .repair-type-grid-inline .repair-type-card.is-featured .repair-type-card-icon {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+  .price-page .repair-type-grid-inline .repair-type-card.is-featured .device-type-icon {
+    width: 27px;
+    height: 27px;
+  }
+  .price-page .repair-type-grid-inline .repair-type-card.is-featured strong {
+    font-size: 14px;
+  }
+  .price-page .repair-brand-choice.is-featured {
+    grid-column: span 3;
+    min-height: 88px;
+    padding: 12px 14px;
+  }
+  .price-page .repair-brand-choice.is-featured .brand-mark {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+  .price-page .repair-brand-choice.is-featured .brand-mark img {
+    width: 36px;
+    height: 36px;
+  }
+  .price-page .repair-brand-choice.is-featured > span:not(.brand-mark) {
+    font-size: 14px;
+  }
+}
