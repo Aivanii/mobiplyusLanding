@@ -103,11 +103,6 @@ export default function HomePage() {
               Посмотреть цены <ArrowUpRight size={17} />
             </Link>
           </div>
-          <div className="home-hero-points">
-            <span><Check size={16} /> Диагностика</span>
-            <span><Check size={16} /> Согласование стоимости</span>
-            <span><Check size={16} /> Проверка перед выдачей</span>
-          </div>
         </div>
 
         <figure className="home-hero-visual">
@@ -123,13 +118,28 @@ export default function HomePage() {
         </figure>
       </section>
 
+      <section className="home-proof-strip page-container" aria-label="Наш подход к ремонту">
+        <div className="home-proof-item">
+          <span>01</span>
+          <div><strong>Сначала диагностика</strong><p>Разбираемся в причине неисправности.</p></div>
+        </div>
+        <div className="home-proof-item">
+          <span>02</span>
+          <div><strong>Стоимость до начала работ</strong><p>Согласуем объём ремонта и цену заранее.</p></div>
+        </div>
+        <div className="home-proof-item">
+          <span>03</span>
+          <div><strong>Проверка перед выдачей</strong><p>Убеждаемся, что устройство работает корректно.</p></div>
+        </div>
+      </section>
+
       <section className="home-service-section page-container">
         <div className="home-section-intro">
           <div>
-            <p className="home-kicker">Сервисы Mobi+</p>
-            <h2>Чем можем помочь</h2>
+            <p className="home-kicker">Все возможности Mobi+</p>
+            <h2>Выберите нужный раздел</h2>
           </div>
-          <p>Основные услуги и полезные инструменты — в одном месте.</p>
+          <p>Запись, проверка заказа, цены и каталоги — без лишних переходов.</p>
         </div>
         <div className="home-service-list">
           {actions.map((action) => (
@@ -150,7 +160,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-popular-section page-container">
+      <section className="home-popular-band">
+        <div className="home-popular-section page-container">
         <div className="home-section-intro home-popular-heading">
           <div>
             <p className="home-kicker">Стоимость работ</p>
@@ -189,9 +200,11 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="home-workshop-section page-container">
+      <section className="home-workshop-band">
+        <div className="home-workshop-section page-container">
         <div className="home-workshop-visual">
           <img
             src="https://images.unsplash.com/photo-1746005718007-2cc042848478?auto=format&fit=crop&fm=jpg&q=85&w=1600"
@@ -217,6 +230,7 @@ export default function HomePage() {
           <Link to="/booking" className="home-text-link" onClick={() => trackEvent('click', '/', 'booking_process')}>
             Записаться в сервис <ArrowUpRight size={18} />
           </Link>
+        </div>
         </div>
       </section>
 
