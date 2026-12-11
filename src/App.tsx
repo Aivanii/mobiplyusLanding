@@ -93,7 +93,7 @@ export default function App() {
           <Route path="*" element={<HomePage />} />
         </Routes>
       </RouteMotion>
-      <Footer />
+      <Footer theme={theme} />
       <AnalyticsConsentBanner />
       </div>
     </MotionConfig>
