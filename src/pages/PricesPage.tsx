@@ -132,6 +132,15 @@ export default function PricesPage() {
   const [typeModalOpen, setTypeModalOpen] = useState(false)
 
   useEffect(() => {
+    if (!typeModalOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setTypeModalOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [typeModalOpen])
+
+  useEffect(() => {
     let alive = true
     api.getEquipmentTypes().then((result) => {
       if (!alive) return
