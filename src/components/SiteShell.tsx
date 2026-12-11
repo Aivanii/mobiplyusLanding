@@ -1,12 +1,11 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Theme, ThemeMode } from '../lib/types'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CalendarDays, Menu, MessageCircle, MessagesSquare, Moon, Phone, Send, Sun, X } from 'lucide-react'
+import { CalendarDays, ChevronDown, Menu, MessageCircle, MessagesSquare, Moon, Phone, Send, Sun, X } from 'lucide-react'
 import { LEGAL_OPERATOR } from '../lib/legal'
 import { trackEvent } from '../lib/analytics'
-import { openAnalyticsSettings } from './AnalyticsConsentBanner'
 import { BRAND_LOGO_URL } from '../lib/branding'
 
 const links = [
@@ -122,7 +121,6 @@ export function Footer() {
             <Link to="/privacy">Политика обработки данных</Link>
             <Link to="/consent">Согласие на обработку данных</Link>
             <Link to="/terms">Правила использования сайта</Link>
-            <button type="button" className="footer-settings-button" onClick={openAnalyticsSettings}>Настройки статистики</button>
           </div>
           <div className="footer-social-links">
             <span className="footer-label">Мы на связи</span>
@@ -142,6 +140,35 @@ export function Footer() {
 }
 
 interface PageIntroProps { title: ReactNode; description?: string }
+
+export function CustomSelect({ value, options, onChange, placeholder = 'Выберите вариант', disabled = false, leading }: {
+  value: string
+  options: { value: string; label: string }[]
+  onChange: (value: string) => void
+  placeholder?: string
+  disabled?: boolean
+  leading?: ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const selected = options.find((option) => option.value === value)
+  React.useEffect(() => {
+    if (!open) return
+    const close = (event: MouseEvent) => { if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false) }
+    const keydown = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', close)
+    document.addEventListener('keydown', keydown)
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', keydown) }
+  }, [open])
+  return <div className={`custom-select ${open ? 'is-open' : ''}`} ref={rootRef}>
+    <button type="button" className="custom-select-trigger" aria-haspopup="listbox" aria-expanded={open} disabled={disabled} onClick={() => setOpen((current) => !current)}>
+      {leading && <span className="custom-select-leading">{leading}</span>}
+      <span className={`custom-select-value ${selected ? '' : 'is-placeholder'}`}>{selected?.label || placeholder}</span>
+      <ChevronDown size={16} className="custom-select-chevron" />
+    </button>
+    {open && <div className="custom-select-menu" role="listbox">{options.map((option) => <button type="button" role="option" aria-selected={option.value === value} key={option.value} className={`custom-select-option ${option.value === value ? 'is-selected' : ''}`} onClick={() => { onChange(option.value); setOpen(false) }}><span>{option.label}</span>{option.value === value && <span className="custom-select-check">✓</span>}</button>)}</div>}
+  </div>
+}
 
 export function PageIntro({ title, description }: PageIntroProps) {
   return (
