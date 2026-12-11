@@ -107,7 +107,7 @@ export default function HomePage() {
 
         <figure className="home-hero-visual">
           <img
-            src="/mobiplyusLanding/images/repair-technician.png"
+            src="/mobiplyusLanding/images/repair-technician.svg"
             alt="Специалист ремонтирует электронную плату под микроскопом"
             fetchPriority="high"
           />
