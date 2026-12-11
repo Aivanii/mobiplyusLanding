@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Theme, ThemeMode } from '../lib/types'
 import { Link, NavLink, useLocation } from 'react-router-dom'
