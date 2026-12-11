@@ -75,12 +75,6 @@ export default function BookingPage() {
     setForm((current) => ({ ...current, [key]: value }))
   }
 
-  const updateEquipmentType = (event: ChangeEvent<HTMLSelectElement>) => {
-    setPriceBrandId('')
-    setPriceModelId('')
-    setForm((current) => ({ ...current, equipment_type: event.target.value, device_model: '' }))
-  }
-
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError('')
