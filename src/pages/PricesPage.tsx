@@ -373,11 +373,10 @@ export default function PricesPage() {
               </label>
               {loading.types ? <LoadingLine label="Загружаем типы устройств" /> : (
                 <div className="repair-type-grid repair-type-grid-inline">
-                  {filteredTypes.map((type) => (
-                    <button key={type.id} type="button" className={`repair-type-card ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
+                  {[...filteredTypes].sort((a, b) => Number(isFeaturedType(b.name)) - Number(isFeaturedType(a.name))).map((type) => (
+                    <button key={type.id} type="button" className={`repair-type-card ${isFeaturedType(type.name) ? 'is-featured' : ''} ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
                       <span className="repair-type-card-icon"><svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(type.name)} /></svg></span>
                       <strong>{type.name}</strong>
-                      <span className="repair-type-card-action">Выбрать категорию</span>
                     </button>
                   ))}
                   {!filteredTypes.length && <div className="custom-picker-empty">Тип устройства не найден</div>}
@@ -404,11 +403,11 @@ export default function PricesPage() {
                     <input value={brandSearch} onChange={(event) => setBrandSearch(event.target.value)} placeholder="Найти бренд" />
                   </label>
                   <div className="brand-picker repair-brand-grid">
-                    {filteredBrands.map((brand, index) => (
+                    {[...filteredBrands].sort((a, b) => Number(isFeaturedBrand(b.name, selectedTypeName)) - Number(isFeaturedBrand(a.name, selectedTypeName))).map((brand, index) => (
                       <button
                         key={brand.id}
                         type="button"
-                        className={`brand-choice repair-brand-choice ${String(brand.id) === selectedBrand ? 'is-selected' : ''}`}
+                        className={`brand-choice repair-brand-choice ${isFeaturedBrand(brand.name, selectedTypeName) ? 'is-featured' : ''} ${String(brand.id) === selectedBrand ? 'is-selected' : ''}`}
                         onClick={() => chooseBrand(brand)}
                       >
                         <BrandMark name={brand.name} index={index} logoUrl={brand.logo_url} />
