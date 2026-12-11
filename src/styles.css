@@ -4398,3 +4398,417 @@ body, :root.dark body { background: var(--bg) !important; }
 @media (max-width: 600px) {
   .home-hero-visual { aspect-ratio: 16 / 9; }
 }
+
+
+/* Step-by-step device selection for the repair price list. */
+.price-page .price-explorer {
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  overflow: visible !important;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.price-page .explorer-sidebar.repair-wizard {
+  position: relative;
+  align-self: start;
+  height: auto;
+  min-height: 0;
+  padding: 23px;
+  overflow: visible;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 4px 18px rgba(28,24,38,.045);
+}
+.repair-wizard-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.repair-wizard-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--violet-dark);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.repair-wizard-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 720;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.repair-wizard-count {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.repair-wizard-progress { margin: 19px 0 22px; }
+.repair-wizard-progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--surface-soft);
+}
+.repair-wizard-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--violet);
+  transition: width .25s ease;
+}
+.repair-wizard-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--muted-light);
+  font-size: 11px;
+  font-weight: 650;
+}
+.repair-wizard-progress-labels .is-active { color: var(--violet-dark); }
+.repair-wizard-stage { min-width: 0; }
+.repair-wizard-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 0 1px;
+}
+.repair-wizard-stage-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 17px;
+  border-radius: 15px;
+  background: var(--violet-soft);
+  color: var(--violet-dark);
+}
+.repair-wizard-start h3,
+.repair-wizard-stage-title h3 {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.repair-wizard-start p,
+.repair-wizard-stage-title p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.repair-wizard-primary {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 19px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--violet);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease;
+}
+.repair-wizard-primary:hover { background: var(--violet-dark); transform: translateY(-1px); }
+.repair-wizard-primary:disabled { opacity: .6; cursor: wait; transform: none; }
+.repair-wizard-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.repair-wizard-back:hover { color: var(--violet-dark); }
+.repair-wizard-current {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.repair-wizard-current span { color: var(--muted); font-size: 11px; }
+.repair-wizard-current strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.repair-wizard-stage-title { margin-bottom: 13px; }
+.repair-wizard-stage-title p { font-size: 12px; }
+.repair-wizard-search {
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 11px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: var(--surface-soft);
+}
+.repair-wizard-search input { min-width: 0; }
+.price-page .repair-brand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 2px 3px 4px 0;
+  scrollbar-gutter: auto;
+}
+.price-page .repair-brand-choice {
+  position: relative;
+  min-width: 0;
+  min-height: 98px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease;
+}
+.price-page .repair-brand-choice:hover,
+.price-page .repair-brand-choice.is-selected {
+  border-color: var(--violet);
+  background: var(--violet-soft);
+}
+.price-page .repair-brand-choice .brand-mark {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 11px;
+}
+.price-page .repair-brand-choice .brand-mark img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.price-page .repair-brand-choice > span:not(.brand-mark) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.price-page .repair-brand-choice > svg:last-child {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  color: var(--violet-dark);
+}
+.repair-model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: min(460px, 54vh);
+  overflow-y: auto;
+  padding: 2px 3px 3px 0;
+  overscroll-behavior: contain;
+}
+.repair-model-option {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.repair-model-option:hover {
+  border-color: rgba(118,85,199,.35);
+  background: var(--violet-soft);
+}
+.repair-model-option > span { min-width: 0; overflow-wrap: anywhere; }
+.repair-model-option > svg { flex: 0 0 auto; color: var(--violet-dark); }
+.repair-wizard-selected {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface-soft);
+}
+.repair-wizard-selected-brand { display: flex; align-items: center; gap: 9px; }
+.repair-wizard-selected-brand .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
+.repair-wizard-selected-brand > span:last-child { color: var(--muted); font-size: 12px; font-weight: 650; }
+.repair-wizard-selected-label { margin-top: 5px; color: var(--muted); font-size: 11px; }
+.repair-wizard-selected > strong { color: var(--ink); font-size: 17px; line-height: 1.25; }
+.repair-wizard-change {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--violet-dark);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* Device type cards open in a dedicated modal instead of an expanding inline menu. */
+.repair-type-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 22px;
+  background: rgba(20,18,26,.58);
+  backdrop-filter: blur(7px);
+}
+.repair-type-modal {
+  width: min(680px, 100%);
+  max-height: min(820px, calc(100svh - 44px));
+  overflow: auto;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0,0,0,.24);
+}
+.repair-type-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 21px;
+}
+.repair-type-modal-header h2 {
+  margin: 0 0 6px;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 720;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+.repair-type-modal-header p { margin: 0; color: var(--muted); font-size: 13px; }
+.repair-type-modal-close {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  cursor: pointer;
+}
+.repair-type-search { margin-bottom: 15px; }
+.repair-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+.repair-type-card {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.repair-type-card:hover,
+.repair-type-card.is-selected {
+  border-color: var(--violet);
+  background: var(--violet-soft);
+}
+.repair-type-card:hover { transform: translateY(-2px); }
+.repair-type-card-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--violet-dark);
+}
+.repair-type-card-icon .device-type-icon { width: 25px; height: 25px; }
+.repair-type-card strong { padding-right: 17px; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.repair-type-card-arrow { position: absolute; right: 11px; bottom: 12px; color: var(--muted-light); }
+
+@media (max-width: 900px) {
+  .price-page .price-explorer { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .price-page .price-explorer { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .price-page .explorer-sidebar.repair-wizard { padding: 20px; }
+  .price-page .price-results { min-height: 240px; }
+  .price-page .repair-brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: 330px; }
+  .price-page .repair-brand-choice { min-height: 94px; }
+}
+@media (max-width: 520px) {
+  .repair-type-modal-backdrop { align-items: end; padding: 10px; }
+  .repair-type-modal { width: 100%; max-height: min(88svh, 760px); padding: 19px; border-radius: 20px 20px 14px 14px; }
+  .repair-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .repair-type-card { min-height: 100px; padding: 12px; }
+  .price-page .repair-brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .price-page .repair-brand-choice { min-height: 90px; padding: 8px 5px; }
+  .price-page .repair-brand-choice .brand-mark { width: 38px; height: 38px; flex-basis: 38px; }
+  .price-page .repair-brand-choice .brand-mark img { width: 30px; height: 30px; }
+  .repair-wizard-current { align-items: flex-start; flex-direction: column; gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .repair-wizard-progress-track > span { transition: none; }
+  .repair-wizard-primary, .repair-type-card { transition: none; }
+}
