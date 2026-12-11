@@ -6213,3 +6213,59 @@ body, :root.dark body { background: var(--bg) !important; }
     transition: none !important;
   }
 }
+
+/* Unified neutral light theme and consistent card surfaces. */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f5f6f8;
+  --ink: #202124;
+  --muted: #62666b;
+  --muted-light: #85898e;
+  --line: #e5e7eb;
+  --violet-soft: #f2effa;
+}
+
+.status-form-card,
+.status-empty-card,
+.status-result-card,
+.status-help-row,
+.booking-form-panel,
+.booking-branch-card,
+.booking-assurance,
+.booking-side-dark,
+.parts-intro-card,
+.stock-toolbar,
+.stock-empty-state,
+.stock-card,
+.legal-document,
+.explorer-sidebar,
+.price-results,
+.price-waiting,
+.home-popular-card,
+.home-process-grid li,
+.home-bottom-cta {
+  background: var(--surface) !important;
+}
+
+:root.dark .status-form-card,
+:root.dark .status-empty-card,
+:root.dark .status-result-card,
+:root.dark .status-help-row,
+:root.dark .booking-form-panel,
+:root.dark .booking-branch-card,
+:root.dark .booking-assurance,
+:root.dark .booking-side-dark,
+:root.dark .parts-intro-card,
+:root.dark .stock-toolbar,
+:root.dark .stock-empty-state,
+:root.dark .stock-card,
+:root.dark .legal-document,
+:root.dark .explorer-sidebar,
+:root.dark .price-results,
+:root.dark .price-waiting,
+:root.dark .home-popular-card,
+:root.dark .home-process-grid li,
+:root.dark .home-bottom-cta {
+  background: var(--surface) !important;
+}
