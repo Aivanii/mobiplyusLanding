@@ -195,7 +195,7 @@ export default function AccessoriesPage() {
         <div className="stock-toolbar-title"><h2>Каталог аксессуаров</h2><Link to="/parts" className="stock-parts-link">Нужны запчасти?</Link></div>
         <div className="stock-controls">
           <label className="stock-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Название или бренд" /></label>
-          <label className="stock-branch-select"><MapPin size={15} /><select value={branch} onChange={(event) => setBranch(event.target.value)}><option value="all">Все филиалы</option>{availableBranches.map((item) => <option key={item.id} value={String(item.id)}>{item.name}</option>)}</select><ChevronDown size={14} /></label>
+          <div className="stock-branch-select"><CustomSelect value={branch} onChange={setBranch} leading={<MapPin size={15} />} options={[{ value: "all", label: "Все филиалы" }, ...availableBranches.map((item) => ({ value: String(item.id), label: item.name }))]} /></div>
         </div>
       </section>
 
