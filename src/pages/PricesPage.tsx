@@ -106,6 +106,25 @@ function equipmentIconHref(name: string) {
   return `${import.meta.env.BASE_URL}device-types/sprite.svg#${equipmentIcon(name)}`;
 }
 
+function isFeaturedType(name: string) {
+  return /смартфон|телефон|ноутбук|macbook|laptop/i.test(name)
+}
+
+function isFeaturedBrand(name: string, typeName: string) {
+  const brand = name.trim().toLowerCase()
+  const type = typeName.toLowerCase()
+  const laptopBrands = ['apple', 'asus', 'lenovo', 'hp', 'hewlett', 'dell', 'acer', 'msi', 'huawei', 'samsung']
+  const phoneBrands = ['apple', 'samsung', 'xiaomi', 'google', 'pixel', 'huawei', 'honor']
+
+  if (/ноутбук|macbook|laptop/i.test(type)) {
+    return laptopBrands.some((item) => brand.includes(item))
+  }
+  if (/смартфон|телефон|mobile/i.test(type)) {
+    return phoneBrands.some((item) => brand.includes(item))
+  }
+  return ['apple', 'samsung'].some((item) => brand.includes(item))
+}
+
 export default function PricesPage() {
   const [searchParams] = useSearchParams()
   const requestedType = searchParams.get('type') || ''
