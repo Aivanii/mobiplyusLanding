@@ -356,12 +356,12 @@ export default function PricesPage() {
 
           <div className="repair-wizard-progress" aria-label="Прогресс выбора устройства">
             <div className="repair-wizard-progress-track">
-              <span style={{ width: (selectedModel ? 100 : wizardStep === 1 ? 8 : wizardStep === 2 ? 52 : 100) + '%' }} />
+              <span style={{ width: (wizardStep === 1 ? 33 : wizardStep === 2 ? 66 : 100) + '%' }} />
             </div>
             <div className="repair-wizard-progress-labels">
               <span className={wizardStep >= 1 ? 'is-active' : ''}>Тип</span>
               <span className={wizardStep >= 2 ? 'is-active' : ''}>Бренд</span>
-              <span className={selectedModel ? 'is-active' : ''}>Модель</span>
+              <span className={wizardStep >= 3 ? 'is-active' : ''}>Модель</span>
             </div>
           </div>
 
