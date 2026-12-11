@@ -4812,3 +4812,13 @@ body, :root.dark body { background: var(--bg) !important; }
   .repair-wizard-progress-track > span { transition: none; }
   .repair-wizard-primary, .repair-type-card { transition: none; }
 }
+
+
+/* Distinguish the active step from steps already completed. */
+.repair-wizard-progress-labels .is-done {
+  color: var(--violet-dark);
+}
+.repair-wizard-progress-labels .is-current {
+  color: var(--ink);
+  font-weight: 800;
+}
