@@ -45,7 +45,7 @@ jobs:
               '  <meta charset="UTF-8">' \
               '  <meta name="viewport" content="width=device-width, initial-scale=1">' \
               '  <title>Моби+</title>' \
-              "  <script>window.location.replace('/#/$route' + window.location.search + window.location.hash);</script>" \
+              "  <script>var base = window.location.pathname.indexOf('/mobiplyusLanding/') === 0 ? '/mobiplyusLanding/' : '/'; window.location.replace(base + '#/$route' + window.location.search + window.location.hash);</script>" \
               '</head>' \
               '<body></body>' \
               '</html>' \
