@@ -3957,3 +3957,13 @@ body, :root.dark body { background: var(--bg) !important; background-attachment:
   .home-workshop-visual img { aspect-ratio: 1.18 / 1; }
   .home-bottom-cta { margin-top: 32px; padding: 22px 18px; }
 }
+
+
+/* Remove legacy top offset that left an oversized blank area above the hero. */
+.home-hero { margin-top: 0 !important; }
+@media (max-width: 1050px) {
+  .home-hero { margin-top: 0 !important; }
+}
+@media (max-width: 600px) {
+  .home-hero { margin-top: 0 !important; }
+}
