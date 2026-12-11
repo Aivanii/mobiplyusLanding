@@ -5383,3 +5383,833 @@ body, :root.dark body { background: var(--bg) !important; }
   background: #f1f0f5;
   color: #777386;
 }
+
+
+/* Mobile finishing pass: one gutter, one card language, and predictable stacking. */
+@media (max-width: 760px) {
+  .page-container,
+  .header-inner,
+  .inner-page {
+    width: calc(100% - 36px);
+    max-width: 680px;
+    min-width: 0;
+  }
+
+  .inner-page {
+    margin-inline: auto;
+  }
+
+  .status-layout,
+  .booking-layout,
+  .price-page .price-explorer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .booking-side {
+    order: 0;
+  }
+
+  .stock-toolbar,
+  .parts-intro-card,
+  .branches-intro {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .stock-toolbar {
+    padding: 17px;
+  }
+
+  .stock-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .stock-search,
+  .stock-branch-select {
+    width: 100%;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .parts-branch-grid,
+  .branches-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-operator-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-page-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .status-form-card,
+  .status-empty-card,
+  .status-result-card,
+  .booking-form-panel,
+  .booking-branch-card,
+  .booking-assurance,
+  .parts-intro-card,
+  .legal-document,
+  .stock-empty-state {
+    border-radius: 16px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  html,
+  body {
+    min-width: 320px;
+  }
+
+  .page-container,
+  .header-inner,
+  .inner-page {
+    width: calc(100% - 36px);
+    max-width: none;
+  }
+
+  .inner-page {
+    padding-top: 28px;
+    padding-bottom: 42px;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .header-inner {
+    min-height: 64px;
+    gap: 8px;
+  }
+
+  .brand-lockup {
+    width: 112px;
+    flex: 0 0 112px;
+  }
+
+  .brand-lockup .brand-logo-image--full {
+    width: 110px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .theme-toggle,
+  .mobile-menu-button {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+
+  .header-book {
+    width: 42px;
+    min-width: 42px;
+    max-width: 42px;
+    height: 40px;
+    min-height: 40px;
+    flex: 0 0 42px;
+    padding: 0;
+  }
+
+  .header-book > span {
+    display: none;
+  }
+
+  .mobile-menu {
+    left: 18px;
+    right: 18px;
+    display: flex;
+    gap: 3px;
+    padding: 8px;
+    border-radius: 14px !important;
+  }
+
+  .mobile-nav-link {
+    min-height: 46px;
+    padding-inline: 13px;
+    border-radius: 9px;
+    font-size: 15px;
+  }
+
+  .page-intro {
+    margin-bottom: 22px;
+  }
+
+  .page-intro h1 {
+    margin-bottom: 8px;
+    font-size: clamp(29px, 8.3vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+  }
+
+  .page-intro__main > p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 21px;
+    padding-top: 32px;
+    padding-bottom: 34px;
+  }
+
+  .home-eyebrow,
+  .home-kicker {
+    margin-bottom: 11px;
+    font-size: 10px;
+    letter-spacing: .09em;
+  }
+
+  .home-hero-copy h1 {
+    margin-bottom: 14px;
+    font-size: clamp(35px, 9.5vw, 44px);
+    line-height: 1.06;
+    letter-spacing: -.05em;
+  }
+
+  .home-hero-description {
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.58;
+  }
+
+  .home-hero-actions {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .home-hero-actions .home-primary-button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .home-secondary-link {
+    min-height: 42px;
+  }
+
+  .home-hero-visual {
+    width: 100%;
+    aspect-ratio: 1.35 / 1;
+    border-radius: 14px;
+  }
+
+  .home-hero-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-proof-strip {
+    margin-bottom: 34px;
+  }
+
+  .home-service-section {
+    padding-bottom: 42px;
+  }
+
+  .home-section-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .home-section-intro h2 {
+    font-size: clamp(25px, 7vw, 30px);
+  }
+
+  .home-service-list {
+    border-radius: 15px;
+  }
+
+  .home-service-link,
+  .home-service-link + .home-service-link {
+    min-height: 126px;
+    padding: 13px 10px;
+  }
+
+  .home-service-copy strong {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .home-service-copy > span {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .home-popular-section {
+    padding-top: 34px;
+    padding-bottom: 38px;
+  }
+
+  .home-popular-heading {
+    align-items: flex-end;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .home-popular-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .home-popular-card {
+    border-radius: 14px !important;
+  }
+
+  .home-popular-image {
+    aspect-ratio: 1.12 / 1;
+    border-radius: 10px;
+  }
+
+  .home-popular-copy {
+    gap: 4px;
+    padding: 11px 30px 13px 11px;
+  }
+
+  .home-popular-copy strong {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .home-popular-copy > span:last-child {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .home-popular-arrow {
+    right: 9px;
+    bottom: 12px;
+  }
+
+  .home-process-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .home-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .home-process-grid li {
+    min-height: 132px;
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .home-process-grid li > span {
+    margin-bottom: 13px;
+  }
+
+  .home-process-grid strong {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .home-process-grid p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .home-bottom-cta {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 42px;
+    padding: 18px;
+    border-radius: 15px !important;
+  }
+
+  .home-bottom-cta h2 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .home-bottom-cta > .home-primary-button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .stock-toolbar,
+  .parts-intro-card,
+  .status-form-card,
+  .status-empty-card,
+  .status-result-card,
+  .booking-form-panel,
+  .booking-branch-card,
+  .booking-assurance,
+  .legal-document,
+  .stock-empty-state {
+    padding: 16px !important;
+    border-radius: 15px !important;
+  }
+
+  .stock-toolbar-title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .stock-toolbar-title h2,
+  .parts-intro-card h2 {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .category-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+
+  .category-filter > button {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .stock-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .stock-card {
+    border-radius: 15px !important;
+  }
+
+  .stock-product-art.stock-photo-gallery,
+  .stock-product-art.stock-photo-gallery--empty {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 1.12 / 1 !important;
+  }
+
+  .stock-card-body {
+    padding: 15px !important;
+  }
+
+  .stock-card h3 {
+    min-height: 0;
+    height: auto;
+    max-height: 2.8em;
+    font-size: 15px;
+  }
+
+  .stock-card-price-row {
+    min-height: 44px;
+  }
+
+  .status-form-card h2,
+  .status-empty-card h3 {
+    font-size: 23px;
+  }
+
+  .status-result-card {
+    min-height: 0;
+  }
+
+  .result-status {
+    font-size: 23px;
+  }
+
+  .result-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 10px;
+  }
+
+  .booking-layout {
+    gap: 13px;
+  }
+
+  .booking-form {
+    gap: 14px;
+  }
+
+  .form-section-label {
+    font-size: 16px;
+  }
+
+  .form-two-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .field {
+    gap: 6px;
+  }
+
+  .field-label {
+    font-size: 14px;
+  }
+
+  .input-wrap,
+  .select-wrap,
+  .custom-select-trigger,
+  .custom-picker-trigger,
+  .stock-search,
+  .stock-branch-select {
+    min-height: 48px;
+  }
+
+  .input-wrap input,
+  .input-wrap textarea,
+  .select-wrap select {
+    font-size: 16px;
+  }
+
+  .button,
+  .button-primary,
+  .button-quiet,
+  .home-primary-button {
+    min-height: 48px;
+  }
+
+  .booking-submit {
+    width: 100%;
+  }
+
+  .booking-consent {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .price-page .price-explorer-single {
+    border-radius: 15px;
+  }
+
+  .price-page .price-explorer-single .explorer-sidebar.repair-wizard,
+  .price-page .price-results {
+    padding: 16px !important;
+  }
+
+  .price-page .repair-wizard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    padding-bottom: 15px;
+  }
+
+  .price-page .repair-wizard-heading h2 {
+    font-size: 21px;
+  }
+
+  .price-page .price-stepper {
+    grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr) 8px minmax(0, 1fr);
+    gap: 1px;
+    margin: 16px 0 20px;
+    padding: 10px 6px;
+    border-radius: 12px;
+  }
+
+  .price-page .price-stepper > button {
+    min-width: 0;
+    padding: 3px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .price-page .price-step-number {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+    font-size: 12px;
+  }
+
+  .price-page .price-step-copy strong {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .price-page .price-step-copy small {
+    font-size: 9px;
+  }
+
+  .price-page .price-step-connector {
+    align-self: flex-start;
+    margin: 14px 1px 0;
+  }
+
+  .price-page .repair-type-grid-inline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .price-page .repair-type-grid-inline .repair-type-card {
+    min-height: 94px;
+    padding: 10px;
+  }
+
+  .price-page .repair-type-grid-inline .repair-type-card strong {
+    font-size: 11px;
+  }
+
+  .price-page .repair-type-grid-inline .repair-type-card.is-featured {
+    min-height: 104px;
+    padding: 12px;
+  }
+
+  .price-page .repair-brand-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .price-page .repair-brand-choice {
+    min-height: 82px;
+    padding: 8px 5px;
+  }
+
+  .price-page .repair-brand-choice.is-featured {
+    grid-column: span 3;
+    min-height: 82px;
+    padding: 10px 12px;
+  }
+
+  .price-page .repair-model-list {
+    max-height: 48svh;
+    gap: 7px;
+  }
+
+  .price-page .repair-model-option {
+    min-height: 54px;
+    gap: 9px;
+    padding: 9px 10px;
+  }
+
+  .price-page .repair-model-option-action {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .price-page .price-results {
+    border-top: 1px solid var(--line);
+  }
+
+  .price-page .price-row {
+    gap: 7px 9px;
+    padding-block: 11px;
+  }
+
+  .price-page .price-row-booking {
+    min-height: 44px;
+  }
+
+  .legal-document-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .legal-document-heading > div {
+    align-items: flex-start;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .legal-section {
+    padding-block: 16px;
+  }
+
+  .legal-section h2 {
+    font-size: 17px;
+  }
+
+  .legal-section p,
+  .legal-section li {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .site-footer {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 28px 18px calc(18px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 21px;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+    padding: 0;
+  }
+
+  .footer-links > div {
+    min-width: 0;
+    gap: 9px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-social-links {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 14px;
+  }
+
+  .footer-social-links .footer-label {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .analytics-consent {
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    gap: 10px;
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .analytics-consent-copy {
+    gap: 9px;
+  }
+
+  .analytics-consent-icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .analytics-consent-copy h2 {
+    font-size: 14px;
+  }
+
+  .analytics-consent-copy p {
+    font-size: 12px;
+  }
+
+  .analytics-consent-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .analytics-consent-actions button {
+    min-width: 0;
+    min-height: 40px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-lockup {
+    width: 104px;
+    flex-basis: 104px;
+  }
+
+  .brand-lockup .brand-logo-image--full {
+    width: 102px;
+  }
+
+  .theme-toggle,
+  .mobile-menu-button {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .header-book {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 38px;
+    min-height: 38px;
+    flex-basis: 40px;
+  }
+
+  .result-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-popular-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-popular-image {
+    aspect-ratio: 1.48 / 1;
+  }
+
+  .home-process-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-process-grid li {
+    min-height: 0;
+  }
+
+  .home-process-grid li > span {
+    margin-bottom: 8px;
+  }
+
+  .price-page .repair-brand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .price-page .repair-brand-choice.is-featured {
+    grid-column: span 2;
+  }
+
+  .price-page .repair-type-grid-inline .repair-type-card.is-featured {
+    grid-column: span 2;
+  }
+
+  .footer-links {
+    gap: 20px 10px;
+  }
+
+  .analytics-consent-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-popular-card,
+  .stock-card--interactive,
+  .mobile-nav-link,
+  .button,
+  .home-primary-button {
+    transition: none !important;
+  }
+}
