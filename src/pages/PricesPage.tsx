@@ -133,11 +133,16 @@ export default function PricesPage() {
 
   useEffect(() => {
     if (!typeModalOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setTypeModalOpen(false)
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [typeModalOpen])
 
   useEffect(() => {
@@ -309,6 +314,7 @@ export default function PricesPage() {
     setBrandSearch('')
     setModelSearch('')
     setModelQuery('')
+    setTypeSearch('')
     setWizardStep(1)
     setTypeModalOpen(true)
     setError('')
@@ -351,17 +357,17 @@ export default function PricesPage() {
               <span className="repair-wizard-eyebrow">Подбор устройства</span>
               <h2>Выберите устройство</h2>
             </div>
-            <span className="repair-wizard-count">{selectedModel ? '3 / 3' : wizardStep + ' / 3'}</span>
+            <span className="repair-wizard-count">{selectedModel ? '3 / 3' : selectedBrand ? '2 / 3' : selectedType ? '1 / 3' : '0 / 3'}</span>
           </div>
 
           <div className="repair-wizard-progress" aria-label="Прогресс выбора устройства">
             <div className="repair-wizard-progress-track">
-              <span style={{ width: (wizardStep === 1 ? 33 : wizardStep === 2 ? 66 : 100) + '%' }} />
+              <span style={{ width: (selectedModel ? 100 : selectedBrand ? 66 : selectedType ? 33 : 0) + '%' }} />
             </div>
             <div className="repair-wizard-progress-labels">
-              <span className={wizardStep >= 1 ? 'is-active' : ''}>Тип</span>
-              <span className={wizardStep >= 2 ? 'is-active' : ''}>Бренд</span>
-              <span className={wizardStep >= 3 ? 'is-active' : ''}>Модель</span>
+              <span className={selectedType ? 'is-done' : wizardStep === 1 ? 'is-current' : ''}>Тип</span>
+              <span className={selectedBrand ? 'is-done' : wizardStep === 2 ? 'is-current' : ''}>Бренд</span>
+              <span className={selectedModel ? 'is-done' : wizardStep === 3 ? 'is-current' : ''}>Модель</span>
             </div>
           </div>
 
