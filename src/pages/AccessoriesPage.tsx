@@ -148,10 +148,6 @@ export default function AccessoriesPage() {
     const query = search.trim().toLowerCase()
     const matchesSearch = !query || [item.name, item.brand, item.category, item.accessory_type, itemBranchName].some((value) => String(value || '').toLowerCase().includes(query))
     return matchesBranch && matchesCategory && matchesSearch
-  }).sort((a, b) => {
-    const aHasImage = (a.images || []).some((url) => typeof url === 'string' && /^https?:\\/\\//i.test(url))
-    const bHasImage = (b.images || []).some((url) => typeof url === 'string' && /^https?:\\/\\//i.test(url))
-    return Number(bHasImage) - Number(aHasImage) || Number(b.stock || 0) - Number(a.stock || 0)
   }), [catalogItems, branches, availableBranches, hiddenBranchIds, branch, category, search])
 
   const loadMore = async () => {
