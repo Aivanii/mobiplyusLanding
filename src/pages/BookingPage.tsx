@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import type { BookingPayload, BookingResult, EquipmentType, Filial } from '../lib/types'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, ChevronDown, MapPin, Phone, Smartphone, UserRound, Wrench } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, MapPin, Phone, Smartphone, UserRound, Wrench } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { getErrorMessage } from '../lib/utils'
-import { FormError, PageIntro } from '../components/SiteShell'
+import { CustomSelect, FormError, PageIntro } from '../components/SiteShell'
 import { PERSONAL_DATA_CONSENT_VERSION } from '../lib/legal'
 import { filterPublicFilials, normalizeEquipmentTypes } from '../lib/publicData'
 import { getAnalyticsIdentifiers } from '../lib/analytics'
@@ -144,14 +144,14 @@ export default function BookingPage() {
 
                 <div className="form-section-label">Устройство</div>
                 <div className="form-two-col">
-                  <label className="field"><span className="field-label">Тип устройства *</span><div className="select-wrap"><select value={form.equipment_type} onChange={updateEquipmentType} required disabled={loadingData}><option value="">Выберите тип</option>{types.map((type) => <option key={type.id} value={type.id}>{type.name}</option>)}</select><ChevronDown size={15} /></div></label>
+                  <label className="field"><span className="field-label">Тип устройства *</span><CustomSelect value={form.equipment_type} onChange={(value) => { setPriceBrandId(""); setPriceModelId(""); setForm((current) => ({ ...current, equipment_type: value, device_model: "" })) }} options={types.map((type) => ({ value: String(type.id), label: type.name }))} placeholder="Выберите тип" disabled={loadingData} /></label>
                   <label className="field"><span className="field-label">Модель *</span><div className="input-wrap"><Smartphone size={16} /><input value={form.device_model} onChange={update('device_model')} placeholder="Например, iPhone 13" required maxLength={255} /></div></label>
                 </div>
                 <label className="field"><span className="field-label">Что случилось? *</span><div className="input-wrap input-wrap--textarea"><Wrench size={16} /><textarea value={form.fault} onChange={update('fault')} placeholder="Опишите неисправность своими словами" required maxLength={255} rows={3} /></div></label>
                 <label className="field"><span className="field-label">Дополнительно</span><textarea className="plain-textarea" value={form.info} onChange={update('info')} placeholder="Например, удобное время для звонка или детали проблемы" maxLength={2000} rows={3} /></label>
 
                 <div className="form-section-label">Филиал и время</div>
-                <label className="field"><span className="field-label">Филиал *</span><div className="select-wrap"><select value={form.filial_id} onChange={update('filial_id')} required disabled={loadingData}><option value="">Выберите филиал</option>{filials.map((filial) => <option key={filial.id} value={filial.id}>{filial.name}</option>)}</select><ChevronDown size={15} /></div></label>
+                <label className="field"><span className="field-label">Филиал *</span><CustomSelect value={form.filial_id} onChange={(value) => setForm((current) => ({ ...current, filial_id: value }))} options={filials.map((filial) => ({ value: String(filial.id), label: filial.name }))} placeholder="Выберите филиал" disabled={loadingData} /></label>
                 <label className="field"><span className="field-label">Дата и время *</span><div className="input-wrap"><CalendarDays size={16} /><input type="datetime-local" min={minDate} value={form.coming_date} onChange={update('coming_date')} required /></div><span className="field-hint">Время указывается по Новосибирску. Можно прийти в любое рабочее время — выбранное время нужно для планирования загрузки филиала.</span></label>
 
                 <div className="honeypot" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></label></div>
