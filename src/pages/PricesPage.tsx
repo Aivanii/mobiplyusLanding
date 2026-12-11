@@ -110,19 +110,14 @@ function isFeaturedType(name: string) {
   return /смартфон|телефон|ноутбук|macbook|laptop/i.test(name)
 }
 
-function isFeaturedBrand(name: string, typeName: string) {
-  const brand = name.trim().toLowerCase()
-  const type = typeName.toLowerCase()
-  const laptopBrands = ['apple', 'asus', 'lenovo', 'hp', 'hewlett', 'dell', 'acer', 'msi', 'huawei', 'samsung']
-  const phoneBrands = ['apple', 'samsung', 'xiaomi', 'google', 'pixel', 'huawei', 'honor']
+function featuredBrandRank(name: string) {
+  const brand = name.trim().toLowerCase().replace(/ё/g, 'е')
+  const priority = ['apple', 'samsung', 'tecno', 'infinix', 'xiaomi', 'redmi', 'poco']
+  return priority.findIndex((item) => brand.includes(item))
+}
 
-  if (/ноутбук|macbook|laptop/i.test(type)) {
-    return laptopBrands.some((item) => brand.includes(item))
-  }
-  if (/смартфон|телефон|mobile/i.test(type)) {
-    return phoneBrands.some((item) => brand.includes(item))
-  }
-  return ['apple', 'samsung'].some((item) => brand.includes(item))
+function isFeaturedBrand(name: string) {
+  return featuredBrandRank(name) !== -1
 }
 
 export default function PricesPage() {
@@ -422,11 +417,11 @@ export default function PricesPage() {
                     <input value={brandSearch} onChange={(event) => setBrandSearch(event.target.value)} placeholder="Найти бренд" />
                   </label>
                   <div className="brand-picker repair-brand-grid">
-                    {[...filteredBrands].sort((a, b) => Number(isFeaturedBrand(b.name, selectedTypeName)) - Number(isFeaturedBrand(a.name, selectedTypeName))).map((brand, index) => (
+                    {[...filteredBrands].sort((a, b) => { const rankA = featuredBrandRank(a.name); const rankB = featuredBrandRank(b.name); return (rankA === -1 ? 99 : rankA) - (rankB === -1 ? 99 : rankB) }).map((brand, index) => (
                       <button
                         key={brand.id}
                         type="button"
-                        className={`brand-choice repair-brand-choice ${isFeaturedBrand(brand.name, selectedTypeName) ? 'is-featured' : ''} ${String(brand.id) === selectedBrand ? 'is-selected' : ''}`}
+                        className={`brand-choice repair-brand-choice ${isFeaturedBrand(brand.name) ? 'is-featured' : ''} ${String(brand.id) === selectedBrand ? 'is-selected' : ''}`}
                         onClick={() => chooseBrand(brand)}
                       >
                         <BrandMark name={brand.name} index={index} logoUrl={brand.logo_url} />
