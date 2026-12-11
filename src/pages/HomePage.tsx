@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import type { LucideIcon } from 'lucide-react'
-import { motion } from 'framer-motion'
-import { ArrowUpRight, BatteryCharging, CalendarDays, ClipboardCheck, Package, Search, Smartphone, Wrench } from 'lucide-react'
-import BrandMark from '../components/BrandMark'
+import { ArrowUpRight, Check, Smartphone } from 'lucide-react'
 import { trackEvent } from '../lib/analytics'
 import { api } from '../lib/api'
 import type { PopularModel } from '../lib/types'
 
-interface ServiceAction { title: string; description: string; to: string; icon: LucideIcon }
+interface ServiceAction {
+  number: string
+  title: string
+  description: string
+  to: string
+}
 
 const fallbackPopularModels: PopularModel[] = [
   {
@@ -56,11 +58,18 @@ const fallbackPopularModels: PopularModel[] = [
 ]
 
 const actions: ServiceAction[] = [
-  { title: 'Запись онлайн', description: 'Выберите филиал и удобное время для ремонта.', to: '/booking', icon: CalendarDays },
-  { title: 'Проверить заказ', description: 'Посмотрите текущий статус ремонта.', to: '/status', icon: ClipboardCheck },
-  { title: 'Цены на ремонт', description: 'Выберите модель и узнайте стоимость работ.', to: '/prices', icon: Wrench },
-  { title: 'Аксессуары', description: 'Посмотрите товары и наличие в филиалах.', to: '/accessories', icon: Package },
-  { title: 'Запчасти', description: 'Уточните наличие детали для вашей модели.', to: '/parts', icon: BatteryCharging },
+  { number: '01', title: 'Запись на ремонт', description: 'Выберите филиал и оставьте заявку.', to: '/booking' },
+  { number: '02', title: 'Статус заказа', description: 'Посмотрите, на каком этапе ремонт.', to: '/status' },
+  { number: '03', title: 'Цены на ремонт', description: 'Узнайте стоимость работ для своей модели.', to: '/prices' },
+  { number: '04', title: 'Аксессуары', description: 'Посмотрите товары и наличие.', to: '/accessories' },
+  { number: '05', title: 'Запчасти', description: 'Уточните наличие нужной детали.', to: '/parts' },
+]
+
+const repairSteps = [
+  { number: '01', title: 'Принимаем устройство', description: 'Фиксируем обращение и описание неисправности.' },
+  { number: '02', title: 'Проводим диагностику', description: 'Проверяем устройство и определяем причину поломки.' },
+  { number: '03', title: 'Согласуем стоимость', description: 'Обсуждаем объём работ и стоимость до ремонта.' },
+  { number: '04', title: 'Проверяем результат', description: 'Проверяем устройство перед выдачей.' },
 ]
 
 export default function HomePage() {
@@ -79,106 +88,147 @@ export default function HomePage() {
   return (
     <>
       <section className="home-hero page-container">
-        <motion.div className="home-hero-copy" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>
-          <h1>Ремонт техники в <em>Моби+.</em></h1>
+        <div className="home-hero-copy">
+          <p className="home-eyebrow"><span /> Сервисные центры Моби+</p>
+          <h1>Техника должна работать. <em>Мы позаботимся.</em></h1>
           <p className="home-hero-description">
-            Ремонтируем смартфоны и другую технику. Проводим диагностику,
-            заранее согласуем стоимость и проверяем устройство перед выдачей.
+            Ремонтируем смартфоны и другую технику. Сначала разбираемся в причине неисправности,
+            затем согласуем стоимость и проверяем результат.
           </p>
           <div className="home-hero-actions">
-            <Link to="/booking" className="home-primary-button" onClick={() => trackEvent('click', '/', 'booking')}>Записаться на ремонт <ArrowUpRight size={18} /></Link>
-            <Link to="/status" className="home-secondary-link" onClick={() => trackEvent('click', '/', 'status')}>Проверить заказ</Link>
+            <Link to="/booking" className="home-primary-button" onClick={() => trackEvent('click', '/', 'booking')}>
+              Записаться на ремонт <ArrowUpRight size={19} />
+            </Link>
+            <Link to="/prices" className="home-secondary-link" onClick={() => trackEvent('click', '/', 'prices')}>
+              Посмотреть цены <ArrowUpRight size={17} />
+            </Link>
           </div>
-        </motion.div>
-
-        <div className="home-hero-art">
-          <div className="home-repair-summary">
-            <h2>Как проходит ремонт</h2>
-            <div className="home-summary-list">
-              <div className="home-summary-row">
-                <span className="home-summary-icon"><Search size={22} /></span>
-                <span><b>Диагностика</b><span>Находим причину неисправности.</span></span>
-              </div>
-              <div className="home-summary-row">
-                <span className="home-summary-icon"><ClipboardCheck size={22} /></span>
-                <span><b>Согласование</b><span>Сообщаем стоимость до начала работ.</span></span>
-              </div>
-              <div className="home-summary-row">
-                <span className="home-summary-icon"><Smartphone size={22} /></span>
-                <span><b>Проверка</b><span>Проверяем устройство перед выдачей.</span></span>
-              </div>
-            </div>
+          <div className="home-hero-points">
+            <span><Check size={16} /> Диагностика</span>
+            <span><Check size={16} /> Согласование стоимости</span>
+            <span><Check size={16} /> Проверка перед выдачей</span>
           </div>
         </div>
+
+        <figure className="home-hero-visual">
+          <img
+            src="https://images.unsplash.com/photo-1550041473-d296a3a8a18a?auto=format&fit=crop&fm=jpg&q=85&w=1900"
+            alt="Мастер аккуратно ремонтирует смартфон на рабочем месте"
+            fetchPriority="high"
+          />
+          <figcaption>
+            <span>Внимание к деталям</span>
+            <span>Каждое устройство проходит проверку</span>
+          </figcaption>
+        </figure>
       </section>
 
-      <section className="home-actions-section page-container">
-        <div className="home-section-heading"><h2>Что вам нужно?</h2></div>
-        <div className="home-actions-grid">
-          {actions.map(({ title, description, to, icon: Icon }, index) => (
-            <motion.div key={to} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .2, delay: index * .02 }}>
-              <Link
-                to={to}
-                className="home-action-card"
-                onClick={() => trackEvent('click', '/', to === '/booking' ? 'booking' : to === '/status' ? 'status' : to.slice(1))}
-              >
-                <span className="home-action-icon"><Icon size={25} /></span>
-                <span className="home-action-copy"><strong>{title}</strong><span>{description}</span></span>
-                <span className="home-action-arrow"><ArrowUpRight size={20} /></span>
-              </Link>
-            </motion.div>
+      <section className="home-service-section page-container">
+        <div className="home-section-intro">
+          <div>
+            <p className="home-kicker">Сервисы Mobi+</p>
+            <h2>Чем можем помочь</h2>
+          </div>
+          <p>Основные услуги и полезные инструменты — в одном месте.</p>
+        </div>
+        <div className="home-service-list">
+          {actions.map((action) => (
+            <Link
+              key={action.to}
+              to={action.to}
+              className="home-service-link"
+              onClick={() => trackEvent('click', '/', action.to === '/booking' ? 'booking' : action.to === '/status' ? 'status' : action.to.slice(1))}
+            >
+              <span className="home-service-number">{action.number}</span>
+              <span className="home-service-copy">
+                <strong>{action.title}</strong>
+                <span>{action.description}</span>
+              </span>
+              <ArrowUpRight size={19} className="home-service-arrow" />
+            </Link>
           ))}
         </div>
       </section>
 
       <section className="home-popular-section page-container">
-        <div className="home-section-heading">
-          <div><h2>Популярные модели</h2><p>Выберите устройство и сразу перейдите к стоимости ремонта.</p></div>
-          <Link to="/prices" className="home-popular-all">Все цены <ArrowUpRight size={17} /></Link>
+        <div className="home-section-intro home-popular-heading">
+          <div>
+            <p className="home-kicker">Стоимость работ</p>
+            <h2>Популярные модели</h2>
+          </div>
+          <Link to="/prices" className="home-popular-all" onClick={() => trackEvent('click', '/', 'all_prices')}>
+            Все цены <ArrowUpRight size={17} />
+          </Link>
         </div>
         <div className="home-popular-grid">
-          {popularModels.map((item, index) => (
-            <motion.div
-              className="home-popular-item"
+          {popularModels.map((item) => (
+            <Link
+              to={`/prices?type=${item.equipment_type || 1}&brand=${encodeURIComponent(item.brand)}&model=${encodeURIComponent(item.model)}`}
+              className="home-popular-card"
               key={item.id}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.34, delay: index * 0.045, ease: [0.22, 1, 0.36, 1] }}
+              onClick={() => trackEvent('click', '/', 'price_model')}
             >
-              <Link
-                to={`/prices?type=${item.equipment_type || 1}&brand=${encodeURIComponent(item.brand)}&model=${encodeURIComponent(item.model)}`}
-                className="home-popular-card"
-                onClick={() => trackEvent('click', '/', 'price_model')}
-              >
-                <span className="home-popular-image">
-                  {item.image_url ? (
-                    <img
-                      src={item.image_url}
-                      alt={item.brand + ' ' + item.model}
-                      loading="lazy"
-                      decoding="async"
-                      onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
-                      onError={(event) => { event.currentTarget.style.display = 'none' }}
-                    />
-                  ) : null}
-                  <span className="home-popular-brand"><BrandMark name={item.brand} />{item.brand}</span>
-                  {item.badge ? <span className="home-popular-tag">{item.badge}</span> : null}
-                </span>
-                <span className="home-popular-copy">
-                  <strong>{item.brand === 'Samsung' ? 'Galaxy ' + item.model : item.brand === 'Apple' ? item.model : item.brand + ' ' + item.model}</strong>
-                  <span>{item.description}</span>
-                </span>
-                <span className="home-popular-arrow"><ArrowUpRight size={20} /></span>
-              </Link>
-            </motion.div>
+              <span className="home-popular-image">
+                {item.image_url ? (
+                  <img
+                    src={item.image_url}
+                    alt={item.brand + ' ' + item.model}
+                    loading="lazy"
+                    decoding="async"
+                    onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
+                    onError={(event) => { event.currentTarget.style.display = 'none' }}
+                  />
+                ) : <span className="home-popular-image-fallback"><Smartphone size={34} /></span>}
+              </span>
+              <span className="home-popular-copy">
+                <span className="home-popular-brand">{item.brand}</span>
+                <strong>{item.brand === 'Samsung' ? 'Galaxy ' + item.model : item.brand === 'Apple' ? item.model : item.brand + ' ' + item.model}</strong>
+                <span>{item.description}</span>
+              </span>
+              <span className="home-popular-arrow"><ArrowUpRight size={19} /></span>
+            </Link>
           ))}
         </div>
       </section>
 
+      <section className="home-workshop-section page-container">
+        <div className="home-workshop-visual">
+          <img
+            src="https://images.unsplash.com/photo-1746005718007-2cc042848478?auto=format&fit=crop&fm=jpg&q=85&w=1600"
+            alt="Разобранный смартфон и компоненты на рабочем столе мастера"
+            loading="lazy"
+          />
+          <span>Работа с устройством — шаг за шагом</span>
+        </div>
+        <div className="home-workshop-copy">
+          <p className="home-kicker">Как проходит ремонт</p>
+          <h2>Понятный процесс. Никаких сюрпризов.</h2>
+          <p className="home-workshop-lead">
+            Вы понимаете, что происходит с устройством: от приёма до проверки готового ремонта.
+          </p>
+          <ol className="home-repair-steps">
+            {repairSteps.map((step) => (
+              <li key={step.number}>
+                <span>{step.number}</span>
+                <div><strong>{step.title}</strong><p>{step.description}</p></div>
+              </li>
+            ))}
+          </ol>
+          <Link to="/booking" className="home-text-link" onClick={() => trackEvent('click', '/', 'booking_process')}>
+            Записаться в сервис <ArrowUpRight size={18} />
+          </Link>
+        </div>
+      </section>
+
       <section className="home-bottom-cta page-container">
-        <div><h2>Нужна помощь с устройством?</h2><p>Оставьте заявку — мы свяжемся с вами.</p></div>
-        <Link to="/booking" className="home-primary-button" onClick={() => trackEvent('click', '/', 'booking')}>Записаться в сервис <ArrowUpRight size={18} /></Link>
+        <div>
+          <p className="home-kicker">Моби+</p>
+          <h2>Нужна помощь с устройством?</h2>
+          <p>Оставьте заявку — поможем разобраться с проблемой.</p>
+        </div>
+        <Link to="/booking" className="home-primary-button" onClick={() => trackEvent('click', '/', 'booking_cta')}>
+          Записаться на ремонт <ArrowUpRight size={18} />
+        </Link>
       </section>
     </>
   )
