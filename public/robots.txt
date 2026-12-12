@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mobiplyus.ru/sitemap.xml
+Sitemap: https://promo.mobiplyus.ru/sitemap.xml
