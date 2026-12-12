@@ -14,48 +14,63 @@ interface ServiceAction {
 
 const fallbackPopularModels: PopularModel[] = [
   {
-    id: 'apple-iphone-18-pro-max',
+    id: '42',
     brand: 'Apple',
-    model: 'iPhone 18 Pro Max',
-    description: 'Большой экран · Pro-камера',
-    image_url: 'https://api.priceinkenya.com/media/153139/conversions/iphone-18-pro---pro-max-a-original.webp',
+    model: 'iPhone 17 Pro Max A3296',
+    description: '20 услуг с ценами',
+    equipment_type: 1,
   },
   {
-    id: 'apple-iphone-duo',
-    brand: 'Apple',
-    model: 'iPhone Duo',
-    description: 'Первый складной iPhone',
-    image_url: 'https://www.apple.com/newsroom/images/2026/09/apple-unveils-iphone-duo/article/Apple-iPhone-Duo-colors-260909_big.jpg.large.jpg',
-  },
-  {
-    id: 'samsung-galaxy-z-fold8',
+    id: '3037',
     brand: 'Samsung',
-    model: 'Z Fold8',
-    description: 'Большой складной экран',
-    image_url: 'https://shop.samsung.com/ie/images/products/30619/39368/2000x2000/H8Mid512.webp',
+    model: 'Samsung Galaxy S25 Ultra (SM-S938)',
+    description: '21 услуга с ценами',
+    equipment_type: 1,
   },
   {
-    id: 'samsung-galaxy-s26-ultra',
-    brand: 'Samsung',
-    model: 'S26 Ultra',
-    description: 'Флагманская камера и дисплей',
-    image_url: 'https://smartkoshk.com/cdn/shop/files/uk-galaxy-s26-ultra-s948-577114-sm-s948bzkgeub-550747263.png?v=1772052040&width=1920',
-  },
-  {
-    id: 'xiaomi-17-ultra',
+    id: '623',
     brand: 'Xiaomi',
-    model: '17 Ultra',
-    description: 'Оптика Leica · флагманская серия',
-    image_url: 'https://www.proshop.dk/Images/915x900/3446346_0a0dfa48ebc3.png',
+    model: 'Xiaomi 15 Ultra (25010PN30G)',
+    description: '24 услуги с ценами',
+    equipment_type: 1,
   },
   {
-    id: 'google-pixel-11-pro',
-    brand: 'Google Pixel',
-    model: '11 Pro',
-    description: 'Камера и Google Gemini',
-    image_url: 'https://www.powerplanetonline.com/cdnassets/products/108501/google-pixel-11-pro-fog-principal_l.webp',
+    id: '712',
+    brand: 'Xiaomi',
+    model: 'Xiaomi Redmi Note 14 Pro 5G (24094RAD4G)',
+    description: '24 услуги с ценами',
+    equipment_type: 1,
+  },
+  {
+    id: '262',
+    brand: 'Realme',
+    model: 'Realme 11 Pro+ 5G (RMX3741)',
+    description: '24 услуги с ценами',
+    equipment_type: 1,
+  },
+  {
+    id: '598',
+    brand: 'Vivo',
+    model: 'Vivo Y36 4G (V2247)',
+    description: '24 услуги с ценами',
+    equipment_type: 1,
   },
 ]
+
+function getPopularModelTitle(item: PopularModel) {
+  const brand = item.brand.trim()
+  let model = item.model.trim()
+
+  if (brand && model.toLowerCase().startsWith((brand + ' ').toLowerCase())) {
+    model = model.slice(brand.length).trim()
+  }
+
+  if (brand.toLowerCase() === 'samsung' && !/^galaxy\s/i.test(model)) {
+    model = 'Galaxy ' + model
+  }
+
+  return model
+}
 
 const actions: ServiceAction[] = [
   { number: '01', title: 'Запись на ремонт', description: 'Выберите филиал и оставьте заявку.', to: '/booking' },
@@ -180,7 +195,7 @@ export default function HomePage() {
                 {item.image_url && !failedImages[String(item.id)] ? (
                   <img
                     src={item.image_url}
-                    alt={item.brand + ' ' + item.model}
+                    alt={item.brand + ' ' + getPopularModelTitle(item)}
                     loading="lazy"
                     decoding="async"
                     onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
@@ -190,7 +205,7 @@ export default function HomePage() {
               </span>
               <span className="home-popular-copy">
                 <span className="home-popular-brand">{item.brand}</span>
-                <strong>{item.brand === 'Samsung' ? 'Galaxy ' + item.model : item.brand === 'Apple' ? item.model : item.brand + ' ' + item.model}</strong>
+                <strong>{getPopularModelTitle(item)}</strong>
                 <span>{item.description}</span>
               </span>
               <span className="home-popular-arrow"><ArrowUpRight size={19} /></span>
