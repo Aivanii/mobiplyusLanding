@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
-import { motion } from 'framer-motion'
 import {
   CalendarDays, Check, LoaderCircle, Search, SlidersHorizontal, Smartphone,
 } from 'lucide-react'
@@ -251,7 +250,7 @@ export default function PricesPage() {
     if (!selectedModel || !details || loading.details) return
     const frame = window.requestAnimationFrame(() => {
       priceTableRef.current?.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(hover: none) and (pointer: coarse)').matches) ? 'auto' : 'smooth',
         block: 'start',
         inline: 'nearest',
       })
@@ -488,7 +487,7 @@ export default function PricesPage() {
                     fault: row.service,
                   })
                   return (
-                    <motion.div key={`${row.key}-${index}`} className="price-row" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3, delay: Math.min(index * .025, .24) }}>
+                    <div key={`${row.key}-${index}`} className="price-row">
                       <div className="price-row-name">{row.service}</div>
                       <div className="price-row-cost">{money(row.price)}</div>
                       <Link
@@ -499,7 +498,7 @@ export default function PricesPage() {
                       >
                         <CalendarDays size={18} /><span>Записаться</span>
                       </Link>
-                    </motion.div>
+                    </div>
                   )
                 })}</div> : <div className="no-prices">Ничего не найдено. Попробуйте изменить запрос.</div>}
               </div>
