@@ -12,6 +12,7 @@ const hiddenBranchNames = new Set([
   'мичурина',
   'горский',
   'маркса',
+  'титова',
 ])
 
 const normalizeName = (value: unknown) =>
