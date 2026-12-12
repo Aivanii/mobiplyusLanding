@@ -65,6 +65,8 @@ function getPopularModelTitle(item: PopularModel) {
     model = model.slice(brand.length).trim()
   }
 
+  model = model.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+A\d{4}$/, '')
+
   if (brand.toLowerCase() === 'samsung' && !/^galaxy\s/i.test(model)) {
     model = 'Galaxy ' + model
   }
