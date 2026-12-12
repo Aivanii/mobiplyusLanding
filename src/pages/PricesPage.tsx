@@ -260,7 +260,9 @@ export default function PricesPage() {
 
   const selectedTypeName = types.find((type) => String(type.id) === selectedType)?.name || ''
   const selectedBrandName = brands.find((brand) => String(brand.id) === selectedBrand)?.name || ''
-  const selectedModelName = models.find((model) => String(model.id) === selectedModel)?.name || ''
+  const selectedModelItem = models.find((model) => String(model.id) === selectedModel)
+  const selectedModelName = selectedModelItem?.name || ''
+  const selectedModelImage = selectedModelItem?.image_url || details?.image_url || null
 
   const filteredTypes = useMemo(() => {
     const query = typeSearch.trim().toLowerCase()
@@ -504,7 +506,20 @@ export default function PricesPage() {
               {selectedModel ? (
                 <div className="repair-wizard-selected">
                   <span className="repair-wizard-selected-label">Выбранная модель</span>
-                  <strong>{selectedModelName || (details ? details.model : 'Загружаем модель…')}</strong>
+                  <div className="repair-wizard-selected-model">
+                    <span className="repair-model-option-image repair-model-option-image--selected">
+                      <Smartphone className="repair-model-option-image-fallback" size={23} />
+                      {selectedModelImage && (
+                        <img
+                          src={selectedModelImage}
+                          alt={selectedModelName || (details ? details.model : 'Фотография модели')}
+                          loading="lazy"
+                          onError={(event) => { event.currentTarget.style.display = 'none' }}
+                        />
+                      )}
+                    </span>
+                    <strong>{selectedModelName || (details ? details.model : 'Загружаем модель…')}</strong>
+                  </div>
                   {loading.details && <LoadingLine label="Загружаем прайс" />}
                   <button type="button" className="repair-wizard-change" onClick={changeModel}>Изменить модель</button>
                 </div>
@@ -522,6 +537,17 @@ export default function PricesPage() {
                   <div className="repair-model-list">
                     {loading.models ? <div className="custom-picker-empty"><LoaderCircle className="spin" size={18} /> Загружаем модели…</div> : models.length ? models.map((model) => (
                       <button key={model.id} type="button" className="repair-model-option" onClick={() => chooseModel(model)}>
+                        <span className="repair-model-option-image">
+                          <Smartphone className="repair-model-option-image-fallback" size={22} />
+                          {model.image_url && (
+                            <img
+                              src={model.image_url}
+                              alt={model.name}
+                              loading="lazy"
+                              onError={(event) => { event.currentTarget.style.display = 'none' }}
+                            />
+                          )}
+                        </span>
                         <span className="repair-model-option-copy"><strong>{model.name}</strong><small>Модель устройства</small></span>
                         <span className="repair-model-option-action">Выбрать</span>
                       </button>
@@ -533,7 +559,28 @@ export default function PricesPage() {
           )}
         </div>
         <div className="price-results">
-          <div className="results-top"><div><span className="price-results-kicker">Прайс-лист</span><h3>{details ? `${details.brand} ${details.model}` : 'Стоимость ремонта'}</h3><p>{details ? 'Доступные услуги и актуальные цены для выбранной модели.' : 'После выбора модели здесь появится список работ и их стоимость.'}</p></div></div>
+          {selectedModel ? (
+            <div className="price-model-overview">
+              <span className="price-model-overview__image">
+                <Smartphone className="repair-model-option-image-fallback" size={30} />
+                {selectedModelImage && (
+                  <img
+                    src={selectedModelImage}
+                    alt={details ? `${details.brand} ${details.model}` : selectedModelName}
+                    loading="lazy"
+                    onError={(event) => { event.currentTarget.style.display = 'none' }}
+                  />
+                )}
+              </span>
+              <div className="price-model-overview__copy">
+                <span className="price-results-kicker">Прайс-лист</span>
+                <h3>{details ? `${details.brand} ${details.model}` : selectedModelName || 'Загружаем модель…'}</h3>
+                <p>{details ? 'Доступные услуги и актуальные цены для выбранной модели.' : 'Загружаем модель и её прайс-лист.'}</p>
+              </div>
+            </div>
+          ) : (
+            <div className="results-top"><div><span className="price-results-kicker">Прайс-лист</span><h3>Стоимость ремонта</h3><p>После выбора модели здесь появится список работ и их стоимость.</p></div></div>
+          )}
           {error && <FormError>{error}</FormError>}
           {loading.details ? <div className="price-loading"><LoaderCircle className="spin" size={24} /><span>Собираем актуальные цены...</span></div> : details ? (
             <>
