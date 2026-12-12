@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import type { BookingPayload, BookingResult, EquipmentType, Filial } from '../lib/types'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, MapPin, Phone, Smartphone, UserRound, Wrench } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, MapPin, Phone, Smartphone, UserRound, Wrench } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { getErrorMessage } from '../lib/utils'
@@ -22,6 +22,207 @@ const toNovosibirskInput = (date: Date): string => {
   }).formatToParts(date).reduce<Record<string, string>>((result, part) => { result[part.type] = part.value; return result }, {})
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`
 }
+
+
+const dateKeyFromUtc = (date: Date) => {
+  const year = date.getUTCFullYear()
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0')
+  const day = String(date.getUTCDate()).padStart(2, '0')
+  return year + '-' + month + '-' + day
+}
+
+const shiftMonth = (monthKey: string, delta: number) => {
+  const [year, month] = monthKey.split('-').map(Number)
+  return dateKeyFromUtc(new Date(Date.UTC(year, month - 1 + delta, 1))).slice(0, 7)
+}
+
+const getCalendarDays = (monthKey: string) => {
+  const [year, month] = monthKey.split('-').map(Number)
+  const firstDay = new Date(Date.UTC(year, month - 1, 1))
+  const mondayOffset = (firstDay.getUTCDay() + 6) % 7
+  const start = new Date(Date.UTC(year, month - 1, 1 - mondayOffset))
+  return Array.from({ length: 42 }, (_, index) =>
+    dateKeyFromUtc(new Date(start.getTime() + index * 24 * 60 * 60 * 1000))
+  )
+}
+
+const formatCalendarDate = (dateKey: string) => {
+  const [year, month, day] = dateKey.split('-').map(Number)
+  return new Intl.DateTimeFormat('ru-RU', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, day)))
+}
+
+const formatCalendarMonth = (monthKey: string) => {
+  const [year, month] = monthKey.split('-').map(Number)
+  const value = new Intl.DateTimeFormat('ru-RU', {
+    month: 'long', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, 1)))
+  return value.charAt(0).toLocaleUpperCase('ru-RU') + value.slice(1)
+}
+
+function BookingDateTimePicker({ value, minValue, onChange }: {
+  value: string
+  minValue: string
+  onChange: (value: string) => void
+}) {
+  const [calendarOpen, setCalendarOpen] = useState(false)
+  const [visibleMonth, setVisibleMonth] = useState(() => minValue.slice(0, 7))
+  const rootRef = useRef<HTMLDivElement>(null)
+  const selectedDate = value.slice(0, 10)
+  const selectedTime = value.slice(11, 16)
+  const minimumDate = minValue.slice(0, 10)
+  const minimumTime = minValue.slice(11, 16)
+  const minimumMonth = minimumDate.slice(0, 7)
+  const calendarDays = getCalendarDays(visibleMonth)
+  const today = toNovosibirskInput(new Date()).slice(0, 10)
+  const hour = selectedTime.slice(0, 2)
+  const minute = selectedTime.slice(3, 5)
+  const sameMinimumDay = selectedDate === minimumDate
+
+  useEffect(() => {
+    if (!calendarOpen) return
+    const handlePointer = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setCalendarOpen(false)
+    }
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setCalendarOpen(false)
+    }
+    document.addEventListener('mousedown', handlePointer)
+    document.addEventListener('keydown', handleKey)
+    return () => {
+      document.removeEventListener('mousedown', handlePointer)
+      document.removeEventListener('keydown', handleKey)
+    }
+  }, [calendarOpen])
+
+  const hours = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, '0'))
+    .filter((item) => !sameMinimumDay || item >= minimumTime.slice(0, 2))
+    .map((item) => ({ value: item, label: item }))
+
+  const minutes = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, '0'))
+    .filter((item) => !sameMinimumDay || hour !== minimumTime.slice(0, 2) || item >= minimumTime.slice(3, 5))
+    .map((item) => ({ value: item, label: item }))
+
+  const chooseDate = (dateKey: string) => {
+    const previousTime = selectedTime || '12:00'
+    const nextTime = dateKey === minimumDate && previousTime < minimumTime ? minimumTime : previousTime
+    onChange(dateKey + 'T' + nextTime)
+    setCalendarOpen(false)
+  }
+
+  const chooseHour = (nextHour: string) => {
+    if (!selectedDate) return
+    let nextMinute = minute || '00'
+    if (sameMinimumDay && nextHour === minimumTime.slice(0, 2) && nextMinute < minimumTime.slice(3, 5)) {
+      nextMinute = minimumTime.slice(3, 5)
+    }
+    onChange(selectedDate + 'T' + nextHour + ':' + nextMinute)
+  }
+
+  const chooseMinute = (nextMinute: string) => {
+    if (!selectedDate || !hour) return
+    onChange(selectedDate + 'T' + hour + ':' + nextMinute)
+  }
+
+  const openCalendar = () => {
+    setVisibleMonth(selectedDate ? selectedDate.slice(0, 7) : minimumMonth)
+    setCalendarOpen((current) => !current)
+  }
+
+  return (
+    <div className="booking-datetime-control" ref={rootRef}>
+      <div className="booking-date-picker">
+        <button
+          type="button"
+          className="booking-date-trigger"
+          aria-haspopup="dialog"
+          aria-expanded={calendarOpen}
+          onClick={openCalendar}
+        >
+          <CalendarDays size={19} />
+          <span className="booking-date-trigger-copy">
+            <small>Дата посещения</small>
+            <strong>{selectedDate ? formatCalendarDate(selectedDate) : 'Выберите дату'}</strong>
+          </span>
+          <ChevronRight className={calendarOpen ? 'is-rotated' : ''} size={17} />
+        </button>
+        {calendarOpen && (
+          <div className="booking-calendar-popover" role="dialog" aria-label="Выбор даты посещения">
+            <div className="booking-calendar-header">
+              <strong>{formatCalendarMonth(visibleMonth)}</strong>
+              <div>
+                <button
+                  type="button"
+                  aria-label="Предыдущий месяц"
+                  disabled={visibleMonth <= minimumMonth}
+                  onClick={() => setVisibleMonth((current) => shiftMonth(current, -1))}
+                ><ChevronLeft size={18} /></button>
+                <button
+                  type="button"
+                  aria-label="Следующий месяц"
+                  onClick={() => setVisibleMonth((current) => shiftMonth(current, 1))}
+                ><ChevronRight size={18} /></button>
+              </div>
+            </div>
+            <div className="booking-calendar-weekdays">
+              {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((day) => <span key={day}>{day}</span>)}
+            </div>
+            <div className="booking-calendar-days">
+              {calendarDays.map((dateKey) => {
+                const inMonth = dateKey.slice(0, 7) === visibleMonth
+                const disabled = dateKey < minimumDate
+                return (
+                  <button
+                    key={dateKey}
+                    type="button"
+                    disabled={disabled || !inMonth}
+                    aria-label={formatCalendarDate(dateKey)}
+                    aria-pressed={dateKey === selectedDate}
+                    className={[
+                      'booking-calendar-day',
+                      !inMonth ? 'is-outside-month' : '',
+                      dateKey === selectedDate ? 'is-selected' : '',
+                      dateKey === today ? 'is-today' : '',
+                    ].filter(Boolean).join(' ')}
+                    onClick={() => chooseDate(dateKey)}
+                  >
+                    {Number(dateKey.slice(8, 10))}
+                  </button>
+                )
+              })}
+            </div>
+            <div className="booking-calendar-footer">
+              <span>Минимум — через час от текущего времени</span>
+              <button type="button" onClick={() => setCalendarOpen(false)}>Закрыть</button>
+            </div>
+          </div>
+        )}
+      </div>
+      <div className="booking-time-picker">
+        <span className="booking-time-label"><Clock3 size={16} /> Время</span>
+        <div className="booking-time-selects">
+          <CustomSelect
+            value={hour}
+            options={hours}
+            onChange={chooseHour}
+            placeholder="Час"
+            disabled={!selectedDate}
+          />
+          <span className="booking-time-separator">:</span>
+          <CustomSelect
+            value={minute}
+            options={minutes}
+            onChange={chooseMinute}
+            placeholder="Мин."
+            disabled={!selectedDate || !hour}
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 
 export default function BookingPage() {
   const [searchParams] = useSearchParams()
@@ -79,6 +280,10 @@ export default function BookingPage() {
     event.preventDefault()
     setError('')
     setSuccess(null)
+    if (!form.coming_date || form.coming_date < minDate) {
+      setError('Выберите дату и время не раньше чем через час.')
+      return
+    }
     if (!personalDataConsent) {
       setError('Для отправки заявки необходимо дать отдельное согласие на обработку персональных данных.')
       return
@@ -146,7 +351,7 @@ export default function BookingPage() {
 
                 <div className="form-section-label">Филиал и время</div>
                 <label className="field"><span className="field-label">Филиал *</span><CustomSelect value={form.filial_id} onChange={(value) => setForm((current) => ({ ...current, filial_id: value }))} options={filials.map((filial) => ({ value: String(filial.id), label: filial.name }))} placeholder="Выберите филиал" disabled={loadingData} /></label>
-                <label className="field"><span className="field-label">Дата и время *</span><div className="input-wrap input-wrap--datetime"><CalendarDays size={17} /><input type="datetime-local" min={minDate} value={form.coming_date} onChange={update('coming_date')} required /></div><span className="field-hint">Время указывается по Новосибирску. Можно прийти в любое рабочее время — выбранное время нужно для планирования загрузки филиала.</span></label>
+                <div className="field booking-datetime-field"><span className="field-label">Дата и время *</span><BookingDateTimePicker value={form.coming_date} minValue={minDate} onChange={(value) => setForm((current) => ({ ...current, coming_date: value }))} /><span className="field-hint">Время указывается по Новосибирску. Можно прийти в любое рабочее время — выбранное время нужно для планирования загрузки филиала.</span></div>
 
                 <div className="honeypot" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></label></div>
                 <label className="booking-consent">
