@@ -111,7 +111,7 @@ function isFeaturedType(name: string) {
 
 function featuredBrandRank(name: string) {
   const brand = name.trim().toLowerCase().replace(/ё/g, 'е')
-  const priority = ['apple', 'samsung', 'tecno', 'infinix', 'xiaomi', 'redmi', 'poco']
+  const priority = ['apple', 'samsung', 'tecno', 'infinix']
   return priority.findIndex((item) => brand.includes(item))
 }
 
@@ -272,6 +272,33 @@ export default function PricesPage() {
     return query ? brands.filter((brand) => brand.name.toLowerCase().includes(query)) : brands
   }, [brands, brandSearch])
 
+  const typeGroups = useMemo(() => {
+    const ordered = [...filteredTypes].sort((a, b) => Number(isFeaturedType(b.name)) - Number(isFeaturedType(a.name)))
+    const featured = ordered.filter((type) => isFeaturedType(type.name)).slice(0, 2)
+    const featuredIds = new Set(featured.map((type) => String(type.id)))
+
+    return {
+      featured,
+      regular: ordered.filter((type) => !featuredIds.has(String(type.id))),
+    }
+  }, [filteredTypes])
+
+  const brandGroups = useMemo(() => {
+    const ordered = [...filteredBrands].sort((a, b) => {
+      const rankA = featuredBrandRank(a.name)
+      const rankB = featuredBrandRank(b.name)
+      return (rankA === -1 ? 99 : rankA) - (rankB === -1 ? 99 : rankB)
+    })
+    const indexed = ordered.map((brand, index) => ({ brand, index }))
+    const featured = indexed.filter(({ brand }) => isFeaturedBrand(brand.name)).slice(0, 4)
+    const featuredIds = new Set(featured.map(({ brand }) => String(brand.id)))
+
+    return {
+      featured,
+      regular: indexed.filter(({ brand }) => !featuredIds.has(String(brand.id))),
+    }
+  }, [filteredBrands])
+
   const visiblePrices = useMemo<PriceRow[]>(() => {
     const prices = details?.prices || []
     const query = search.trim().toLowerCase()
@@ -385,13 +412,27 @@ export default function PricesPage() {
                 <input value={typeSearch} onChange={(event) => setTypeSearch(event.target.value)} placeholder="Найти тип устройства" />
               </label>
               {loading.types ? <LoadingLine label="Загружаем типы устройств" /> : (
-                <div className="repair-type-grid repair-type-grid-inline">
-                  {[...filteredTypes].sort((a, b) => Number(isFeaturedType(b.name)) - Number(isFeaturedType(a.name))).map((type) => (
-                    <button key={type.id} type="button" className={`repair-type-card ${isFeaturedType(type.name) ? 'is-featured' : ''} ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
-                      <span className="repair-type-card-icon"><svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(type.name)} /></svg></span>
-                      <strong>{type.name}</strong>
-                    </button>
-                  ))}
+                <div className="repair-type-grid repair-type-grid-inline repair-type-grid-groups">
+                  {!!typeGroups.featured.length && (
+                    <div className={`repair-type-featured-row ${typeGroups.featured.length === 1 ? 'is-single' : ''}`}>
+                      {typeGroups.featured.map((type) => (
+                        <button key={type.id} type="button" className={`repair-type-card is-featured ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
+                          <span className="repair-type-card-icon"><svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(type.name)} /></svg></span>
+                          <strong>{type.name}</strong>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {!!typeGroups.regular.length && (
+                    <div className="repair-type-regular-grid">
+                      {typeGroups.regular.map((type) => (
+                        <button key={type.id} type="button" className={`repair-type-card ${String(type.id) === selectedType ? 'is-selected' : ''}`} onClick={() => chooseType(type)}>
+                          <span className="repair-type-card-icon"><svg className="device-type-icon" viewBox="0 0 24 24" aria-hidden="true"><use href={equipmentIconHref(type.name)} /></svg></span>
+                          <strong>{type.name}</strong>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   {!filteredTypes.length && <div className="custom-picker-empty">Тип устройства не найден</div>}
                 </div>
               )}
@@ -415,19 +456,39 @@ export default function PricesPage() {
                     <Search size={16} />
                     <input value={brandSearch} onChange={(event) => setBrandSearch(event.target.value)} placeholder="Найти бренд" />
                   </label>
-                  <div className="brand-picker repair-brand-grid">
-                    {[...filteredBrands].sort((a, b) => { const rankA = featuredBrandRank(a.name); const rankB = featuredBrandRank(b.name); return (rankA === -1 ? 99 : rankA) - (rankB === -1 ? 99 : rankB) }).map((brand, index) => (
-                      <button
-                        key={brand.id}
-                        type="button"
-                        className={`brand-choice repair-brand-choice ${isFeaturedBrand(brand.name) ? 'is-featured' : ''} ${String(brand.id) === selectedBrand ? 'is-selected' : ''}`}
-                        onClick={() => chooseBrand(brand)}
-                      >
-                        <BrandMark name={brand.name} index={index} logoUrl={brand.logo_url} />
-                        <span>{brand.name}</span>
-                        {String(brand.id) === selectedBrand && <Check size={15} />}
-                      </button>
-                    ))}
+                  <div className="brand-picker repair-brand-grid repair-brand-grid-groups">
+                    {!!brandGroups.featured.length && (
+                      <div className="repair-brand-featured-row">
+                        {brandGroups.featured.map(({ brand, index }) => (
+                          <button
+                            key={brand.id}
+                            type="button"
+                            className={`brand-choice repair-brand-choice is-featured ${String(brand.id) === selectedBrand ? 'is-selected' : ''}`}
+                            onClick={() => chooseBrand(brand)}
+                          >
+                            <BrandMark name={brand.name} index={index} logoUrl={brand.logo_url} />
+                            <span>{brand.name}</span>
+                            {String(brand.id) === selectedBrand && <Check size={15} />}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    {!!brandGroups.regular.length && (
+                      <div className="repair-brand-regular-grid">
+                        {brandGroups.regular.map(({ brand, index }) => (
+                          <button
+                            key={brand.id}
+                            type="button"
+                            className={`brand-choice repair-brand-choice ${String(brand.id) === selectedBrand ? 'is-selected' : ''}`}
+                            onClick={() => chooseBrand(brand)}
+                          >
+                            <BrandMark name={brand.name} index={index} logoUrl={brand.logo_url} />
+                            <span>{brand.name}</span>
+                            {String(brand.id) === selectedBrand && <Check size={15} />}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     {!filteredBrands.length && <div className="custom-picker-empty">Бренд не найден</div>}
                   </div>
                 </>
