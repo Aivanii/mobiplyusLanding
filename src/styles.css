@@ -6391,3 +6391,39 @@ body, :root.dark body { background: var(--bg) !important; }
   line-height: 1.65;
 }
 .not-found-page .button { min-width: 160px; }
+
+
+/* Keep touch scrolling responsive on iPad and other touch devices. */
+@media (hover: none) and (pointer: coarse) {
+  html,
+  body,
+  .price-table-wrap {
+    scroll-behavior: auto !important;
+  }
+
+  body,
+  :root.dark body,
+  :root:not(.dark) body {
+    background-attachment: scroll !important;
+  }
+
+  .app-shell::before {
+    display: none !important;
+  }
+
+  .site-header {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--surface) !important;
+  }
+
+  .home-popular-card:hover,
+  .home-service-link:hover,
+  .stock-card:hover,
+  .repair-type-card:hover,
+  .repair-brand-choice:hover,
+  .price-row-booking:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
