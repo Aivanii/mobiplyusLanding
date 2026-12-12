@@ -108,7 +108,7 @@ export default function HomePage() {
 
         <figure className="home-hero-visual">
           <img
-            src={`${import.meta.env.BASE_URL}images/repair-technician-original.png`}
+            src="https://images.pexels.com/photos/6755148/pexels-photo-6755148.jpeg?auto=compress&cs=tinysrgb&w=1800"
             alt="Специалист ремонтирует электронную плату под микроскопом"
             fetchPriority="high"
           />
