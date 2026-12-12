@@ -90,6 +90,16 @@ function AnalyticsTracker() {
   return null
 }
 
+function ScrollToTop() {
+  const location = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [location.pathname])
+
+  return null
+}
+
 function RouteMotion({ children }: { children: ReactNode }) {
   const location = useLocation()
   return (
@@ -150,6 +160,7 @@ export default function App() {
       <div className="app-shell">
       <div className="ambient ambient--one" /><div className="ambient ambient--two" />
       <Header theme={theme} themeMode={themeMode} onCycleTheme={cycleTheme} />
+      <ScrollToTop />
       <AnalyticsTracker />
       <RouteMotion>
         <Routes>
