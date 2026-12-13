@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { EquipmentType, PriceBrand, PriceDetails, PriceModel, PriceRow } from '../lib/types'
 import {
-  CalendarDays, Check, LoaderCircle, Search, SlidersHorizontal, Smartphone,
+  CalendarDays, Check, Info, LoaderCircle, Search, SlidersHorizontal,
 } from 'lucide-react'
 import { api } from '../lib/api'
 import { getErrorMessage, money } from '../lib/utils'
 import BrandMark from '../components/BrandMark'
+import { BRAND_ICON_URL } from '../lib/branding'
 import { FormError, LoadingLine, PageIntro } from '../components/SiteShell'
 import { normalizeEquipmentTypes } from '../lib/publicData'
 import { trackEvent } from '../lib/analytics'
@@ -375,6 +376,11 @@ export default function PricesPage() {
     <div className={`inner-page page-container price-page `}>
       <PageIntro title="Цены на ремонт" description="Выберите тип устройства, бренд и модель, чтобы посмотреть доступные работы и их стоимость." />
 
+      <div className="price-disclaimer" role="note">
+        <Info size={18} aria-hidden="true" />
+        <p><strong>Обратите внимание.</strong> Цены ориентировочные и не являются публичной офертой. Итоговая стоимость зависит от состояния устройства и результатов диагностики. Перед ремонтом мастер согласует с вами стоимость работ.</p>
+      </div>
+
       <section className="price-explorer price-explorer-single">
         <div className="explorer-sidebar repair-wizard">
           <div className="repair-wizard-heading">
@@ -508,7 +514,7 @@ export default function PricesPage() {
                   <span className="repair-wizard-selected-label">Выбранная модель</span>
                   <div className="repair-wizard-selected-model">
                     <span className="repair-model-option-image repair-model-option-image--selected">
-                      <Smartphone className="repair-model-option-image-fallback" size={23} />
+                      <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                       {selectedModelImage && (
                         <img
                           src={selectedModelImage}
@@ -538,7 +544,7 @@ export default function PricesPage() {
                     {loading.models ? <div className="custom-picker-empty"><LoaderCircle className="spin" size={18} /> Загружаем модели…</div> : models.length ? models.map((model) => (
                       <button key={model.id} type="button" className="repair-model-option" onClick={() => chooseModel(model)}>
                         <span className="repair-model-option-image">
-                          <Smartphone className="repair-model-option-image-fallback" size={22} />
+                          <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                           {model.image_url && (
                             <img
                               src={model.image_url}
@@ -562,7 +568,7 @@ export default function PricesPage() {
           {selectedModel ? (
             <div className="price-model-overview">
               <span className="price-model-overview__image">
-                <Smartphone className="repair-model-option-image-fallback" size={30} />
+                <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                 {selectedModelImage && (
                   <img
                     src={selectedModelImage}
