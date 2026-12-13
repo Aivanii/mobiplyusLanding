@@ -96,6 +96,14 @@ function updatePageSeo(pathname: string) {
     document.head.appendChild(canonical)
   }
   canonical.href = canonicalUrl
+  let languageAlternate = document.head.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="ru-RU"]')
+  if (!languageAlternate) {
+    languageAlternate = document.createElement('link')
+    languageAlternate.rel = 'alternate'
+    languageAlternate.hreflang = 'ru-RU'
+    document.head.appendChild(languageAlternate)
+  }
+  languageAlternate.href = canonicalUrl
 
   setMeta('meta[name="description"]', 'name', 'description', page.description)
   setMeta('meta[name="robots"]', 'name', 'robots', page.robots || 'index, follow, max-image-preview:large')
