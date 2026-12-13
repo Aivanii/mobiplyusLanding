@@ -6634,7 +6634,7 @@ body, :root.dark body { background: var(--bg) !important; }
   width: 100%;
 }
 .repair-model-option-image--selected {
-  --model-photo-radius: 17px;
+  --model-photo-radius: 16px;
   width: 88px;
   height: 88px;
   flex-basis: 88px;
@@ -6653,7 +6653,7 @@ body, :root.dark body { background: var(--bg) !important; }
   margin-bottom: 20px;
 }
 .price-model-overview__image {
-  --model-photo-radius: 19px;
+  --model-photo-radius: 16px;
   position: relative;
   display: flex;
   align-items: center;
@@ -6721,7 +6721,7 @@ body, :root.dark body { background: var(--bg) !important; }
     font-size: 9px;
   }
   .repair-model-option-image--selected {
-    --model-photo-radius: 16px;
+    --model-photo-radius: 14px;
     width: 72px;
     height: 72px;
     flex-basis: 72px;
@@ -6734,7 +6734,7 @@ body, :root.dark body { background: var(--bg) !important; }
     gap: 12px;
   }
   .price-model-overview__image {
-    --model-photo-radius: 16px;
+    --model-photo-radius: 14px;
     width: 96px;
     height: 96px;
     flex-basis: 96px;
