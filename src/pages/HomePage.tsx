@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Smartphone } from 'lucide-react'
+import { ArrowUpRight, Smartphone, Stethoscope } from 'lucide-react'
 import { trackEvent } from '../lib/analytics'
 import { api } from '../lib/api'
 import type { PopularModel } from '../lib/types'
@@ -120,6 +120,14 @@ export default function HomePage() {
             <Link to="/prices" className="home-secondary-link" onClick={() => trackEvent('click', '/', 'prices')}>
               Посмотреть цены <ArrowUpRight size={17} />
             </Link>
+          </div>
+          <div className="diagnostic-promo diagnostic-promo--home">
+            <span className="diagnostic-promo__icon"><Stethoscope size={21} /></span>
+            <div className="diagnostic-promo__copy">
+              <strong>Не уверены, что именно сломалось?</strong>
+              <p>Запишитесь через сайт — диагностика будет бесплатной.</p>
+            </div>
+            <Link to="/booking" className="diagnostic-promo__link" onClick={() => trackEvent('click', '/', 'free_diagnostics_booking')}>Записаться</Link>
           </div>
         </div>
 
