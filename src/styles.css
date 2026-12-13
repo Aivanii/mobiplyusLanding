@@ -6593,12 +6593,12 @@ body, :root.dark body { background: var(--bg) !important; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 16px;
   background: var(--surface-soft);
   color: var(--muted);
 }
@@ -6613,9 +6613,10 @@ body, :root.dark body { background: var(--bg) !important; }
   display: block;
   width: 100%;
   height: 100%;
-  padding: 3px;
+  padding: 1px;
   object-fit: contain;
-  background: var(--surface);
+  border-radius: inherit;
+  background: transparent;
 }
 .repair-model-option-copy {
   flex: 1 1 auto;
@@ -6627,10 +6628,10 @@ body, :root.dark body { background: var(--bg) !important; }
   width: 100%;
 }
 .repair-model-option-image--selected {
-  width: 72px;
-  height: 72px;
-  flex-basis: 72px;
-  border-radius: 12px;
+  width: 88px;
+  height: 88px;
+  flex-basis: 88px;
+  border-radius: 17px;
 }
 .repair-wizard-selected-model > strong {
   min-width: 0;
@@ -6650,12 +6651,12 @@ body, :root.dark body { background: var(--bg) !important; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 112px;
-  height: 112px;
-  flex: 0 0 112px;
+  width: 132px;
+  height: 132px;
+  flex: 0 0 132px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: 19px;
   background: var(--surface-soft);
   color: var(--muted);
 }
@@ -6665,9 +6666,10 @@ body, :root.dark body { background: var(--bg) !important; }
   display: block;
   width: 100%;
   height: 100%;
-  padding: 7px;
+  padding: 2px;
   object-fit: contain;
-  background: var(--surface);
+  border-radius: inherit;
+  background: transparent;
 }
 .price-model-overview__copy {
   min-width: 0;
@@ -6693,10 +6695,10 @@ body, :root.dark body { background: var(--bg) !important; }
     padding: 8px;
   }
   .repair-model-option-image {
-    width: 48px;
-    height: 48px;
-    flex-basis: 48px;
-    border-radius: 9px;
+    width: 62px;
+    height: 62px;
+    flex-basis: 62px;
+    border-radius: 14px;
   }
   .repair-model-option-copy strong {
     font-size: 11px;
@@ -6707,9 +6709,9 @@ body, :root.dark body { background: var(--bg) !important; }
     font-size: 9px;
   }
   .repair-model-option-image--selected {
-    width: 58px;
-    height: 58px;
-    flex-basis: 58px;
+    width: 72px;
+    height: 72px;
+    flex-basis: 72px;
   }
   .repair-wizard-selected-model > strong {
     font-size: 13px;
@@ -6719,10 +6721,10 @@ body, :root.dark body { background: var(--bg) !important; }
     gap: 12px;
   }
   .price-model-overview__image {
-    width: 82px;
-    height: 82px;
-    flex-basis: 82px;
-    border-radius: 12px;
+    width: 96px;
+    height: 96px;
+    flex-basis: 96px;
+    border-radius: 16px;
   }
   .price-model-overview__copy h3 {
     font-size: 18px;
