@@ -264,6 +264,8 @@ export default function PricesPage() {
   const selectedModelItem = models.find((model) => String(model.id) === selectedModel)
   const selectedModelName = selectedModelItem?.name || ''
   const selectedModelImage = selectedModelItem?.image_url || details?.image_url || null
+  const selectedModelSmallImage = selectedModelItem?.image_thumb_url || details?.image_thumb_url || selectedModelImage
+  const selectedModelPreviewImage = selectedModelItem?.image_preview_url || details?.image_preview_url || selectedModelImage
 
   const filteredTypes = useMemo(() => {
     const query = typeSearch.trim().toLowerCase()
@@ -517,9 +519,10 @@ export default function PricesPage() {
                       <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                       {selectedModelImage && (
                         <img
-                          src={selectedModelImage}
+                          src={selectedModelSmallImage}
                           alt={selectedModelName || (details ? details.model : 'Фотография модели')}
                           loading="lazy"
+                          decoding="async"
                           onError={(event) => { event.currentTarget.style.display = 'none' }}
                         />
                       )}
@@ -547,9 +550,10 @@ export default function PricesPage() {
                           <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                           {model.image_url && (
                             <img
-                              src={model.image_url}
+                              src={model.image_thumb_url || model.image_url}
                               alt={model.name}
                               loading="lazy"
+                              decoding="async"
                               onError={(event) => { event.currentTarget.style.display = 'none' }}
                             />
                           )}
@@ -571,9 +575,10 @@ export default function PricesPage() {
                 <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                 {selectedModelImage && (
                   <img
-                    src={selectedModelImage}
+                    src={selectedModelPreviewImage}
                     alt={details ? `${details.brand} ${details.model}` : selectedModelName}
                     loading="lazy"
+                    decoding="async"
                     onError={(event) => { event.currentTarget.style.display = 'none' }}
                   />
                 )}
