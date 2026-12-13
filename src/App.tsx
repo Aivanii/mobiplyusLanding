@@ -14,49 +14,61 @@ import LegalPage from './pages/LegalPage'
 import AnalyticsConsentBanner from './components/AnalyticsConsentBanner'
 import { trackEvent } from './lib/analytics'
 
-const pageSeo: Record<string, { title: string; description: string }> = {
+const SEO_ORIGIN = 'https://promo.mobiplyus.ru'
+
+type PageSeo = { title: string; description: string; canonicalPath: string; robots?: string }
+
+const pageSeo: Record<string, PageSeo> = {
   '/': {
-    title: 'Моби+ — ремонт смартфонов и техники',
-    description: 'Сервисный центр Моби+. Онлайн-запись на ремонт смартфонов и другой техники, цены на работы, проверка статуса заказа, аксессуары и запчасти.',
+    title: 'Моби+ — ремонт телефонов и техники в Новосибирске',
+    description: 'Сервисные центры Моби+ в Новосибирске: ремонт смартфонов и другой техники, онлайн-запись на бесплатную диагностику, цены и проверка статуса ремонта.',
+    canonicalPath: '/',
   },
   '/booking': {
-    title: 'Запись на ремонт — Моби+',
-    description: 'Оставьте онлайн-заявку на ремонт смартфона или другой техники в сервисном центре Моби+.',
+    title: 'Бесплатная диагностика и запись на ремонт — Моби+',
+    description: 'Запишитесь онлайн в сервисный центр Моби+ в Новосибирске. Бесплатная диагностика при записи через сайт. Выберите филиал и удобное время.',
+    canonicalPath: '/booking/',
   },
   '/prices': {
-    title: 'Цены на ремонт телефонов и техники — Моби+',
-    description: 'Подберите тип устройства, бренд и модель, чтобы посмотреть доступные работы и цены на ремонт.',
+    title: 'Цены на ремонт телефонов в Новосибирске — Моби+',
+    description: 'Ориентировочные цены на ремонт iPhone, Samsung, Xiaomi и другой техники в сервисных центрах Моби+ в Новосибирске. Итоговую стоимость согласуем после диагностики.',
+    canonicalPath: '/prices/',
   },
   '/status': {
     title: 'Проверить статус ремонта — Моби+',
-    description: 'Узнайте текущий статус заказа на ремонт устройства в сервисном центре Моби+.',
+    description: 'Проверьте, на каком этапе находится ремонт вашего устройства в сервисном центре Моби+.',
+    canonicalPath: '/status/',
+    robots: 'noindex, follow',
   },
   '/accessories': {
-    title: 'Аксессуары — Моби+',
-    description: 'Каталог аксессуаров и информация о наличии товаров в сервисном центре Моби+.',
+    title: 'Аксессуары для телефонов — Моби+ Новосибирск',
+    description: 'Посмотрите каталог аксессуаров для смартфонов и другой техники в Моби+. Уточните стоимость и наличие в сервисных центрах Новосибирска.',
+    canonicalPath: '/accessories/',
   },
   '/parts': {
-    title: 'Запчасти — Моби+',
-    description: 'Каталог запчастей и проверка наличия деталей для ремонта техники в Моби+.',
+    title: 'Запчасти для телефонов и техники — Моби+',
+    description: 'Каталог запчастей для ремонта смартфонов и другой техники. Посмотрите наличие деталей в сервисных центрах Моби+ в Новосибирске.',
+    canonicalPath: '/parts/',
   },
   '/privacy': {
     title: 'Политика конфиденциальности — Моби+',
-    description: 'Информация об обработке и защите персональных данных пользователей сайта Моби+.',
+    description: 'Как Моби+ обрабатывает и защищает персональные данные пользователей сайта и онлайн-сервисов.',
+    canonicalPath: '/privacy/',
   },
   '/consent': {
-    title: 'Согласие на обработку данных — Моби+',
-    description: 'Условия согласия на обработку персональных данных при использовании сайта Моби+.',
+    title: 'Согласие на обработку персональных данных — Моби+',
+    description: 'Условия и порядок предоставления согласия на обработку персональных данных при записи на ремонт через сайт Моби+.',
+    canonicalPath: '/consent/',
   },
   '/terms': {
-    title: 'Условия использования — Моби+',
-    description: 'Условия использования сайта и онлайн-сервисов Моби+.',
+    title: 'Условия использования сайта — Моби+',
+    description: 'Правила использования сайта, онлайн-записи и других цифровых сервисов компании Моби+.',
+    canonicalPath: '/terms/',
   },
 }
 
 function updatePageSeo(pathname: string) {
-  const page = pageSeo[pathname] || { title: 'Страница не найдена — Моби+', description: 'Запрошенная страница не найдена. Вернитесь на главную страницу Моби+.' }
-  document.title = page.title
-
+  const page = pageSeo[pathname]
   const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
     let element = document.head.querySelector<HTMLMetaElement>(selector)
     if (!element) {
@@ -67,9 +79,32 @@ function updatePageSeo(pathname: string) {
     element.content = content
   }
 
+  if (!page) {
+    document.title = 'Страница не найдена — Моби+'
+    setMeta('meta[name="description"]', 'name', 'description', 'Запрошенная страница не найдена. Вернитесь на главную страницу Моби+.')
+    setMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow')
+    document.head.querySelector('link[rel="canonical"]')?.remove()
+    return
+  }
+
+  document.title = page.title
+  const canonicalUrl = SEO_ORIGIN + page.canonicalPath
+  let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (!canonical) {
+    canonical = document.createElement('link')
+    canonical.rel = 'canonical'
+    document.head.appendChild(canonical)
+  }
+  canonical.href = canonicalUrl
+
   setMeta('meta[name="description"]', 'name', 'description', page.description)
+  setMeta('meta[name="robots"]', 'name', 'robots', page.robots || 'index, follow, max-image-preview:large')
+  setMeta('meta[property="og:type"]', 'property', 'og:type', 'website')
+  setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Моби+')
+  setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl)
   setMeta('meta[property="og:title"]', 'property', 'og:title', page.title)
   setMeta('meta[property="og:description"]', 'property', 'og:description', page.description)
+  setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary')
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', page.title)
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', page.description)
 }
