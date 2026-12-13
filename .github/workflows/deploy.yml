@@ -37,19 +37,78 @@ jobs:
       - name: Create static entry points for app routes
         run: |
           for route in prices status accessories parts booking privacy consent terms; do
+            case "$route" in
+              prices)
+                title="Цены на ремонт телефонов в Новосибирске — Моби+"
+                description="Ориентировочные цены на ремонт iPhone, Samsung, Xiaomi и другой техники в сервисных центрах Моби+ в Новосибирске."
+                robots="index, follow"
+                ;;
+              booking)
+                title="Бесплатная диагностика и запись на ремонт — Моби+"
+                description="Запишитесь онлайн в сервисный центр Моби+ в Новосибирске. Бесплатная диагностика при записи через сайт."
+                robots="index, follow"
+                ;;
+              status)
+                title="Проверить статус ремонта — Моби+"
+                description="Проверьте, на каком этапе находится ремонт вашего устройства в сервисном центре Моби+."
+                robots="noindex, follow"
+                ;;
+              accessories)
+                title="Аксессуары для телефонов — Моби+ Новосибирск"
+                description="Каталог аксессуаров для смартфонов и другой техники. Стоимость и наличие в сервисных центрах Моби+ в Новосибирске."
+                robots="index, follow"
+                ;;
+              parts)
+                title="Запчасти для телефонов и техники — Моби+"
+                description="Каталог запчастей для ремонта смартфонов и другой техники в сервисных центрах Моби+ в Новосибирске."
+                robots="index, follow"
+                ;;
+              privacy)
+                title="Политика конфиденциальности — Моби+"
+                description="Как Моби+ обрабатывает и защищает персональные данные пользователей сайта и онлайн-сервисов."
+                robots="index, follow"
+                ;;
+              consent)
+                title="Согласие на обработку персональных данных — Моби+"
+                description="Условия предоставления согласия на обработку персональных данных при записи на ремонт через сайт Моби+."
+                robots="index, follow"
+                ;;
+              terms)
+                title="Условия использования сайта — Моби+"
+                description="Правила использования сайта, онлайн-записи и других цифровых сервисов компании Моби+."
+                robots="index, follow"
+                ;;
+            esac
+
             mkdir -p "dist/$route"
-            printf '%s\n' \
-              '<!doctype html>' \
-              '<html lang="ru">' \
-              '<head>' \
-              '  <meta charset="UTF-8">' \
-              '  <meta name="viewport" content="width=device-width, initial-scale=1">' \
-              '  <title>Моби+</title>' \
-              "  <script>var base = window.location.pathname.indexOf('/mobiplyusLanding/') === 0 ? '/mobiplyusLanding/' : '/'; window.location.replace(base + '#/$route' + window.location.search + window.location.hash);</script>" \
-              '</head>' \
-              '<body></body>' \
-              '</html>' \
-              > "dist/$route/index.html"
+            cat > "dist/$route/index.html" <<EOF
+          <!doctype html>
+          <html lang="ru">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="description" content="$description">
+            <meta name="robots" content="$robots">
+            <meta property="og:type" content="website">
+            <meta property="og:site_name" content="Моби+">
+            <meta property="og:title" content="$title">
+            <meta property="og:description" content="$description">
+            <link rel="canonical" href="https://promo.mobiplyus.ru/$route/">
+            <title>$title</title>
+          </head>
+          <body>
+            <main>
+              <h1>$title</h1>
+              <p>$description</p>
+              <a href="/">Перейти на сайт Моби+</a>
+            </main>
+            <script>
+              var base = window.location.pathname.indexOf('/mobiplyusLanding/') === 0 ? '/mobiplyusLanding/' : '/';
+              window.location.replace(base + '#/$route' + window.location.search + window.location.hash);
+            </script>
+          </body>
+          </html>
+          EOF
           done
 
       - name: Configure GitHub Pages
