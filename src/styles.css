@@ -6731,3 +6731,148 @@ body, :root.dark body { background: var(--bg) !important; }
     font-size: 11px;
   }
 }
+
+
+/* Company mark fallback for price-model thumbnails when no photo is available. */
+.repair-model-option-image .repair-model-company-fallback,
+.price-model-overview__image .repair-model-company-fallback {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: block;
+  width: 76%;
+  height: 76%;
+  padding: 0;
+  object-fit: contain;
+  background: transparent;
+  opacity: .9;
+}
+.repair-model-option-image img:not(.repair-model-company-fallback),
+.price-model-overview__image img:not(.repair-model-company-fallback) {
+  z-index: 2;
+}
+
+/* Helpful notices for free diagnostics and indicative repair prices. */
+.diagnostic-promo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid rgba(118, 85, 199, .2);
+  border-radius: 15px;
+  background: linear-gradient(120deg, rgba(118, 85, 199, .09), rgba(118, 85, 199, .035));
+}
+.diagnostic-promo__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  background: rgba(118, 85, 199, .12);
+  color: #7655c7;
+}
+.diagnostic-promo__copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.diagnostic-promo__copy strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.diagnostic-promo__copy p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.diagnostic-promo--home {
+  max-width: 560px;
+  margin-top: 20px;
+}
+.diagnostic-promo__link {
+  flex: 0 0 auto;
+  color: var(--violet, #7655c7);
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.diagnostic-promo__link:hover {
+  text-decoration: underline;
+}
+.diagnostic-promo--booking {
+  margin: 0 0 20px;
+}
+.price-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: -5px 0 22px;
+  padding: 13px 15px;
+  border: 1px solid rgba(118, 85, 199, .18);
+  border-radius: 14px;
+  background: rgba(118, 85, 199, .055);
+  color: var(--ink);
+}
+.price-disclaimer > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--violet, #7655c7);
+}
+.price-disclaimer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.price-disclaimer strong {
+  color: var(--ink);
+  font-weight: 750;
+}
+:root.dark .diagnostic-promo {
+  border-color: rgba(164, 139, 221, .24);
+  background: linear-gradient(120deg, rgba(118, 85, 199, .2), rgba(118, 85, 199, .1));
+}
+:root.dark .diagnostic-promo__icon {
+  background: rgba(164, 139, 221, .16);
+  color: #b7a0ed;
+}
+:root.dark .price-disclaimer {
+  border-color: rgba(164, 139, 221, .22);
+  background: rgba(118, 85, 199, .12);
+}
+@media (max-width: 680px) {
+  .diagnostic-promo {
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px;
+  }
+  .diagnostic-promo__icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    border-radius: 10px;
+  }
+  .diagnostic-promo__copy strong {
+    font-size: 12px;
+  }
+  .diagnostic-promo__copy p {
+    font-size: 11px;
+  }
+  .diagnostic-promo__link {
+    align-self: center;
+    font-size: 11px;
+  }
+  .price-disclaimer {
+    margin: -4px 0 17px;
+    padding: 11px 12px;
+  }
+  .price-disclaimer p {
+    font-size: 12px;
+  }
+}
