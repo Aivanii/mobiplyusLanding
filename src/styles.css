@@ -6891,3 +6891,12 @@ body, :root.dark body { background: var(--bg) !important; }
     font-size: 12px;
   }
 }
+
+
+/* Device photos use a stable neutral mat in dark mode for clear edge contrast. */
+:root.dark .repair-model-option-image,
+:root.dark .price-model-overview__image {
+  background: #dedbe4 !important;
+  border-color: #c5c0cd !important;
+  color: #5b5662;
+}
