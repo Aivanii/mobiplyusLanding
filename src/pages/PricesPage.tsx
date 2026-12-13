@@ -517,7 +517,7 @@ export default function PricesPage() {
                   <div className="repair-wizard-selected-model">
                     <span className="repair-model-option-image repair-model-option-image--selected">
                       <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
-                      {selectedModelImage && (
+                      {selectedModelSmallImage && (
                         <img
                           src={selectedModelSmallImage}
                           alt={selectedModelName || (details ? details.model : 'Фотография модели')}
@@ -573,7 +573,7 @@ export default function PricesPage() {
             <div className="price-model-overview">
               <span className="price-model-overview__image">
                 <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
-                {selectedModelImage && (
+                {selectedModelPreviewImage && (
                   <img
                     src={selectedModelPreviewImage}
                     alt={details ? `${details.brand} ${details.model}` : selectedModelName}
