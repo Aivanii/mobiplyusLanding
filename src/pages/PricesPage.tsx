@@ -516,8 +516,7 @@ export default function PricesPage() {
                   <span className="repair-wizard-selected-label">Выбранная модель</span>
                   <div className="repair-wizard-selected-model">
                     <span className="repair-model-option-image repair-model-option-image--selected">
-                      <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
-                      {selectedModelSmallImage && (
+                      {selectedModelSmallImage ? (
                         <img
                           src={selectedModelSmallImage}
                           alt={selectedModelName || (details ? details.model : 'Фотография модели')}
@@ -525,6 +524,8 @@ export default function PricesPage() {
                           decoding="async"
                           onError={(event) => { event.currentTarget.style.display = 'none' }}
                         />
+                      ) : (
+                        <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                       )}
                     </span>
                     <strong>{selectedModelName || (details ? details.model : 'Загружаем модель…')}</strong>
@@ -547,8 +548,7 @@ export default function PricesPage() {
                     {loading.models ? <div className="custom-picker-empty"><LoaderCircle className="spin" size={18} /> Загружаем модели…</div> : models.length ? models.map((model) => (
                       <button key={model.id} type="button" className="repair-model-option" onClick={() => chooseModel(model)}>
                         <span className="repair-model-option-image">
-                          <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
-                          {model.image_url && (
+                          {model.image_url ? (
                             <img
                               src={model.image_thumb_url || model.image_url}
                               alt={model.name}
@@ -556,6 +556,8 @@ export default function PricesPage() {
                               decoding="async"
                               onError={(event) => { event.currentTarget.style.display = 'none' }}
                             />
+                          ) : (
+                            <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                           )}
                         </span>
                         <span className="repair-model-option-copy"><strong>{model.name}</strong><small>Модель устройства</small></span>
@@ -572,8 +574,7 @@ export default function PricesPage() {
           {selectedModel ? (
             <div className="price-model-overview">
               <span className="price-model-overview__image">
-                <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
-                {selectedModelPreviewImage && (
+                {selectedModelPreviewImage ? (
                   <img
                     src={selectedModelPreviewImage}
                     alt={details ? `${details.brand} ${details.model}` : selectedModelName}
@@ -581,6 +582,8 @@ export default function PricesPage() {
                     decoding="async"
                     onError={(event) => { event.currentTarget.style.display = 'none' }}
                   />
+                ) : (
+                  <img className="repair-model-company-fallback" src={BRAND_ICON_URL} alt="Моби+" />
                 )}
               </span>
               <div className="price-model-overview__copy">
