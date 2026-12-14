@@ -14,7 +14,7 @@ import LegalPage from './pages/LegalPage'
 import AnalyticsConsentBanner from './components/AnalyticsConsentBanner'
 import { trackEvent } from './lib/analytics'
 
-const SEO_ORIGIN = 'https://promo.mobiplyus.ru'
+const SEO_ORIGIN = 'https://aivanii.github.io/mobiplyusLanding'
 
 type PageSeo = { title: string; description: string; canonicalPath: string; robots?: string }
 
