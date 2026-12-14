@@ -270,7 +270,7 @@ export default function BookingPage() {
   const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     let value = event.target.value
     if (key === 'phone') {
-      const digits = value.replace(/\\D/g, '')
+      const digits = value.replace(/\D/g, '')
       if (digits && digits[0] !== '7' && digits[0] !== '8') {
         value = '+7' + digits
       }
