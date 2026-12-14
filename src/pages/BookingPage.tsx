@@ -37,6 +37,18 @@ const formatRussianPhone = (value: string): string => {
   return formatted
 }
 
+const getPhoneCaretPosition = (formattedValue: string, nationalDigitsBeforeCaret: number): number => {
+  const targetDigits = nationalDigitsBeforeCaret + 1
+  let digitsSeen = 0
+  for (let index = 0; index < formattedValue.length; index += 1) {
+    if (/\d/.test(formattedValue[index])) {
+      digitsSeen += 1
+      if (digitsSeen === targetDigits) return index + 1
+    }
+  }
+  return formattedValue.length
+}
+
 const toNovosibirskInput = (date: Date): string => {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Novosibirsk', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -278,6 +290,7 @@ export default function BookingPage() {
   const [success, setSuccess] = useState<BookingResult | null>(null)
   const [personalDataConsent, setPersonalDataConsent] = useState(false)
   const [phoneTouched, setPhoneTouched] = useState(false)
+  const phoneInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     let alive = true
@@ -303,7 +316,20 @@ export default function BookingPage() {
   const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     let value = event.target.value
     if (key === 'phone') {
+      const input = event.target as HTMLInputElement
+      const rawCaret = input.selectionStart ?? input.value.length
+      const rawDigitsBeforeCaret = input.value.slice(0, rawCaret).replace(/\D/g, '')
+      const nationalDigitsBeforeCaret = rawDigitsBeforeCaret.startsWith('7') || rawDigitsBeforeCaret.startsWith('8')
+        ? Math.max(0, rawDigitsBeforeCaret.length - 1)
+        : rawDigitsBeforeCaret.length
       value = formatRussianPhone(value)
+      const caretPosition = getPhoneCaretPosition(value, nationalDigitsBeforeCaret)
+      window.requestAnimationFrame(() => {
+        const phoneInput = phoneInputRef.current
+        if (phoneInput && document.activeElement === phoneInput) {
+          phoneInput.setSelectionRange(caretPosition, caretPosition)
+        }
+      })
       setPhoneTouched(false)
     }
     if (key === 'device_model' && value.trim() !== requestedModel.trim()) {
@@ -402,7 +428,7 @@ export default function BookingPage() {
                   <label className="field"><span className="field-label">Имя *</span><div className="input-wrap"><UserRound size={16} /><input value={form.name} onChange={update('name')} placeholder="Ваше имя" autoComplete="given-name" required minLength={2} maxLength={255} /></div></label>
                   <label className="field"><span className="field-label">Фамилия *</span><div className="input-wrap"><input value={form.surname} onChange={update('surname')} placeholder="Фамилия" autoComplete="family-name" required maxLength={255} /></div></label>
                 </div>
-                <label className={\`field \${phoneInvalid ? 'is-invalid' : ''}\`}><span className="field-label">Телефон *</span><div className="input-wrap"><Phone size={16} /><input type="tel" value={form.phone} onChange={update('phone')} onBlur={() => setPhoneTouched(true)} placeholder="+7 (999) 123-45-67" autoComplete="tel" inputMode="tel" aria-invalid={phoneInvalid} aria-describedby={phoneInvalid ? 'booking-phone-error' : undefined} required /></div>{phoneInvalid && <span className="field-hint field-hint--error" id="booking-phone-error">Введите номер в формате +7 (999) 123-45-67.</span>}</label>
+                <label className={phoneInvalid ? 'field is-invalid' : 'field'}><span className="field-label">Телефон *</span><div className="input-wrap"><Phone size={16} /><input ref={phoneInputRef} type="tel" value={form.phone} onChange={update('phone')} onBlur={() => setPhoneTouched(true)} placeholder="+7 (999) 123-45-67" autoComplete="tel" inputMode="tel" aria-invalid={phoneInvalid} aria-describedby={phoneInvalid ? 'booking-phone-error' : undefined} required /></div>{phoneInvalid && <span className="field-hint field-hint--error" id="booking-phone-error">Введите номер в формате +7 (999) 123-45-67.</span>}</label>
 
                 <div className="form-section-label">Устройство</div>
                 <div className="form-two-col">
