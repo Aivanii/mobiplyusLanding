@@ -394,6 +394,7 @@ export default function BookingPage() {
       setSuccess(result.booking)
       setForm(initialForm)
       setPersonalDataConsent(false)
+      setPhoneTouched(false)
     } catch (requestError) {
       setError(getErrorMessage(requestError, 'Не удалось создать запись. Проверьте поля и попробуйте ещё раз.'))
     } finally {
@@ -416,7 +417,7 @@ export default function BookingPage() {
               <div className="success-reference"><span>Филиал</span><b>{success.filial}</b></div>
               <div className="success-reference"><span>Дата и время</span><b>{success.coming_date}</b></div>
               <div className="success-reference"><span>Статус</span><b>{success.status}</b></div>
-              <button type="button" className="button button-primary button-wide" onClick={() => setSuccess(null)}>Создать ещё одну запись <ArrowUpRight size={16} /></button>
+              <Link to="/" className="button button-primary button-wide"><ArrowLeft size={16} /> На главную</Link>
             </motion.div>
           ) : (
             <>
