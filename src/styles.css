@@ -784,7 +784,7 @@ img { max-width: 100%; }
 
 /* Визуальная система mobi+ */
 :root {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bg: #f5f2fa;
   --surface: rgba(255,255,255,.88);
   --surface-soft: #f1ecf8;
@@ -818,19 +818,11 @@ img { max-width: 100%; }
 }
 html { background: var(--bg); }
 body {
-  background:
-    radial-gradient(ellipse at 8% 2%, rgba(151,117,225,.16), transparent 34rem),
-    radial-gradient(ellipse at 94% 19%, rgba(223,174,205,.14), transparent 30rem),
-    radial-gradient(ellipse at 42% 76%, rgba(184,170,231,.12), transparent 38rem),
-    var(--bg);
+  background: var(--surface);
   background-attachment: fixed;
 }
 :root.dark body {
-  background:
-    radial-gradient(ellipse at 8% 2%, rgba(111,77,178,.2), transparent 34rem),
-    radial-gradient(ellipse at 94% 19%, rgba(103,58,108,.15), transparent 30rem),
-    radial-gradient(ellipse at 42% 76%, rgba(78,66,133,.13), transparent 38rem),
-    var(--bg);
+  background: var(--surface);
   background-attachment: fixed;
 }
 .app-shell { position: relative; isolation: isolate; background: transparent; }
@@ -841,9 +833,9 @@ body {
   z-index: -1;
   pointer-events: none;
   opacity: .25;
-  background-image: radial-gradient(rgba(103,79,148,.22) .7px, transparent .7px);
+  background-image: none;
   background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  mask-image: none;
 }
 .page-container { width: min(1240px, calc(100% - 72px)); }
 .inner-page { padding-top: 54px; padding-bottom: 76px; }
@@ -892,19 +884,13 @@ body {
   padding: 54px 46px;
   border: 1px solid rgba(133,105,194,.19);
   border-radius: 30px;
-  background:
-    radial-gradient(ellipse at 84% 7%, rgba(208,187,255,.7), transparent 31%),
-    radial-gradient(ellipse at 7% 100%, rgba(246,219,232,.72), transparent 36%),
-    linear-gradient(125deg, rgba(255,255,255,.94), rgba(245,239,255,.9) 54%, rgba(250,242,249,.93));
+  background: var(--surface);
   box-shadow: 0 26px 70px rgba(78,54,119,.1);
   overflow: hidden;
 }
 :root.dark .home-hero {
   border-color: rgba(176,149,244,.2);
-  background:
-    radial-gradient(ellipse at 84% 7%, rgba(108,76,167,.34), transparent 31%),
-    radial-gradient(ellipse at 7% 100%, rgba(104,56,95,.2), transparent 36%),
-    linear-gradient(125deg, rgba(31,26,43,.96), rgba(39,31,57,.94) 54%, rgba(34,26,42,.96));
+  background: var(--surface);
 }
 .home-hero::after {
   content: "";
@@ -956,12 +942,10 @@ body {
   padding: 32px 36px;
   border-radius: 24px;
   border-color: rgba(125,94,194,.2);
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(196,174,255,.43), transparent 42%),
-    linear-gradient(110deg, #eee8ff, #f8edf7);
+  background: var(--surface);
   box-shadow: var(--card-shadow);
 }
-:root.dark .home-bottom-cta { background: linear-gradient(110deg, #322849, #302333); }
+:root.dark .home-bottom-cta { background: var(--surface); }
 .stock-toolbar, .parts-intro-card, .price-explorer, .status-form-card, .status-empty-card,
 .status-result-card, .booking-form-panel, .booking-branch-card, .booking-assurance,
 .legal-document {
@@ -987,8 +971,8 @@ body {
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
 .stock-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: rgba(118,85,199,.35); }
-.stock-product-art { height: 158px; flex: 0 0 auto; background: linear-gradient(135deg, #f1ebff, #f9f1f7 60%, #ebe9fa); }
-:root.dark .stock-product-art { background: linear-gradient(135deg, #302746, #292332 60%, #27283a); }
+.stock-product-art { height: 158px; flex: 0 0 auto; background: var(--surface); }
+:root.dark .stock-product-art { background: var(--surface); }
 .stock-product-icon { width: 70px; height: 70px; border-radius: 22px; box-shadow: 0 12px 30px rgba(70,50,112,.1); }
 .stock-card-body { display: flex; flex: 1; flex-direction: column; padding: 20px; }
 .stock-card-brand { min-height: 22px; margin-bottom: 8px; }
@@ -1022,11 +1006,9 @@ body {
 .price-explorer { border-radius: 24px; }
 .explorer-sidebar {
   padding: 28px;
-  background:
-    radial-gradient(ellipse at 5% 0, rgba(198,176,255,.27), transparent 45%),
-    var(--surface-soft);
+  background: var(--surface);
 }
-:root.dark .explorer-sidebar { background: linear-gradient(160deg, #302743, #272232 80%); }
+:root.dark .explorer-sidebar { background: var(--surface); }
 .explorer-sidebar h2 { font-size: 25px; font-weight: 800; letter-spacing: -.6px; }
 .brand-picker { gap: 9px; }
 .brand-choice { min-height: 52px; padding: 9px 12px; border-radius: 14px; background: rgba(255,255,255,.72); }
@@ -1053,8 +1035,8 @@ body {
 .price-row:hover { background: var(--surface-soft); }
 .price-row-name { font-size: 15px; }
 .price-row-cost { font-size: 17px; font-weight: 800; color: var(--violet-dark); }
-.price-waiting { border-radius: 18px; background: linear-gradient(135deg,var(--surface-soft),rgba(255,255,255,.45)); }
-:root.dark .price-waiting { background: linear-gradient(135deg,#2c2639,#211e2c); }
+.price-waiting { border-radius: 18px; background: var(--surface); }
+:root.dark .price-waiting { background: var(--surface); }
 .status-layout { gap: 24px; }
 .status-form-card, .status-result-card, .status-empty-card { padding: 30px; }
 .status-form-card h2 { font-weight: 800; letter-spacing: -.7px; }
@@ -1063,8 +1045,8 @@ body {
 .booking-layout { gap: 24px; }
 .booking-form-panel, .booking-side-dark { border-radius: 22px; box-shadow: var(--card-shadow); }
 .booking-form-panel { padding: 30px; }
-.booking-side-dark { padding: 28px; border-radius: 22px; background: linear-gradient(135deg,var(--violet-soft),rgba(250,237,248,.72)); }
-:root.dark .booking-side-dark { background: linear-gradient(135deg,#392d52,#2c2338); }
+.booking-side-dark { padding: 28px; border-radius: 22px; background: var(--surface); }
+:root.dark .booking-side-dark { background: var(--surface); }
 .booking-consent { border-radius: 14px; }
 .success-icon { border-radius: 17px; }
 .legal-document { padding: 30px; }
@@ -1075,9 +1057,7 @@ body {
   padding: 34px;
   border: 1px solid rgba(255,255,255,.08);
   border-radius: 26px;
-  background:
-    radial-gradient(ellipse at 90% 0, rgba(152,121,221,.3), transparent 34%),
-    linear-gradient(120deg, #272039, #211d31 55%, #30253b);
+  background: var(--surface);
   box-shadow: 0 22px 60px rgba(31,24,49,.16);
 }
 .footer-top { gap: 52px; padding-bottom: 30px; }
@@ -1146,7 +1126,7 @@ body {
   height: 210px;
   overflow: hidden;
   border-radius: 17px;
-  background: linear-gradient(140deg, #211d2b, #393047);
+  background: var(--surface);
 }
 .home-popular-image > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .home-popular-card:hover .home-popular-image > img { transform: scale(1.045); }
@@ -1349,9 +1329,9 @@ body { scroll-behavior: smooth; }
 .home-popular-image {
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #f8f6fc, #eeeaf6);
+  background: var(--surface);
 }
-:root.dark .home-popular-image { background: linear-gradient(145deg, #292536, #211d2b); }
+:root.dark .home-popular-image { background: var(--surface); }
 .home-popular-image > img {
   width: 100%;
   height: 100%;
@@ -1709,9 +1689,7 @@ body { scroll-behavior: smooth; }
 /* Подвал: отдельная светлая палитра и сохранённая тёмная тема. */
 .site-footer {
   border: 1px solid #e2deeb;
-  background:
-    radial-gradient(ellipse at 92% 0, rgba(151, 124, 207, .12), transparent 36%),
-    linear-gradient(120deg, #f7f5fb, #fff 55%, #f2eef9);
+  background: var(--surface);
   color: #242233;
   box-shadow: 0 16px 42px rgba(31, 24, 49, .07);
 }
@@ -1747,9 +1725,7 @@ body { scroll-behavior: smooth; }
 
 :root.dark .site-footer {
   border-color: rgba(255,255,255,.08);
-  background:
-    radial-gradient(ellipse at 90% 0, rgba(152,121,221,.3), transparent 34%),
-    linear-gradient(120deg, #272039, #211d31 55%, #30253b);
+  background: var(--surface);
   color: #fff;
   box-shadow: 0 22px 60px rgba(31,24,49,.16);
 }
@@ -2038,12 +2014,12 @@ body { scroll-behavior: smooth; }
   place-items: center;
   overflow: hidden;
   border-radius: 12px;
-  background: linear-gradient(110deg, #f8f7fb 25%, #f0edf7 38%, #f8f7fb 58%);
+  background: var(--surface);
 }
 .stock-photo-loading-shimmer {
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.82) 48%, transparent 76%);
+  background: var(--surface);
   transform: translateX(-100%);
   animation: stock-photo-shimmer 1.35s ease-in-out infinite;
 }
@@ -2081,7 +2057,7 @@ body { scroll-behavior: smooth; }
   height: 268px !important;
   min-height: 268px;
   flex-basis: 268px;
-  background: linear-gradient(145deg, #f8f6fc, #eeebf5) !important;
+  background: var(--surface);
 }
 .stock-card--interactive .stock-photo-gallery--empty .stock-product-icon {
   width: 76px;
@@ -3218,7 +3194,7 @@ body,
   overflow: hidden;
   border: 1px solid rgba(118,85,199,.18);
   border-radius: 9px;
-  background: linear-gradient(145deg, rgba(255,255,255,.99), rgba(241,235,255,.94));
+  background: var(--surface);
   color: #64508f;
   box-shadow: 0 2px 7px rgba(18,12,30,.14), inset 0 1px 0 rgba(255,255,255,.9);
 }
@@ -4255,7 +4231,7 @@ body, :root.dark body { background: var(--bg) !important; }
   .home-process-grid li > span { margin-bottom: 8px; }
 }
 
-:root { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+:root { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 
 
 /* Follow-up fixes: keep the device pickers visible and keep the sidebar compact. */
@@ -5305,7 +5281,7 @@ body, :root.dark body { background: var(--bg) !important; }
   padding: 9px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
-  background: linear-gradient(110deg, var(--surface), var(--surface-soft));
+  background: var(--surface);
   color: var(--violet-dark);
   text-align: left;
   cursor: pointer;
@@ -6311,10 +6287,7 @@ body, :root.dark body { background: var(--bg) !important; }
 }
 
 :root:not(.dark) body {
-  background:
-    radial-gradient(ellipse at 7% 0%, rgba(128, 99, 194, .09), transparent 34rem),
-    radial-gradient(ellipse at 94% 24%, rgba(173, 160, 207, .08), transparent 30rem),
-    linear-gradient(180deg, #fbfaff 0%, #f5f4fa 56%, #f8f7fb 100%) !important;
+  background: var(--surface);
   background-attachment: fixed !important;
 }
 
@@ -6331,7 +6304,7 @@ body, :root.dark body { background: var(--bg) !important; }
 }
 
 :root:not(.dark) .home-popular-band {
-  background: linear-gradient(180deg, #f0eef7 0%, #f5f4fa 100%) !important;
+  background: var(--surface);
 }
 
 :root:not(.dark) .home-popular-card,
@@ -6775,7 +6748,7 @@ body, :root.dark body { background: var(--bg) !important; }
   padding: 13px 15px;
   border: 1px solid rgba(118, 85, 199, .2);
   border-radius: 15px;
-  background: linear-gradient(120deg, rgba(118, 85, 199, .09), rgba(118, 85, 199, .035));
+  background: var(--surface);
 }
 .diagnostic-promo__icon {
   display: flex;
@@ -6851,7 +6824,7 @@ body, :root.dark body { background: var(--bg) !important; }
 }
 :root.dark .diagnostic-promo {
   border-color: rgba(164, 139, 221, .24);
-  background: linear-gradient(120deg, rgba(118, 85, 199, .2), rgba(118, 85, 199, .1));
+  background: var(--surface);
 }
 :root.dark .diagnostic-promo__icon {
   background: rgba(164, 139, 221, .16);
@@ -7175,5 +7148,254 @@ body,
   .booking-free-diagnostics__price {
     padding: 6px 8px;
     font-size: 13px;
+  }
+}
+
+
+/* Final visual system: warm light canvas, clean white surfaces, no gradients. */
+:root:not(.dark) {
+  --bg: #f7f5f1;
+  --surface: #ffffff;
+  --surface-soft: #ffffff;
+  --ink: #292620;
+  --muted: #6d665d;
+  --muted-light: #837b72;
+  --line: #e8e2d9;
+  --violet: #7655c7;
+  --violet-dark: #6142ae;
+  --violet-soft: #f1ebf8;
+  --card-shadow: 0 5px 18px rgba(49, 39, 27, .045);
+  --card-shadow-hover: 0 9px 24px rgba(49, 39, 27, .075);
+}
+
+html,
+body,
+#root,
+.app-shell {
+  min-height: 100%;
+  background: var(--bg) !important;
+  background-image: none !important;
+}
+
+body {
+  color: var(--ink);
+  background-attachment: initial !important;
+}
+
+.app-shell {
+  background-color: var(--bg) !important;
+}
+
+*, *::before, *::after {
+  background-image: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+:root:not(.dark) .site-header,
+:root:not(.dark) .mobile-menu,
+:root:not(.dark) .site-footer,
+:root:not(.dark) .home-hero,
+:root:not(.dark) .home-bottom-cta,
+:root:not(.dark) .home-service-list,
+:root:not(.dark) .home-service-link,
+:root:not(.dark) .home-popular-card,
+:root:not(.dark) .home-process-grid li,
+:root:not(.dark) .home-proof-strip,
+:root:not(.dark) .home-workshop-band,
+:root:not(.dark) .stock-toolbar,
+:root:not(.dark) .stock-card,
+:root:not(.dark) .parts-intro-card,
+:root:not(.dark) .status-form-card,
+:root:not(.dark) .status-empty-card,
+:root:not(.dark) .status-result-card,
+:root:not(.dark) .status-help-row,
+:root:not(.dark) .booking-form-panel,
+:root:not(.dark) .booking-branch-card,
+:root:not(.dark) .booking-assurance,
+:root:not(.dark) .booking-side-dark,
+:root:not(.dark) .legal-document,
+:root:not(.dark) .price-explorer,
+:root:not(.dark) .explorer-sidebar,
+:root:not(.dark) .price-results,
+:root:not(.dark) .price-waiting,
+:root:not(.dark) .stock-empty-state,
+:root:not(.dark) .price-disclaimer,
+:root:not(.dark) .diagnostic-promo,
+:root:not(.dark) .booking-free-diagnostics,
+:root:not(.dark) .analytics-consent,
+:root:not(.dark) .custom-select-menu,
+:root:not(.dark) .custom-picker-panel,
+:root:not(.dark) .booking-calendar-popover,
+:root:not(.dark) .booking-date-trigger,
+:root:not(.dark) .input-wrap,
+:root:not(.dark) .select-wrap,
+:root:not(.dark) .plain-textarea,
+:root:not(.dark) .stock-search,
+:root:not(.dark) .stock-branch-select,
+:root:not(.dark) .price-search,
+:root:not(.dark) .price-model-search,
+:root:not(.dark) .custom-select-trigger,
+:root:not(.dark) .custom-picker-trigger,
+:root:not(.dark) .selected-brand-pill,
+:root:not(.dark) .custom-picker-search,
+:root:not(.dark) .brand-picker-search,
+:root:not(.dark) .repair-type-card,
+:root:not(.dark) .repair-brand-choice,
+:root:not(.dark) .repair-model-option,
+:root:not(.dark) .price-model-overview,
+:root:not(.dark) .home-popular-image,
+:root:not(.dark) .home-popular-image-fallback,
+:root:not(.dark) .stock-product-art,
+:root:not(.dark) .stock-photo-loading-state,
+:root:not(.dark) .stock-product-art.stock-photo-gallery--empty,
+:root:not(.dark) .home-popular-brand .brand-mark {
+  background-color: #ffffff !important;
+  border-color: var(--line) !important;
+  box-shadow: none;
+}
+
+:root:not(.dark) .home-popular-band {
+  background-color: var(--bg) !important;
+}
+
+:root:not(.dark) .home-service-link:hover {
+  background-color: #fcfaf7 !important;
+}
+
+:root:not(.dark) .stock-photo-loading-shimmer {
+  display: none !important;
+  animation: none !important;
+}
+
+:root:not(.dark) .home-hero,
+:root:not(.dark) .home-bottom-cta,
+:root:not(.dark) .booking-form-panel,
+:root:not(.dark) .booking-branch-card,
+:root:not(.dark) .booking-side-dark,
+:root:not(.dark) .status-form-card,
+:root:not(.dark) .status-empty-card,
+:root:not(.dark) .status-result-card,
+:root:not(.dark) .stock-toolbar,
+:root:not(.dark) .parts-intro-card,
+:root:not(.dark) .stock-card,
+:root:not(.dark) .legal-document,
+:root:not(.dark) .analytics-consent {
+  border: 1px solid var(--line) !important;
+  border-radius: 16px;
+}
+
+:root:not(.dark) .input-wrap,
+:root:not(.dark) .select-wrap,
+:root:not(.dark) .plain-textarea,
+:root:not(.dark) .stock-search,
+:root:not(.dark) .stock-branch-select,
+:root:not(.dark) .price-search,
+:root:not(.dark) .price-model-search,
+:root:not(.dark) .custom-select-trigger,
+:root:not(.dark) .custom-picker-trigger,
+:root:not(.dark) .booking-date-trigger {
+  border-color: var(--line) !important;
+  background-color: #ffffff !important;
+}
+
+:root:not(.dark) .booking-free-diagnostics,
+:root:not(.dark) .diagnostic-promo,
+:root:not(.dark) .price-disclaimer {
+  background-color: #ffffff !important;
+  border-color: rgba(118, 85, 199, .25) !important;
+}
+
+:root:not(.dark) .booking-free-diagnostics__price {
+  background-color: #7655c7 !important;
+}
+
+:root:not(.dark) .site-header,
+:root:not(.dark) .site-footer {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root:not(.dark) .footer-settings-link {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+:root:not(.dark) .footer-settings-link:hover {
+  color: var(--violet-dark);
+  text-decoration: underline;
+}
+
+.footer-links > div,
+.footer-legal,
+.footer-social-links {
+  min-width: 0;
+}
+
+.footer-links a,
+.footer-links button {
+  overflow-wrap: anywhere;
+}
+
+:root:not(.dark) .analytics-consent {
+  background-color: #ffffff !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 8px 26px rgba(49, 39, 27, .1);
+}
+
+:root:not(.dark) .analytics-consent-copy p {
+  color: var(--muted);
+}
+
+:root:not(.dark) .analytics-consent-accept,
+:root:not(.dark) .analytics-consent-decline,
+:root:not(.dark) .analytics-consent-close {
+  background-image: none !important;
+}
+
+:root:not(.dark) .booking-page .field-hint,
+:root:not(.dark) .stock-bottom-note,
+:root:not(.dark) .page-intro__main > p {
+  color: var(--muted);
+}
+
+:root:not(.dark) .home-popular-image,
+:root:not(.dark) .stock-product-art,
+:root:not(.dark) .repair-model-option-image,
+:root:not(.dark) .price-model-overview__image {
+  background-color: #ffffff !important;
+}
+
+@media (max-width: 720px) {
+  .page-container,
+  .header-inner {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .footer-links {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .footer-links > div {
+    min-width: min(100%, 150px);
+  }
+
+  .analytics-consent {
+    width: calc(100% - 24px);
+    max-width: 520px;
+    max-height: min(80vh, 620px);
+    overflow: auto;
   }
 }
