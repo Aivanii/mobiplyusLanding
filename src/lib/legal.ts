@@ -11,7 +11,7 @@ export const LEGAL_OPERATOR = {
   registrationDate: '20.01.2016',
   authorizedCapital: '10 000 ₽',
   email: '',
-  phone: '+7 (383) 389-00-95',
+  phone: '+7 (383) 383‒50‒90',
   phoneHours: 'Ежедневно, 10:00–22:00',
   databaseLocation: 'Российская Федерация, г. Москва. Хостинг-провайдер IHC; дата-центры DataPro и IXcellerate.',
 } as const
