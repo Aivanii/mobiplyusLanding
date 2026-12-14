@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import type { BookingPayload, BookingResult, EquipmentType, Filial } from '../lib/types'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, MapPin, Phone, Smartphone, Stethoscope, UserRound, Wrench } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, MapPin, Phone, Smartphone, UserRound, Wrench } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { getErrorMessage } from '../lib/utils'
@@ -332,13 +332,6 @@ export default function BookingPage() {
           ) : (
             <>
               <div className="booking-form-title"><h2>Расскажите<br />о задаче<span>.</span></h2></div>
-              <div className="diagnostic-promo diagnostic-promo--booking">
-                <span className="diagnostic-promo__icon"><Stethoscope size={21} /></span>
-                <div className="diagnostic-promo__copy">
-                  <strong>Не уверены, что именно сломалось?</strong>
-                  <p>Запишитесь через сайт — диагностика будет бесплатной.</p>
-                </div>
-              </div>
               {error && <FormError>{error}</FormError>}
               <form className="booking-form" onSubmit={submit}>
                 <div className="form-section-label">Ваши данные</div>
