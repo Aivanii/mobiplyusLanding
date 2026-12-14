@@ -15,6 +15,28 @@ type BookingFormState = Omit<BookingPayload, 'filial_id' | 'equipment_type' | 'p
 
 const initialForm: BookingFormState = { name: '', surname: '', phone: '', filial_id: '', equipment_type: '', device_model: '', fault: '', coming_date: '', info: '', website: '' }
 
+const normalizeRussianPhoneDigits = (value: string): string => {
+  let digits = value.replace(/\D/g, '')
+  if (digits.startsWith('8')) digits = '7' + digits.slice(1)
+  else if (!digits.startsWith('7') && digits) digits = '7' + digits
+  return digits
+}
+
+const isValidRussianPhone = (value: string): boolean => /^7[3-9]\d{9}$/.test(normalizeRussianPhoneDigits(value))
+
+const formatRussianPhone = (value: string): string => {
+  const digits = value.replace(/\D/g, '')
+  if (!digits) return ''
+  const national = (digits.startsWith('7') || digits.startsWith('8') ? digits.slice(1) : digits).slice(0, 10)
+  let formatted = '+7'
+  if (national.length) formatted += ' (' + national.slice(0, 3)
+  if (national.length >= 3) formatted += ')'
+  if (national.length > 3) formatted += ' ' + national.slice(3, 6)
+  if (national.length > 6) formatted += '-' + national.slice(6, 8)
+  if (national.length > 8) formatted += '-' + national.slice(8, 10)
+  return formatted
+}
+
 const toNovosibirskInput = (date: Date): string => {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Novosibirsk', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -71,6 +93,7 @@ function BookingDateTimePicker({ value, minValue, onChange }: {
   const rootRef = useRef<HTMLDivElement>(null)
   const selectedDate = value.slice(0, 10)
   const selectedTime = value.slice(11, 16)
+  const timeUnknown = selectedTime === '00:00'
   const minimumDate = minValue.slice(0, 10)
   const minimumTime = minValue.slice(11, 16)
   const minimumMonth = minimumDate.slice(0, 7)
@@ -96,19 +119,28 @@ function BookingDateTimePicker({ value, minValue, onChange }: {
     }
   }, [calendarOpen])
 
-  const hours = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, '0'))
-    .filter((item) => !sameMinimumDay || item >= minimumTime.slice(0, 2))
-    .map((item) => ({ value: item, label: item }))
+  const hours = [
+    { value: 'unknown', label: 'Не уверен' },
+    ...Array.from({ length: 24 }, (_, index) => String(index).padStart(2, '0'))
+      .filter((item) => item !== '00' && (!sameMinimumDay || item >= minimumTime.slice(0, 2)))
+      .map((item) => ({ value: item, label: item })),
+  ]
 
   const minutes = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, '0'))
     .filter((item) => !sameMinimumDay || hour !== minimumTime.slice(0, 2) || item >= minimumTime.slice(3, 5))
     .map((item) => ({ value: item, label: item }))
 
   const chooseDate = (dateKey: string) => {
-    const previousTime = selectedTime || '12:00'
-    const nextTime = dateKey === minimumDate && previousTime < minimumTime ? minimumTime : previousTime
+    const previousTime = timeUnknown ? '00:00' : selectedTime || '12:00'
+    const nextTime = previousTime === '00:00'
+      ? '00:00'
+      : dateKey === minimumDate && previousTime < minimumTime ? minimumTime : previousTime
     onChange(dateKey + 'T' + nextTime)
     setCalendarOpen(false)
+  }
+
+  const chooseUnknownTime = () => {
+    if (selectedDate) onChange(selectedDate + 'T00:00')
   }
 
   const chooseHour = (nextHour: string) => {
@@ -203,20 +235,24 @@ function BookingDateTimePicker({ value, minValue, onChange }: {
         <span className="booking-time-label"><Clock3 size={16} /> Время</span>
         <div className="booking-time-selects">
           <CustomSelect
-            value={hour}
+            value={timeUnknown ? 'unknown' : hour}
             options={hours}
-            onChange={chooseHour}
+            onChange={(nextValue) => nextValue === 'unknown' ? chooseUnknownTime() : chooseHour(nextValue)}
             placeholder="Час"
             disabled={!selectedDate}
           />
-          <span className="booking-time-separator">:</span>
-          <CustomSelect
-            value={minute}
-            options={minutes}
-            onChange={chooseMinute}
-            placeholder="Мин."
-            disabled={!selectedDate || !hour}
-          />
+          {!timeUnknown && (
+            <>
+              <span className="booking-time-separator">:</span>
+              <CustomSelect
+                value={minute}
+                options={minutes}
+                onChange={chooseMinute}
+                placeholder="Мин."
+                disabled={!selectedDate || !hour}
+              />
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -241,6 +277,7 @@ export default function BookingPage() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState<BookingResult | null>(null)
   const [personalDataConsent, setPersonalDataConsent] = useState(false)
+  const [phoneTouched, setPhoneTouched] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -266,10 +303,8 @@ export default function BookingPage() {
   const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     let value = event.target.value
     if (key === 'phone') {
-      const digits = value.replace(/\D/g, '')
-      if (digits && digits[0] !== '7' && digits[0] !== '8') {
-        value = '+7' + digits
-      }
+      value = formatRussianPhone(value)
+      setPhoneTouched(false)
     }
     if (key === 'device_model' && value.trim() !== requestedModel.trim()) {
       setPriceBrandId('')
@@ -278,10 +313,13 @@ export default function BookingPage() {
     setForm((current) => ({ ...current, [key]: value }))
   }
 
+  const phoneInvalid = phoneTouched && !isValidRussianPhone(form.phone)
+
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError('')
     setSuccess(null)
+    setPhoneTouched(true)
 
     const nameLetterCount = (form.name.match(/[A-Za-zА-Яа-яЁё]/g) || []).length
     if (nameLetterCount < 2) {
@@ -294,17 +332,16 @@ export default function BookingPage() {
       return
     }
 
-    let phoneDigits = form.phone.replace(/\D/g, '')
-    if (phoneDigits[0] === '8') {
-      phoneDigits = '7' + phoneDigits.slice(1)
-    }
-    if (!/^7[3-9]\d{9}$/.test(phoneDigits)) {
-      setError('Введите корректный российский номер телефона: 10 цифр после +7.')
+    const phoneDigits = normalizeRussianPhoneDigits(form.phone)
+    if (!isValidRussianPhone(form.phone)) {
+      setError('Введите корректный российский номер телефона: +7 (999) 123-45-67.')
       return
     }
 
-    if (!form.coming_date || form.coming_date < minDate) {
-      setError('Выберите дату и время не раньше чем через час.')
+    const bookingDate = form.coming_date.slice(0, 10)
+    const timeIsUnknown = form.coming_date.slice(11, 16) === '00:00'
+    if (!bookingDate || bookingDate < minDate.slice(0, 10) || (!timeIsUnknown && form.coming_date < minDate)) {
+      setError('Выберите дату не раньше чем через час от текущего времени.')
       return
     }
     if (!personalDataConsent) {
@@ -320,7 +357,7 @@ export default function BookingPage() {
         surname: form.surname.trim(),
         filial_id: Number(form.filial_id),
         equipment_type: Number(form.equipment_type),
-        coming_date: form.coming_date,
+        coming_date: bookingDate + (timeIsUnknown ? 'T00:00' : form.coming_date.slice(10)),
         personal_data_consent: true,
         consent_version: PERSONAL_DATA_CONSENT_VERSION,
         ...(Number(priceBrandId) > 0 ? { price_brand_id: Number(priceBrandId) } : {}),
@@ -365,7 +402,7 @@ export default function BookingPage() {
                   <label className="field"><span className="field-label">Имя *</span><div className="input-wrap"><UserRound size={16} /><input value={form.name} onChange={update('name')} placeholder="Ваше имя" autoComplete="given-name" required minLength={2} maxLength={255} /></div></label>
                   <label className="field"><span className="field-label">Фамилия *</span><div className="input-wrap"><input value={form.surname} onChange={update('surname')} placeholder="Фамилия" autoComplete="family-name" required maxLength={255} /></div></label>
                 </div>
-                <label className="field"><span className="field-label">Телефон *</span><div className="input-wrap"><Phone size={16} /><input type="tel" value={form.phone} onChange={update('phone')} placeholder="+7 999 123-45-67" autoComplete="tel" required /></div></label>
+                <label className={\`field \${phoneInvalid ? 'is-invalid' : ''}\`}><span className="field-label">Телефон *</span><div className="input-wrap"><Phone size={16} /><input type="tel" value={form.phone} onChange={update('phone')} onBlur={() => setPhoneTouched(true)} placeholder="+7 (999) 123-45-67" autoComplete="tel" inputMode="tel" aria-invalid={phoneInvalid} aria-describedby={phoneInvalid ? 'booking-phone-error' : undefined} required /></div>{phoneInvalid && <span className="field-hint field-hint--error" id="booking-phone-error">Введите номер в формате +7 (999) 123-45-67.</span>}</label>
 
                 <div className="form-section-label">Устройство</div>
                 <div className="form-two-col">
@@ -377,7 +414,7 @@ export default function BookingPage() {
 
                 <div className="form-section-label">Филиал и время</div>
                 <label className="field"><span className="field-label">Филиал *</span><CustomSelect value={form.filial_id} onChange={(value) => setForm((current) => ({ ...current, filial_id: value }))} options={filials.map((filial) => ({ value: String(filial.id), label: filial.name }))} placeholder="Выберите филиал" disabled={loadingData} /></label>
-                <div className="field booking-datetime-field"><span className="field-label">Дата и время *</span><BookingDateTimePicker value={form.coming_date} minValue={minDate} onChange={(value) => setForm((current) => ({ ...current, coming_date: value }))} /><span className="field-hint">Время указывается по Новосибирску. Можно прийти в любое рабочее время — выбранное время нужно для планирования загрузки филиала.</span></div>
+                <div className="field booking-datetime-field"><span className="field-label">Дата и время *</span><BookingDateTimePicker value={form.coming_date} minValue={minDate} onChange={(value) => setForm((current) => ({ ...current, coming_date: value }))} /><span className="field-hint">Время указывается по Новосибирску. Можно выбрать точное время или «Не уверен» — тогда филиал согласует его при звонке.</span></div>
 
                 <div className="honeypot" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></label></div>
                 <label className="booking-consent">

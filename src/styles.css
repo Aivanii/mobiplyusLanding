@@ -7043,3 +7043,38 @@ body,
   opacity: 0 !important;
   transition: opacity .12s ease;
 }
+
+
+/* Booking form validation and input caret. */
+.booking-page input,
+.booking-page textarea {
+  caret-color: var(--violet-dark) !important;
+}
+
+:root.dark .booking-page input,
+:root.dark .booking-page textarea {
+  caret-color: #b59cff !important;
+}
+
+.booking-page .field.is-invalid .input-wrap,
+.booking-page .field.is-invalid .input-wrap:focus-within {
+  border: 2px solid #dc2626 !important;
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, .1) !important;
+}
+
+.booking-page .field-hint--error {
+  color: #dc2626 !important;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+:root.dark .booking-page .field.is-invalid .input-wrap,
+:root.dark .booking-page .field.is-invalid .input-wrap:focus-within {
+  border-color: #f87171 !important;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, .12) !important;
+}
+
+:root.dark .booking-page .field-hint--error {
+  color: #fca5a5 !important;
+}

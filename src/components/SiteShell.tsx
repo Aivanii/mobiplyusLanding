@@ -151,6 +151,10 @@ export function CustomSelect({ value, options, onChange, placeholder = 'Выбе
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const selected = options.find((option) => option.value === value)
+  const selectOption = (nextValue: string) => {
+    setOpen(false)
+    onChange(nextValue)
+  }
   useEffect(() => {
     if (!open) return
     const close = (event: MouseEvent) => { if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false) }
@@ -165,7 +169,7 @@ export function CustomSelect({ value, options, onChange, placeholder = 'Выбе
       <span className={`custom-select-value ${selected ? '' : 'is-placeholder'}`}>{selected?.label || placeholder}</span>
       <ChevronDown size={16} className="custom-select-chevron" />
     </button>
-    {open && <div className="custom-select-menu" role="listbox">{options.map((option) => <button type="button" role="option" aria-selected={option.value === value} key={option.value} className={`custom-select-option ${option.value === value ? 'is-selected' : ''}`} onClick={() => { onChange(option.value); setOpen(false) }}><span>{option.label}</span>{option.value === value && <span className="custom-select-check">✓</span>}</button>)}</div>}
+    {open && <div className="custom-select-menu" role="listbox">{options.map((option) => <button type="button" role="option" aria-selected={option.value === value} key={option.value} className={`custom-select-option ${option.value === value ? 'is-selected' : ''}`} onClick={() => selectOption(option.value)}><span>{option.label}</span>{option.value === value && <span className="custom-select-check">✓</span>}</button>)}</div>}
   </div>
 }
 
