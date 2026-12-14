@@ -7450,3 +7450,11 @@ body {
 :root:not(.dark) .site-footer .footer-bottom {
   border-top-color: var(--line) !important;
 }
+
+/* Keep product photos natural in dark mode. */
+:root.dark .home-popular-image > img,
+:root.dark .home-popular-image img,
+:root.dark .home-hero-visual img {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}

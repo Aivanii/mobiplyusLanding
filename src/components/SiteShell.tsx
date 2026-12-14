@@ -5,7 +5,6 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CalendarDays, ChevronDown, Menu, MessageCircle, MessagesSquare, Moon, Phone, Send, Sun, X } from 'lucide-react'
 import { LEGAL_OPERATOR } from '../lib/legal'
-import { openAnalyticsSettings } from './AnalyticsConsentBanner'
 import { trackEvent } from '../lib/analytics'
 import { BRAND_LOGO_DARK_URL, BRAND_LOGO_URL } from '../lib/branding'
 
@@ -120,7 +119,6 @@ export function Footer({ theme }: { theme: Theme }) {
             <Link to="/privacy">Политика обработки данных</Link>
             <Link to="/consent">Согласие на обработку данных</Link>
             <Link to="/terms">Правила использования сайта</Link>
-            <button type="button" className="footer-settings-link" onClick={openAnalyticsSettings}>Настройки статистики</button>
           </div>
           <div className="footer-social-links">
             <span className="footer-label">Мы на связи</span>

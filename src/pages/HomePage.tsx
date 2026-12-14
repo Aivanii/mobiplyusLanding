@@ -208,7 +208,6 @@ export default function HomePage() {
               <span className="home-popular-copy">
                 <span className="home-popular-brand">{item.brand}</span>
                 <strong>{getPopularModelTitle(item)}</strong>
-                <span>{item.description}</span>
               </span>
               <span className="home-popular-arrow"><ArrowUpRight size={19} /></span>
             </Link>
