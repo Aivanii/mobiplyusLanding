@@ -101,6 +101,28 @@ img { max-width: 100%; }
   object-fit: contain;
   border-radius: inherit;
 }
+.brand-logo-stack {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  aspect-ratio: 890 / 340;
+}
+.brand-logo-stack .brand-logo-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  pointer-events: none;
+  transition: opacity .16s ease;
+}
+.brand-logo-stack .brand-logo-image--light { opacity: 1; }
+.brand-logo-stack .brand-logo-image--dark { opacity: 0; }
+.brand-logo-stack.is-dark .brand-logo-image--light { opacity: 0; }
+.brand-logo-stack.is-dark .brand-logo-image--dark { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo-stack .brand-logo-image { transition: none; }
+}
 .brand-word { font-size: 23px; line-height: 1; font-weight: 750; letter-spacing: -.7px; }
 .brand-word > span { color: var(--violet); }
 .brand-word sup { display: none; }
@@ -6976,6 +6998,7 @@ body,
   background-image: none !important;
 }
 
+/* Dropdown and field focus: one thin border with a single soft outer ring. */
 .input-wrap:focus-within,
 .select-wrap:focus-within,
 .plain-textarea:focus,
@@ -6989,10 +7012,10 @@ body,
 .custom-picker-trigger:hover,
 .custom-picker-trigger.is-open,
 .custom-picker-trigger:focus-visible {
-  border: 2px solid var(--violet) !important;
+  border-width: 1px !important;
   border-color: var(--violet) !important;
   outline: none !important;
-  box-shadow: 0 6px 18px rgba(93, 70, 145, .13) !important;
+  box-shadow: 0 0 0 3px rgba(118, 85, 199, .16) !important;
 }
 
 :where(input, textarea, select):focus,
@@ -7014,7 +7037,7 @@ body,
 :root.dark .custom-picker-trigger:hover,
 :root.dark .custom-picker-trigger.is-open,
 :root.dark .custom-picker-trigger:focus-visible {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .24) !important;
+  box-shadow: 0 0 0 3px rgba(181, 156, 255, .2) !important;
 }
 
 /* Hide input hints immediately on focus, before the user starts typing. */

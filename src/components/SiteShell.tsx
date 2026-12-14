@@ -52,7 +52,10 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
     <header className="site-header">
       <div className="header-inner">
         <Link to="/" className="brand-lockup" onClick={closeMenu} aria-label="Моби+ — главная">
-          <img className="brand-logo-image brand-logo-image--full" src={theme === 'dark' ? BRAND_LOGO_DARK_URL : BRAND_LOGO_URL} alt="Моби+" />
+          <span className={`brand-logo-stack brand-logo-image--full ${theme === 'dark' ? 'is-dark' : 'is-light'}`}>
+            <img className="brand-logo-image brand-logo-image--light" src={BRAND_LOGO_URL} alt="Моби+" />
+            <img className="brand-logo-image brand-logo-image--dark" src={BRAND_LOGO_DARK_URL} alt="" aria-hidden="true" />
+          </span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Основное меню">
@@ -97,7 +100,10 @@ export function Footer({ theme }: { theme: Theme }) {
       <div className="footer-top">
         <div className="footer-brand">
           <Link to="/" className="brand-lockup brand-lockup--footer">
-            <img className="brand-logo-image brand-logo-image--full" src={theme === 'dark' ? BRAND_LOGO_DARK_URL : BRAND_LOGO_URL} alt="Моби+" />
+            <span className={`brand-logo-stack brand-logo-image--full ${theme === 'dark' ? 'is-dark' : 'is-light'}`}>
+            <img className="brand-logo-image brand-logo-image--light" src={BRAND_LOGO_URL} alt="Моби+" />
+            <img className="brand-logo-image brand-logo-image--dark" src={BRAND_LOGO_DARK_URL} alt="" aria-hidden="true" />
+          </span>
           </Link>
           <p className="footer-note">Ремонтируем технику и помогаем<br />ей снова работать каждый день.</p>
           <div className="footer-contact">
