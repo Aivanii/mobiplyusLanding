@@ -7015,7 +7015,7 @@ body,
   border-width: 1px !important;
   border-color: var(--violet) !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(118, 85, 199, .16) !important;
+  box-shadow: none !important;
 }
 
 :where(input, textarea, select):focus,
@@ -7037,7 +7037,26 @@ body,
 :root.dark .custom-picker-trigger:hover,
 :root.dark .custom-picker-trigger.is-open,
 :root.dark .custom-picker-trigger:focus-visible {
-  box-shadow: 0 0 0 3px rgba(181, 156, 255, .2) !important;
+  box-shadow: none !important;
+}
+
+/* All interactive selectors use a single visible border when focused. */
+.category-filter > button:focus,
+.category-filter > button:focus-visible,
+.stock-card--interactive:focus,
+.stock-card--interactive:focus-visible,
+.repair-type-card:focus,
+.repair-type-card:focus-visible,
+.repair-brand-choice:focus,
+.repair-brand-choice:focus-visible,
+.repair-model-option:focus,
+.repair-model-option:focus-visible,
+.brand-choice:focus,
+.brand-choice:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-width: 1px !important;
+  border-color: var(--violet) !important;
 }
 
 /* Hide input hints immediately on focus, before the user starts typing. */
@@ -7486,6 +7505,22 @@ body {
 :root.dark .home-popular-image > img,
 :root.dark .home-popular-image img,
 :root.dark .home-hero-visual img {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}
+
+
+/* Keep model-photo frames on the same surface as their cards in dark mode. */
+:root.dark .home-popular-card,
+:root.dark .home-popular-image {
+  background: var(--surface) !important;
+  background-image: none !important;
+}
+:root.dark .home-popular-image {
+  border-color: transparent !important;
+}
+:root.dark .home-popular-image img {
+  background: transparent !important;
   mix-blend-mode: normal !important;
   filter: none !important;
 }

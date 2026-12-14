@@ -25,13 +25,13 @@ export default function AnalyticsConsentBanner() {
       <div className="analytics-consent-copy">
         <span className="analytics-consent-icon"><Cookie size={19} /></span>
         <div>
-          <h2 id="analytics-consent-title">Статистика посещений</h2>
-          <p>После вашего разрешения сайт будет сохранять в браузере случайный идентификатор посетителя и временный идентификатор сессии, чтобы считать посещения и действия на сайте. Имя, телефон, номер заказа и текст заявки в статистику не передаются. Без согласия запись и проверка заказа продолжат работать.</p>
+          <h2 id="analytics-consent-title">Куки</h2>
+          <p>Сайт использует локальное хранилище браузера для сохранения вашего выбора и, только с вашего согласия, случайных идентификаторов для учёта посещений и действий. Имя, телефон, номер заказа и текст заявки не сохраняются в этих идентификаторах. Без согласия запись и проверка заказа продолжат работать.</p>
           <Link to="/privacy">Подробнее в политике обработки данных</Link>
         </div>
       </div>
       <div className="analytics-consent-actions">
-        <button type="button" className="analytics-consent-accept" onClick={() => choose('accepted')}>Разрешить статистику</button>
+        <button type="button" className="analytics-consent-accept" onClick={() => choose('accepted')}>Разрешить</button>
         <button type="button" className="analytics-consent-decline" onClick={() => choose('declined')}>Отклонить</button>
         <button type="button" className="analytics-consent-close" onClick={() => choose('declined')} aria-label="Закрыть"><X size={17} /></button>
       </div>

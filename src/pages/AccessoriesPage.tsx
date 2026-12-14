@@ -74,12 +74,26 @@ export default function AccessoriesPage() {
   const [activeSearch, setActiveSearch] = useState('')
   const [loading, setLoading] = useState(true)
   const [loadingMore, setLoadingMore] = useState(false)
+  const [filtering, setFiltering] = useState(false)
   const [offset, setOffset] = useState(0)
   const [hasMore, setHasMore] = useState(false)
   const [demo, setDemo] = useState(false)
   const [apiError, setApiError] = useState('')
   const loadMoreTrigger = useRef<HTMLDivElement | null>(null)
   const loadingMoreLock = useRef(false)
+  const filterTimer = useRef<number | null>(null)
+  const beginFilterTransition = (duration = 200) => {
+    setFiltering(true)
+    if (filterTimer.current !== null) window.clearTimeout(filterTimer.current)
+    filterTimer.current = window.setTimeout(() => {
+      filterTimer.current = null
+      setFiltering(false)
+    }, duration)
+  }
+
+  useEffect(() => () => {
+    if (filterTimer.current !== null) window.clearTimeout(filterTimer.current)
+  }, [])
 
   useEffect(() => {
     let alive = true
@@ -97,6 +111,11 @@ export default function AccessoriesPage() {
   useEffect(() => {
     let alive = true
     setLoading(true)
+    setFiltering(true)
+    if (filterTimer.current !== null) {
+      window.clearTimeout(filterTimer.current)
+      filterTimer.current = null
+    }
     setApiError('')
     setItems([])
     setOffset(0)
@@ -128,7 +147,11 @@ export default function AccessoriesPage() {
         setItems(demoAccessories)
         setDemo(true)
       }
-    }).finally(() => alive && setLoading(false))
+    }).finally(() => {
+      if (!alive) return
+      setLoading(false)
+      setFiltering(false)
+    })
 
     return () => { alive = false }
   }, [branch, activeSearch])
@@ -145,10 +168,10 @@ export default function AccessoriesPage() {
     const selectedBranch = availableBranches.find((entry) => String(entry.id) === branch)
     const matchesBranch = branch === 'all' || itemBranch === branch || (selectedBranch && itemBranchName === selectedBranch.name)
     const matchesCategory = category === 'Все' || getAccessoryCategory(item) === category
-    const query = search.trim().toLowerCase()
+    const query = activeSearch.trim().toLowerCase()
     const matchesSearch = !query || [item.name, item.brand, item.category, item.accessory_type, itemBranchName].some((value) => String(value || '').toLowerCase().includes(query))
     return matchesBranch && matchesCategory && matchesSearch
-  }), [catalogItems, branches, availableBranches, hiddenBranchIds, branch, category, search])
+  }), [catalogItems, branches, availableBranches, hiddenBranchIds, branch, category, activeSearch])
 
   const loadMore = async () => {
     if (loadingMoreLock.current || loadingMore || !hasMore || demo) return
@@ -194,21 +217,21 @@ export default function AccessoriesPage() {
       <section className="stock-toolbar">
         <div className="stock-toolbar-title"><h2>Каталог аксессуаров</h2><Link to="/parts" className="stock-parts-link">Нужны запчасти?</Link></div>
         <div className="stock-controls">
-          <label className="stock-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Название или бренд" /></label>
-          <div className="stock-branch-select"><CustomSelect value={branch} onChange={setBranch} leading={<MapPin size={15} />} options={[{ value: "all", label: "Все филиалы" }, ...availableBranches.map((item) => ({ value: String(item.id), label: item.name }))]} /></div>
+          <label className="stock-search"><Search size={16} /><input value={search} onChange={(event) => { beginFilterTransition(420); setSearch(event.target.value) }} placeholder="Название или бренд" /></label>
+          <div className="stock-branch-select"><CustomSelect value={branch} onChange={(value) => { beginFilterTransition(220); setBranch(value) }} leading={<MapPin size={15} />} options={[{ value: "all", label: "Все филиалы" }, ...availableBranches.map((item) => ({ value: String(item.id), label: item.name }))]} /></div>
         </div>
       </section>
 
       <div className="category-filter" role="group" aria-label="Категории товаров">
         <span className="category-filter-label">Категория товара</span>
-        {categories.map((name) => <button key={name} type="button" className={category === name ? 'is-active' : ''} onClick={() => setCategory(name)}>{name}</button>)}
+        {categories.map((name) => <button key={name} type="button" className={category === name ? 'is-active' : ''} onClick={() => { if (name !== category) { beginFilterTransition(); setCategory(name) } }}>{name}</button>)}
       </div>
 
       {demo && <div className="stock-demo-warning"><CircleAlert size={16} /><span><b>Демонстрационные данные.</b> Они показывают внешний вид каталога и не отражают реальные цены и остатки.</span></div>}
       {apiError && !demo && <FormError>{apiError}</FormError>}
 
-      {loading ? (
-        <div className="stock-loading"><div /><span>Загружаем наличие в филиалах</span></div>
+      {loading || filtering ? (
+        <div className="stock-loading" role="status" aria-live="polite"><div /><span>Обновляем каталог аксессуаров</span></div>
       ) : visibleItems.length ? (
         <>
           <div className="stock-grid">
