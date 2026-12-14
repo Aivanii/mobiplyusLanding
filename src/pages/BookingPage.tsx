@@ -294,11 +294,11 @@ export default function BookingPage() {
       return
     }
 
-    let phoneDigits = form.phone.replace(/\\D/g, '')
+    let phoneDigits = form.phone.replace(/\D/g, '')
     if (phoneDigits[0] === '8') {
       phoneDigits = '7' + phoneDigits.slice(1)
     }
-    if (!/^7[3-9]\\d{9}$/.test(phoneDigits)) {
+    if (!/^7[3-9]\d{9}$/.test(phoneDigits)) {
       setError('Введите корректный российский номер телефона: 10 цифр после +7.')
       return
     }
