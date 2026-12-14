@@ -6900,3 +6900,138 @@ body, :root.dark body { background: var(--bg) !important; }
   border-color: #c5c0cd !important;
   color: #5b5662;
 }
+
+
+/* Solid surfaces and consistent focus treatment for form controls. */
+html,
+body,
+:root.dark body,
+:root:not(.dark) body {
+  background: var(--bg) !important;
+  background-image: none !important;
+  background-attachment: initial !important;
+}
+
+.app-shell::before {
+  display: none !important;
+  background-image: none !important;
+  mask-image: none !important;
+}
+
+.home-hero,
+:root.dark .home-hero {
+  background: var(--surface) !important;
+  background-image: none !important;
+}
+
+.home-bottom-cta,
+:root.dark .home-bottom-cta,
+.stock-product-art,
+:root.dark .stock-product-art,
+.explorer-sidebar,
+:root.dark .explorer-sidebar,
+.price-waiting,
+:root.dark .price-waiting,
+.booking-side-dark,
+:root.dark .booking-side-dark {
+  background: var(--surface-soft) !important;
+  background-image: none !important;
+}
+
+.site-footer {
+  background: #f7f5fb !important;
+  background-image: none !important;
+}
+
+:root.dark .site-footer {
+  background: #272039 !important;
+  background-image: none !important;
+}
+
+.home-popular-image {
+  background: #f0eef7 !important;
+  background-image: none !important;
+}
+
+:root.dark .home-popular-image {
+  background: #292536 !important;
+  background-image: none !important;
+}
+
+:root:not(.dark) .home-popular-band {
+  background: var(--surface-soft) !important;
+  background-image: none !important;
+}
+
+.stock-photo-loading-state {
+  background: var(--surface-soft) !important;
+  background-image: none !important;
+}
+
+.stock-photo-loading-shimmer {
+  display: none !important;
+  background-image: none !important;
+  animation: none !important;
+}
+
+.stock-product-art.stock-photo-gallery--empty {
+  background: var(--surface-soft) !important;
+  background-image: none !important;
+}
+
+.home-popular-brand .brand-mark {
+  background: var(--surface-soft) !important;
+  background-image: none !important;
+}
+
+.booking-date-trigger {
+  background: var(--surface) !important;
+  background-image: none !important;
+}
+
+.diagnostic-promo,
+:root.dark .diagnostic-promo {
+  background: var(--surface-soft) !important;
+  background-image: none !important;
+}
+
+.input-wrap:focus-within,
+.select-wrap:focus-within,
+.plain-textarea:focus,
+.stock-search:focus-within,
+.stock-branch-select:focus-within,
+.price-search:focus-within,
+.price-model-search:focus-within,
+.custom-select-trigger:hover,
+.custom-select.is-open .custom-select-trigger,
+.custom-select-trigger:focus-visible,
+.custom-picker-trigger:hover,
+.custom-picker-trigger.is-open,
+.custom-picker-trigger:focus-visible {
+  border: 2px solid var(--violet) !important;
+  border-color: var(--violet) !important;
+  outline: none !important;
+  box-shadow: 0 6px 18px rgba(93, 70, 145, .13) !important;
+}
+
+:where(input, textarea, select):focus,
+:where(input, textarea, select):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+:root.dark .input-wrap:focus-within,
+:root.dark .select-wrap:focus-within,
+:root.dark .plain-textarea:focus,
+:root.dark .stock-search:focus-within,
+:root.dark .stock-branch-select:focus-within,
+:root.dark .price-search:focus-within,
+:root.dark .price-model-search:focus-within,
+:root.dark .custom-select-trigger:hover,
+:root.dark .custom-select.is-open .custom-select-trigger,
+:root.dark .custom-select-trigger:focus-visible,
+:root.dark .custom-picker-trigger:hover,
+:root.dark .custom-picker-trigger.is-open,
+:root.dark .custom-picker-trigger:focus-visible {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .24) !important;
+}

@@ -268,7 +268,13 @@ export default function BookingPage() {
 
   const minDate = useMemo(() => toNovosibirskInput(new Date(Date.now() + 60 * 60 * 1000)), [])
   const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const value = event.target.value
+    let value = event.target.value
+    if (key === 'phone') {
+      const digits = value.replace(/\\D/g, '')
+      if (digits && digits[0] !== '7' && digits[0] !== '8') {
+        value = '+7' + digits
+      }
+    }
     if (key === 'device_model' && value.trim() !== requestedModel.trim()) {
       setPriceBrandId('')
       setPriceModelId('')
