@@ -93,15 +93,15 @@ jobs:
             <meta property="og:site_name" content="Моби+">
             <meta property="og:title" content="$title">
             <meta property="og:description" content="$description">
-            <meta property="og:url" content="https://promo.mobiplyus.ru/$route/">
-            <meta property="og:image" content="https://promo.mobiplyus.ru/brand-mark.svg">
+            <meta property="og:url" content="https://aivanii.github.io/mobiplyusLanding/$route/">
+            <meta property="og:image" content="https://aivanii.github.io/mobiplyusLanding/brand-mark.svg">
             <meta property="og:image:alt" content="Моби+ — ремонт телефонов и техники">
             <meta name="twitter:card" content="summary">
             <meta name="twitter:title" content="$title">
             <meta name="twitter:description" content="$description">
-            <meta name="twitter:image" content="https://promo.mobiplyus.ru/brand-mark.svg">
-            <link rel="canonical" href="https://promo.mobiplyus.ru/$route/">
-            <link rel="alternate" hreflang="ru-RU" href="https://promo.mobiplyus.ru/$route/">
+            <meta name="twitter:image" content="https://aivanii.github.io/mobiplyusLanding/brand-mark.svg">
+            <link rel="canonical" href="https://aivanii.github.io/mobiplyusLanding/$route/">
+            <link rel="alternate" hreflang="ru-RU" href="https://aivanii.github.io/mobiplyusLanding/$route/">
             <title>$title</title>
           </head>
           <body>
