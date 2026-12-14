@@ -378,7 +378,7 @@ export default function BookingPage() {
     try {
       const payload: BookingPayload = {
         ...form,
-        phone: '+' + phoneDigits,
+        phone: '8' + phoneDigits.slice(1),
         name: form.name.trim(),
         surname: form.surname.trim(),
         filial_id: Number(form.filial_id),
