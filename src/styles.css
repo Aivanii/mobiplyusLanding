@@ -7573,3 +7573,24 @@ body {
   border-width: 1px !important;
   box-shadow: none !important;
 }
+
+/* Normalize popular-model photos: white and transparent source backgrounds
+   must render on one restrained neutral canvas in both themes. */
+.home-popular-image,
+:root.dark .home-popular-image {
+  background: #dedce5 !important;
+  background-image: none !important;
+  isolation: isolate;
+}
+.home-popular-image > img,
+.home-popular-image img {
+  background: transparent !important;
+  mix-blend-mode: multiply !important;
+  filter: none !important;
+  object-fit: contain !important;
+}
+:root.dark .home-popular-image > img,
+:root.dark .home-popular-image img {
+  mix-blend-mode: multiply !important;
+  filter: none !important;
+}
