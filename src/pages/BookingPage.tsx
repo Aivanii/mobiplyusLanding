@@ -282,6 +282,27 @@ export default function BookingPage() {
     event.preventDefault()
     setError('')
     setSuccess(null)
+
+    const nameLetterCount = (form.name.match(/[A-Za-zА-Яа-яЁё]/g) || []).length
+    if (nameLetterCount < 2) {
+      setError('Укажите имя минимум из двух букв.')
+      return
+    }
+
+    if (!form.surname.trim()) {
+      setError('Укажите фамилию.')
+      return
+    }
+
+    let phoneDigits = form.phone.replace(/\\D/g, '')
+    if (phoneDigits[0] === '8') {
+      phoneDigits = '7' + phoneDigits.slice(1)
+    }
+    if (!/^7[3-9]\\d{9}$/.test(phoneDigits)) {
+      setError('Введите корректный российский номер телефона: 10 цифр после +7.')
+      return
+    }
+
     if (!form.coming_date || form.coming_date < minDate) {
       setError('Выберите дату и время не раньше чем через час.')
       return
@@ -294,6 +315,9 @@ export default function BookingPage() {
     try {
       const payload: BookingPayload = {
         ...form,
+        phone: '+' + phoneDigits,
+        name: form.name.trim(),
+        surname: form.surname.trim(),
         filial_id: Number(form.filial_id),
         equipment_type: Number(form.equipment_type),
         coming_date: form.coming_date,
@@ -338,8 +362,8 @@ export default function BookingPage() {
               <form className="booking-form" onSubmit={submit}>
                 <div className="form-section-label">Ваши данные</div>
                 <div className="form-two-col">
-                  <label className="field"><span className="field-label">Имя *</span><div className="input-wrap"><UserRound size={16} /><input value={form.name} onChange={update('name')} placeholder="Ваше имя" required maxLength={255} /></div></label>
-                  <label className="field"><span className="field-label">Фамилия</span><div className="input-wrap"><input value={form.surname} onChange={update('surname')} placeholder="Фамилия" maxLength={255} /></div></label>
+                  <label className="field"><span className="field-label">Имя *</span><div className="input-wrap"><UserRound size={16} /><input value={form.name} onChange={update('name')} placeholder="Ваше имя" autoComplete="given-name" required minLength={2} maxLength={255} /></div></label>
+                  <label className="field"><span className="field-label">Фамилия *</span><div className="input-wrap"><input value={form.surname} onChange={update('surname')} placeholder="Фамилия" autoComplete="family-name" required maxLength={255} /></div></label>
                 </div>
                 <label className="field"><span className="field-label">Телефон *</span><div className="input-wrap"><Phone size={16} /><input type="tel" value={form.phone} onChange={update('phone')} placeholder="+7 999 123-45-67" autoComplete="tel" required /></div></label>
 
