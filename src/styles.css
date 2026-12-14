@@ -7035,3 +7035,11 @@ body,
 :root.dark .custom-picker-trigger:focus-visible {
   box-shadow: 0 6px 18px rgba(0, 0, 0, .24) !important;
 }
+
+/* Hide input hints immediately on focus, before the user starts typing. */
+:where(input, textarea):focus::placeholder,
+:where(input, textarea):focus-visible::placeholder {
+  color: transparent !important;
+  opacity: 0 !important;
+  transition: opacity .12s ease;
+}

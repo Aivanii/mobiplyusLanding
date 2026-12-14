@@ -227,7 +227,6 @@ function BookingDateTimePicker({ value, minValue, onChange }: {
 export default function BookingPage() {
   const [searchParams] = useSearchParams()
   const requestedType = searchParams.get('type') || ''
-  const requestedFilialId = searchParams.get('filial_id') || ''
   const requestedBrandId = searchParams.get('brand_id') || ''
   const requestedModelId = searchParams.get('model_id') || ''
   const requestedModel = searchParams.get('model') || ''
@@ -253,9 +252,6 @@ export default function BookingPage() {
       setTypes(visibleTypes)
       setForm((current) => ({
         ...current,
-        filial_id: visibleFilials.some((item) => String(item.id) === requestedFilialId)
-          ? requestedFilialId
-          : String(visibleFilials[0]?.id || ''),
         equipment_type: visibleTypes.some((item) => String(item.id) === requestedType)
           ? requestedType
           : String(visibleTypes[0]?.id || ''),
@@ -264,7 +260,7 @@ export default function BookingPage() {
       }))
     }).catch((err) => alive && setError(getErrorMessage(err, 'Не удалось загрузить филиалы и типы устройств.'))).finally(() => alive && setLoadingData(false))
     return () => { alive = false }
-  }, [requestedType, requestedFilialId, requestedModel, requestedFault])
+  }, [requestedType, requestedModel, requestedFault])
 
   const minDate = useMemo(() => toNovosibirskInput(new Date(Date.now() + 60 * 60 * 1000)), [])
   const update = (key: keyof BookingFormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -382,11 +378,6 @@ export default function BookingPage() {
           <div className="booking-side-dark">
             <h3>Без очереди и лишних звонков</h3>
             <p>Оставьте заявку заранее — команда выбранного филиала получит информацию и сможет спланировать загрузку.</p>
-            <ul className="booking-side-list">
-              <li>Укажете модель устройства и неисправность.</li>
-              <li>Выберете удобные дату и время.</li>
-              <li>Сотрудники подготовятся к вашему визиту.</li>
-            </ul>
           </div>
           <div className="booking-branch-card"><div className="branch-card-icon"><MapPin size={18} /></div><span>Выбранный филиал</span><b>{selectedFilial?.name || 'Выберите филиал'}</b><p>{selectedFilial?.address || 'Адрес появится после выбора точки.'}</p></div>
         </aside>
