@@ -7078,3 +7078,102 @@ body,
 :root.dark .booking-page .field-hint--error {
   color: #fca5a5 !important;
 }
+
+
+/* Free diagnostics offer on the online booking page. */
+.booking-free-diagnostics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -8px 0 24px;
+  padding: 16px 18px;
+  border: 1px solid rgba(118, 85, 199, .25);
+  border-radius: 15px;
+  background: #f3effb;
+  color: var(--ink);
+}
+
+.booking-free-diagnostics__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  background: rgba(118, 85, 199, .12);
+  color: #7655c7;
+}
+
+.booking-free-diagnostics__copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.booking-free-diagnostics__copy strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.booking-free-diagnostics__copy p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.booking-free-diagnostics__price {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: #7655c7;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+:root.dark .booking-free-diagnostics {
+  border-color: rgba(181, 156, 255, .28);
+  background: #292338;
+}
+
+:root.dark .booking-free-diagnostics__icon {
+  background: rgba(181, 156, 255, .14);
+  color: #c3b0ff;
+}
+
+:root.dark .booking-free-diagnostics__price {
+  background: #7655c7;
+}
+
+@media (max-width: 560px) {
+  .booking-free-diagnostics {
+    gap: 10px;
+    margin: -6px 0 18px;
+    padding: 13px;
+  }
+
+  .booking-free-diagnostics__icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    border-radius: 10px;
+  }
+
+  .booking-free-diagnostics__copy strong {
+    font-size: 13px;
+  }
+
+  .booking-free-diagnostics__copy p {
+    font-size: 11px;
+  }
+
+  .booking-free-diagnostics__price {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}

@@ -408,6 +408,15 @@ export default function BookingPage() {
     <div className="inner-page page-container booking-page">
       <PageIntro title="Запись на ремонт" description="Оставьте заявку онлайн и укажите, когда планируете прийти. Время помогает филиалу планировать загрузку — свободные интервалы не ограничиваются." />
 
+      <div className="booking-free-diagnostics" role="note">
+        <div className="booking-free-diagnostics__icon"><CheckCircle2 size={21} /></div>
+        <div className="booking-free-diagnostics__copy">
+          <strong>Запишитесь сейчас — диагностика бесплатно</strong>
+          <p>При оформлении записи через сайт диагностика вашего устройства в выбранном филиале будет бесплатной.</p>
+        </div>
+        <span className="booking-free-diagnostics__price">0 ₽</span>
+      </div>
+
       <div className="booking-layout">
         <motion.section className="booking-form-panel" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
           {success ? (
