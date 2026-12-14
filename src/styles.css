@@ -7399,3 +7399,54 @@ body {
     overflow: auto;
   }
 }
+
+
+/* Footer links and settings control remain readable on both themes. */
+.footer-settings-link {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.footer-settings-link:hover {
+  color: var(--violet);
+  text-decoration: underline;
+}
+
+:root:not(.dark) .site-footer {
+  color: var(--ink) !important;
+}
+
+:root:not(.dark) .site-footer .footer-note,
+:root:not(.dark) .site-footer .footer-contact span,
+:root:not(.dark) .site-footer .footer-label,
+:root:not(.dark) .site-footer .footer-bottom {
+  color: var(--muted) !important;
+}
+
+:root:not(.dark) .site-footer .footer-contact a,
+:root:not(.dark) .site-footer .footer-links a,
+:root:not(.dark) .site-footer .footer-social-links a,
+:root:not(.dark) .site-footer .footer-settings-link {
+  color: var(--ink) !important;
+}
+
+:root:not(.dark) .site-footer .footer-contact a:hover,
+:root:not(.dark) .site-footer .footer-links a:hover,
+:root:not(.dark) .site-footer .footer-social-links a:hover,
+:root:not(.dark) .site-footer .footer-settings-link:hover {
+  color: var(--violet-dark) !important;
+}
+
+:root:not(.dark) .site-footer .footer-bottom {
+  border-top-color: var(--line) !important;
+}
