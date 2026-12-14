@@ -125,7 +125,7 @@ export default function HomePage() {
 
         <figure className="home-hero-visual">
           <img
-            src={`${import.meta.env.BASE_URL}images/mobiplyus-home-hero.webp`}
+            src={`${import.meta.env.BASE_URL}images/mobiplyus-home-hero.avif`}
             alt="Сервисный центр Моби+ в торговом центре"
             fetchPriority="high"
           />
