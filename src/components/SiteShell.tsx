@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CalendarDays, ChevronDown, Menu, MessageCircle, MessagesSquare, Moon, Phone, Send, Sun, X } from 'lucide-react'
 import { LEGAL_OPERATOR } from '../lib/legal'
+import { openAnalyticsSettings } from './AnalyticsConsentBanner'
 import { trackEvent } from '../lib/analytics'
 import { BRAND_LOGO_DARK_URL, BRAND_LOGO_URL } from '../lib/branding'
 
@@ -60,7 +61,7 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
         </nav>
 
         <div className="header-actions">
-          <button type="button" className="theme-toggle" onClick={onCycleTheme} aria-label={`Сменить тему. Сейчас: ${themeMode === 'system' ? 'системная' : themeMode === 'dark' ? 'тёмная' : 'светлая'}`} title={themeMode === 'system' ? 'Тема устройства' : 'Ручной выбор темы'}>
+          <button type="button" className="theme-toggle" onClick={onCycleTheme} aria-label={`Включить ${theme === 'dark' ? 'светлую' : 'тёмную'} тему`} title="Переключить тему">
             {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
           <Link to="/booking" className={`header-book ${location.pathname === '/booking' ? 'is-active' : ''}`} aria-label="Записаться на ремонт" onClick={() => { trackEvent('click', location.pathname, 'booking'); closeMenu() }}>
@@ -101,7 +102,7 @@ export function Footer({ theme }: { theme: Theme }) {
           </Link>
           <p className="footer-note">Ремонтируем технику и помогаем<br />ей снова работать каждый день.</p>
           <div className="footer-contact">
-            <a href="tel:+73833890095"><Phone size={16} />{LEGAL_OPERATOR.phone}</a>
+            <a href="tel:+73833835090"><Phone size={16} />{LEGAL_OPERATOR.phone}</a>
             <span>{LEGAL_OPERATOR.phoneHours}</span>
           </div>
         </div>
@@ -119,6 +120,7 @@ export function Footer({ theme }: { theme: Theme }) {
             <Link to="/privacy">Политика обработки данных</Link>
             <Link to="/consent">Согласие на обработку данных</Link>
             <Link to="/terms">Правила использования сайта</Link>
+            <button type="button" className="footer-settings-link" onClick={openAnalyticsSettings}>Настройки статистики</button>
           </div>
           <div className="footer-social-links">
             <span className="footer-label">Мы на связи</span>
@@ -132,7 +134,6 @@ export function Footer({ theme }: { theme: Theme }) {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Моби+</span>
-        <span>{LEGAL_OPERATOR.shortName} · ИНН {LEGAL_OPERATOR.inn}</span>
       </div>
     </footer>
   )

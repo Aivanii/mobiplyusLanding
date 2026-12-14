@@ -120,8 +120,12 @@ function updatePageSeo(pathname: string) {
 const getSystemTheme = (): Theme => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
 function getInitialThemeMode(): ThemeMode {
-  const saved = localStorage.getItem('mobiplus-theme-mode')
-  return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system'
+  try {
+    const saved = localStorage.getItem('mobiplus-theme-mode')
+    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system'
+  } catch {
+    return 'system'
+  }
 }
 
 function AnalyticsTracker() {
@@ -185,17 +189,17 @@ export default function App() {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#11111a' : '#f5f4f9')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#11111a' : '#f7f5f1')
   }, [theme])
 
   const cycleTheme = () => {
-    const next = themeMode === 'system'
-      ? 'light'
-      : themeMode === 'light'
-        ? 'dark'
-        : 'system'
-    localStorage.setItem('mobiplus-theme-mode', next)
+    const next: ThemeMode = theme === 'dark' ? 'light' : 'dark'
     setThemeMode(next)
+    try {
+      localStorage.setItem('mobiplus-theme-mode', next)
+    } catch {
+      // The current page can still change its theme without persistent storage.
+    }
   }
 
   return (
