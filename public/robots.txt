@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aivanii.github.io/mobiplyusLanding/sitemap.xml
+Sitemap: https://mobiplyus.ru/sitemap.xml

@@ -1,9 +1,12 @@
 Options -MultiViews
+DirectoryIndex index.html
 RewriteEngine On
 RewriteBase /
 
-RewriteRule ^assets/ - [L]
+# Serve existing files and generated route directories as-is.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
+
+# Let the React router handle all other site routes.
 RewriteRule ^ index.html [L]

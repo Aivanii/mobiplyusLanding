@@ -14,7 +14,7 @@ import LegalPage from './pages/LegalPage'
 import AnalyticsConsentBanner from './components/AnalyticsConsentBanner'
 import { trackEvent } from './lib/analytics'
 
-const SEO_ORIGIN = 'https://aivanii.github.io/mobiplyusLanding'
+const SEO_ORIGIN = 'https://mobiplyus.ru'
 
 type PageSeo = { title: string; description: string; canonicalPath: string; robots?: string }
 
@@ -115,6 +115,8 @@ function updatePageSeo(pathname: string) {
   setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary')
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', page.title)
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', page.description)
+  setMeta('meta[property="og:image"]', 'property', 'og:image', `${SEO_ORIGIN}/brand-mark.svg`)
+  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', `${SEO_ORIGIN}/brand-mark.svg`)
 }
 
 const getSystemTheme = (): Theme => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
