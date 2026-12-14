@@ -7524,3 +7524,52 @@ body {
   mix-blend-mode: normal !important;
   filter: none !important;
 }
+
+
+/* One outline per control: remove the extra focus rings and inset selection strokes. */
+:where(a, button):focus-visible {
+  outline: 1px solid var(--violet) !important;
+  outline-offset: -1px !important;
+  box-shadow: none !important;
+}
+:where(input, select, textarea):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.price-page .custom-picker-search:focus-within,
+.price-page .brand-picker-search:focus-within {
+  border-width: 1px !important;
+  border-color: var(--violet) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+.stock-card--interactive:focus,
+.stock-card--interactive:focus-visible {
+  border-width: 1px !important;
+  border-color: var(--violet) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+.category-filter > button.is-active,
+.stock-product-modal__thumbnails button.is-active,
+.price-page .repair-brand-choice.is-selected,
+.price-page .repair-type-grid-inline .repair-type-card:focus-visible,
+.price-page .repair-model-option:focus-visible {
+  border-width: 1px !important;
+  border-color: var(--violet) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.booking-page .field.is-invalid .input-wrap,
+.booking-page .field.is-invalid .input-wrap:focus-within,
+:root.dark .booking-page .field.is-invalid .input-wrap,
+:root.dark .booking-page .field.is-invalid .input-wrap:focus-within {
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
