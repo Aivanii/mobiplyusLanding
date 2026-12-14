@@ -141,7 +141,7 @@ interface PageIntroProps { title: ReactNode; description?: string }
 
 export function CustomSelect({ value, options, onChange, placeholder = 'Выберите вариант', disabled = false, leading }: {
   value: string
-  options: { value: string; label: string }[]
+  options: { value: string; label: string; description?: string }[]
   onChange: (value: string) => void
   placeholder?: string
   disabled?: boolean
@@ -165,10 +165,16 @@ export function CustomSelect({ value, options, onChange, placeholder = 'Выбе
   return <div className={`custom-select ${open ? 'is-open' : ''}`} ref={rootRef}>
     <button type="button" className="custom-select-trigger" aria-haspopup="listbox" aria-expanded={open} disabled={disabled} onClick={() => setOpen((current) => !current)}>
       {leading && <span className="custom-select-leading">{leading}</span>}
-      <span className={`custom-select-value ${selected ? '' : 'is-placeholder'}`}>{selected?.label || placeholder}</span>
+      <span className={`custom-select-value ${selected ? '' : 'is-placeholder'}`}>
+        <span className="custom-select-option-label">{selected?.label || placeholder}</span>
+        {selected?.description && <small className="custom-select-option-description">{selected.description}</small>}
+      </span>
       <ChevronDown size={16} className="custom-select-chevron" />
     </button>
-    {open && <div className="custom-select-menu" role="listbox">{options.map((option) => <button type="button" role="option" aria-selected={option.value === value} key={option.value} className={`custom-select-option ${option.value === value ? 'is-selected' : ''}`} onClick={() => selectOption(option.value)}><span>{option.label}</span>{option.value === value && <span className="custom-select-check">✓</span>}</button>)}</div>}
+    {open && <div className="custom-select-menu" role="listbox">{options.map((option) => <button type="button" role="option" aria-selected={option.value === value} key={option.value} className={`custom-select-option ${option.value === value ? 'is-selected' : ''}`} onClick={() => selectOption(option.value)}><span className="custom-select-option-copy">
+        <span className="custom-select-option-label">{option.label}</span>
+        {option.description && <small className="custom-select-option-description">{option.description}</small>}
+      </span>{option.value === value && <span className="custom-select-check">✓</span>}</button>)}</div>}
   </div>
 }
 

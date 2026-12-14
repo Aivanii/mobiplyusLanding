@@ -449,7 +449,7 @@ export default function BookingPage() {
                 <label className="field"><span className="field-label">Дополнительно</span><textarea className="plain-textarea" value={form.info} onChange={update('info')} placeholder="Например, удобное время для звонка или детали проблемы" maxLength={2000} rows={3} /></label>
 
                 <div className="form-section-label">Филиал и время</div>
-                <label className="field"><span className="field-label">Филиал *</span><CustomSelect value={form.filial_id} onChange={(value) => setForm((current) => ({ ...current, filial_id: value }))} options={filials.map((filial) => ({ value: String(filial.id), label: filial.name }))} placeholder="Выберите филиал" disabled={loadingData} /></label>
+                <label className="field"><span className="field-label">Филиал *</span><CustomSelect value={form.filial_id} onChange={(value) => setForm((current) => ({ ...current, filial_id: value }))} options={filials.map((filial) => ({ value: String(filial.id), label: filial.name, description: filial.address?.trim() || undefined }))} placeholder="Выберите филиал" disabled={loadingData} /></label>
                 <div className="field booking-datetime-field"><span className="field-label">Дата и время *</span><BookingDateTimePicker value={form.coming_date} minValue={minDate} onChange={(value) => setForm((current) => ({ ...current, coming_date: value }))} /><span className="field-hint">Время указывается по Новосибирску. Можно выбрать точное время или «Не уверен» — тогда филиал согласует его при звонке.</span></div>
 
                 <div className="honeypot" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></label></div>
