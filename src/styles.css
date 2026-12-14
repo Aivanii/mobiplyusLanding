@@ -4169,10 +4169,10 @@ body, :root.dark body { background: var(--bg) !important; }
 .home-process-section { padding-top: 60px; padding-bottom: 62px; }
 .home-process-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
-  padding: 0;
+  padding: 0 8px;
   list-style: none;
 }
 .home-process-grid li {
