@@ -7594,3 +7594,15 @@ body {
   mix-blend-mode: multiply !important;
   filter: none !important;
 }
+
+
+/* The first proof item needs the same inset as the other content, not a flush edge. */
+.home-proof-item:first-child {
+  padding-left: 18px !important;
+}
+
+@media (max-width: 600px) {
+  .home-proof-item:first-child {
+    padding-left: 16px !important;
+  }
+}

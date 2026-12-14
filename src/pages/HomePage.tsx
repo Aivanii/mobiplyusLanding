@@ -4,6 +4,7 @@ import { ArrowUpRight, Smartphone } from 'lucide-react'
 import { trackEvent } from '../lib/analytics'
 import { api } from '../lib/api'
 import type { PopularModel } from '../lib/types'
+import heroImage from '../../MobiPlusLandingImg.png'
 
 interface ServiceAction {
   number: string
@@ -125,8 +126,8 @@ export default function HomePage() {
 
         <figure className="home-hero-visual">
           <img
-            src={`${import.meta.env.BASE_URL}images/repair-technician.svg`}
-            alt="Сервисный центр Моби+ в торговом центре"
+            src={heroImage}
+            alt="Сервисный центр Моби+ — торговый зал и витрины с техникой"
             fetchPriority="high"
           />
         </figure>
