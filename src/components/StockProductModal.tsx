@@ -39,6 +39,7 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
   const branchName = cleanValue(item.filial || item.branch)
   const branchAddress = cleanValue(item.address || item.filial_address)
   const stockValue = Number(item.stock)
+  const stockLocations = item.stock_locations || []
   const compatible = [
     cleanValue(item.compatible_equipment_type_name),
     cleanValue(item.compatible_brand),
@@ -185,7 +186,7 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
                 {stockValue > 0 ? 'В наличии: ' + stockValue : 'Нет в наличии'}
               </strong>
             </div>
-            {branchName && (
+            {!stockLocations.length && branchName && (
               <div className="stock-product-modal__branch">
                 <small>Филиал</small>
                 <strong><MapPin size={15} />{branchName}</strong>
@@ -193,6 +194,23 @@ export default function StockProductModal({ item, onClose }: StockProductModalPr
               </div>
             )}
           </div>
+
+          {stockLocations.length > 0 && (
+            <section className="stock-product-modal__locations">
+              <h3>Наличие по филиалам</h3>
+              <div className="stock-product-modal__locations-list">
+                {stockLocations.map((location, index) => (
+                  <div className="stock-product-modal__location-row" key={String(location.filial_id ?? location.filial) + ':' + index}>
+                    <div className="stock-product-modal__location-copy">
+                      <strong><MapPin size={15} />{location.filial}</strong>
+                      <span>{location.address || 'Адрес не указан'}</span>
+                    </div>
+                    <b className="stock-product-modal__location-quantity">{location.stock} шт.</b>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {(details.length > 0 || customAttributes.length > 0) && (
             <section className="stock-product-modal__specifications">

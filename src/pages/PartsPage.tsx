@@ -9,6 +9,7 @@ import { filterPublicFilials } from '../lib/publicData'
 import { CustomSelect, FormError, PageIntro } from '../components/SiteShell'
 import StockPhotoGallery from '../components/StockPhotoGallery'
 import StockProductModal from '../components/StockProductModal'
+import { catalogItemKey, groupCatalogItems } from '../lib/stock'
 
 const PAGE_SIZE = 24
 
@@ -55,10 +56,19 @@ function PartCard({ item, index }: PartCardProps) {
           </div>
           <div className="stock-card-branch">
             <MapPin size={16} />
-            <span>
-              <b>{item.filial || 'Филиал не указан'}</b>
-              <small>{item.address || 'Уточняйте адрес у сотрудников'}</small>
-            </span>
+            {item.stock_locations?.length ? (
+              <span className="stock-card-branch-locations">
+                {item.stock_locations.slice(0, 2).map((location) => (
+                  <span className="stock-card-branch-location" key={String(location.filial_id ?? location.filial)}>
+                    <b>{location.filial} · {location.stock} шт.</b>
+                    {location.address && <small>{location.address}</small>}
+                  </span>
+                ))}
+                {item.stock_locations.length > 2 && <small className="stock-card-branch-more">… ещё {item.stock_locations.length - 2}</small>}
+              </span>
+            ) : (
+              <span><b>{item.filial || 'Филиал не указан'}</b><small>{item.address || 'Уточняйте адрес у сотрудников'}</small></span>
+            )}
           </div>
         </div>
       </motion.article>
@@ -161,6 +171,7 @@ export default function PartsPage() {
   }, [hasMore, loading, loadingMore, error, offset, branch, activeSearch])
 
   const availableBranches = useMemo(() => filterPublicFilials(branches), [branches])
+  const visibleItems = useMemo(() => branch === 'all' ? groupCatalogItems(items) : items, [items, branch])
 
   return (
     <div className="inner-page page-container parts-page">
@@ -183,7 +194,7 @@ export default function PartsPage() {
         <div className="stock-toolbar">
           <div className="stock-toolbar-title">
             <h2>Каталог запчастей</h2>
-            <span className="parts-catalog-count">{items.length ? 'Показано: ' + items.length : 'Актуальные остатки'}</span>
+            <span className="parts-catalog-count">{items.length ? 'Показано: ' + visibleItems.length : 'Актуальные остатки'}</span>
           </div>
           <div className="stock-controls">
             <label className="stock-search">
@@ -200,11 +211,11 @@ export default function PartsPage() {
 
         {loading ? (
           <div className="stock-loading"><div /><span>Загружаем запчасти</span></div>
-        ) : items.length ? (
+        ) : visibleItems.length ? (
           <>
             <div className="stock-grid">
-              {items.map((item, index) => (
-                <PartCard key={String(item.filial_id) + ':' + String(item.id)} item={item} index={index} />
+              {visibleItems.map((item, index) => (
+                <PartCard key={catalogItemKey(item)} item={item} index={index} />
               ))}
             </div>
             {hasMore && <div ref={loadMoreTrigger} className="catalog-scroll-trigger" aria-live="polite">{loadingMore && <span>Загружаем ещё запчасти…</span>}</div>}

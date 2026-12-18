@@ -10,6 +10,7 @@ import { CustomSelect, FormError, PageIntro } from '../components/SiteShell'
 import StockPhotoGallery from '../components/StockPhotoGallery'
 import StockProductModal from '../components/StockProductModal'
 import { filterPublicFilials, getAccessoryCategory, isHiddenPublicFilial } from '../lib/publicData'
+import { catalogItemKey, groupCatalogItems } from '../lib/stock'
 
 const PAGE_SIZE = 24
 const icons: Record<string, LucideIcon> = { 'Кабели': Cable, 'Зарядные устройства': BatteryCharging, 'Защита': Shield, 'Наушники': Headphones, 'Чехлы': ShoppingBag }
@@ -56,7 +57,19 @@ function StockCard({ item, index }: StockCardProps) {
         </div>
         <div className="stock-card-branch">
           <MapPin size={16} />
-          <span><b>{item.filial || item.branch || 'Филиал не указан'}</b><small>{item.address || item.filial_address || 'Уточняйте адрес у сотрудников'}</small></span>
+          {item.stock_locations?.length ? (
+            <span className="stock-card-branch-locations">
+              {item.stock_locations.slice(0, 2).map((location) => (
+                <span className="stock-card-branch-location" key={String(location.filial_id ?? location.filial)}>
+                  <b>{location.filial} · {location.stock} шт.</b>
+                  {location.address && <small>{location.address}</small>}
+                </span>
+              ))}
+              {item.stock_locations.length > 2 && <small className="stock-card-branch-more">… ещё {item.stock_locations.length - 2}</small>}
+            </span>
+          ) : (
+            <span><b>{item.filial || item.branch || 'Филиал не указан'}</b><small>{item.address || item.filial_address || 'Уточняйте адрес у сотрудников'}</small></span>
+          )}
         </div>
       </div>
     </motion.article>
@@ -160,18 +173,21 @@ export default function AccessoriesPage() {
   const hiddenBranchIds = useMemo(() => new Set(branches.filter((item) => isHiddenPublicFilial(item.name)).map((item) => String(item.id))), [branches])
   const catalogItems = useMemo<AccessoryItem[]>(() => items.filter((item) => !/запчаст|запасная часть/i.test((item.name || '') + ' ' + (item.category || '') + ' ' + (item.accessory_type || ''))), [items])
   const categories = useMemo<string[]>(() => ['Все', ...new Set(catalogItems.map((item) => getAccessoryCategory(item)))], [catalogItems])
-  const visibleItems = useMemo<AccessoryItem[]>(() => catalogItems.filter((item) => {
-    const itemBranch = String(item.filial_id ?? item.branch_id ?? '')
-    const mappedBranch = branches.find((entry) => String(entry.id) === itemBranch)
-    const itemBranchName = String(item.filial ?? item.branch ?? mappedBranch?.name ?? '')
-    if (isHiddenPublicFilial(itemBranchName) || hiddenBranchIds.has(itemBranch)) return false
-    const selectedBranch = availableBranches.find((entry) => String(entry.id) === branch)
-    const matchesBranch = branch === 'all' || itemBranch === branch || (selectedBranch && itemBranchName === selectedBranch.name)
-    const matchesCategory = category === 'Все' || getAccessoryCategory(item) === category
-    const query = activeSearch.trim().toLowerCase()
-    const matchesSearch = !query || [item.name, item.brand, item.category, item.accessory_type, itemBranchName].some((value) => String(value || '').toLowerCase().includes(query))
-    return matchesBranch && matchesCategory && matchesSearch
-  }), [catalogItems, branches, availableBranches, hiddenBranchIds, branch, category, activeSearch])
+  const visibleItems = useMemo<AccessoryItem[]>(() => {
+    const filtered = catalogItems.filter((item) => {
+      const itemBranch = String(item.filial_id ?? item.branch_id ?? '')
+      const mappedBranch = branches.find((entry) => String(entry.id) === itemBranch)
+      const itemBranchName = String(item.filial ?? item.branch ?? mappedBranch?.name ?? '')
+      if (isHiddenPublicFilial(itemBranchName) || hiddenBranchIds.has(itemBranch)) return false
+      const selectedBranch = availableBranches.find((entry) => String(entry.id) === branch)
+      const matchesBranch = branch === 'all' || itemBranch === branch || (selectedBranch && itemBranchName === selectedBranch.name)
+      const matchesCategory = category === 'Все' || getAccessoryCategory(item) === category
+      const query = activeSearch.trim().toLowerCase()
+      const matchesSearch = !query || [item.name, item.brand, item.category, item.accessory_type, itemBranchName].some((value) => String(value || '').toLowerCase().includes(query))
+      return matchesBranch && matchesCategory && matchesSearch
+    })
+    return branch === 'all' ? groupCatalogItems(filtered) : filtered
+  }, [catalogItems, branches, availableBranches, hiddenBranchIds, branch, category, activeSearch])
 
   const loadMore = async () => {
     if (loadingMoreLock.current || loadingMore || !hasMore || demo) return
@@ -187,8 +203,8 @@ export default function AccessoriesPage() {
       })
       const nextItems = result.items || []
       setItems((current) => {
-        const known = new Set(current.map((item) => String(item.filial_id ?? '') + ':' + String(item.id)))
-        return current.concat(nextItems.filter((item) => !known.has(String(item.filial_id ?? '') + ':' + String(item.id))))
+        const known = new Set(current.map((item) => String(item.filial_id ?? item.branch_id ?? '') + ':' + String(item.id)))
+        return current.concat(nextItems.filter((item) => !known.has(String(item.filial_id ?? item.branch_id ?? '') + ':' + String(item.id))))
       })
       setOffset(result.next_offset ?? (offset + nextItems.length))
       setHasMore(Boolean(result.has_more))
@@ -235,7 +251,7 @@ export default function AccessoriesPage() {
       ) : visibleItems.length ? (
         <>
           <div className="stock-grid">
-            {visibleItems.map((item, index) => <StockCard key={String(item.filial_id ?? item.branch_id ?? 'branch') + ':' + String(item.id)} item={item} index={index} />)}
+            {visibleItems.map((item, index) => <StockCard key={catalogItemKey(item)} item={item} index={index} />)}
           </div>
         </>
       ) : (

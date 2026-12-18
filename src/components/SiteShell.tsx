@@ -39,6 +39,11 @@ function NavigationItems({ mobile = false, onNavigate }: { mobile?: boolean; onN
           {label}
         </NavLink>
       ))}
+      {mobile && (
+        <a href="tel:+73833835090" className="mobile-nav-link mobile-nav-phone" onClick={() => trackEvent('click', location.pathname, 'phone')}>
+          <Phone size={17} />+7 (383) 383-50-90
+        </a>
+      )}
     </>
   )
 }
@@ -66,6 +71,10 @@ export function Header({ theme, themeMode, onCycleTheme }: HeaderProps) {
           <button type="button" className="theme-toggle" onClick={onCycleTheme} aria-label={`Включить ${theme === 'dark' ? 'светлую' : 'тёмную'} тему`} title="Переключить тему">
             {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
+          <a href="tel:+73833835090" className="header-phone" aria-label="Позвонить по номеру +7 (383) 383-50-90" onClick={() => trackEvent('click', location.pathname, 'phone')}>
+            <Phone size={17} />
+            <span>383-50-90</span>
+          </a>
           <Link to="/booking" className={`header-book ${location.pathname === '/booking' ? 'is-active' : ''}`} aria-label="Записаться на ремонт" onClick={() => { trackEvent('click', location.pathname, 'booking'); closeMenu() }}>
             <CalendarDays size={17} />
             <span>Запись на ремонт</span>

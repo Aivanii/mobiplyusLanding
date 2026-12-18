@@ -33,7 +33,14 @@ export interface CatalogPage<T> {
   next_offset?: number
   demo?: boolean
 }
+export interface StockLocation {
+  filial_id?: number
+  filial: string
+  address?: string
+  stock: number
+}
 export interface CatalogNomenclature {
+  stock_locations?: StockLocation[]
   model?: string
   sku?: string
   description?: string
